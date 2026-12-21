@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="264"
+     viewBox="0 0 1000 264"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">EidosSR workflow</title>
+  <desc id="desc">A schematic workflow connecting data, symbolic search, and mathematical equations.</desc>
+
+  <defs>
+    <marker id="arrow"
+            markerWidth="8" markerHeight="8"
+            refX="6.5" refY="3.5"
+            orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0 0 L7 3.5 L0 7"
+            class="arrowhead"
+            fill="none"
+            stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --ink: #26334A;
+      --cobalt: #3967AD;
+      --secondary-blue: #688DBC;
+      --light: #AEC5E4;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #EEF1F7;
+        --cobalt: #A8C3F0;
+        --secondary-blue: #8DB4E8;
+        --light: #91ADD4;
+      }
+    }
+
+    .primary {
+      fill: none;
+      stroke: var(--cobalt);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .secondary {
+      fill: none;
+      stroke: var(--secondary-blue);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .node {
+      fill: none;
+      stroke: var(--cobalt);
+      stroke-width: 1.9;
+    }
+
+    .arrowhead {
+      stroke: var(--secondary-blue);
+    }
+
+    .ink {
+      fill: var(--ink);
+    }
+
+    .label {
+      fill: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 400;
+      text-anchor: middle;
+    }
+
+    .symbol {
+      fill: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .formula {
+      fill: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-style: italic;
+    }
+  </style>
+
+  <!-- Stage 1: Data -->
+  <g id="data">
+    <!-- Open coordinate system -->
+    <path class="primary"
+          d="M62 157 V49"
+          marker-end="url(#arrow)"/>
+    <path class="primary"
+          d="M62 157 H235"
+          marker-end="url(#arrow)"/>
+
+    <!-- Six hollow observations -->
+    <g class="node">
+      <circle cx="84" cy="138" r="4.5"/>
+      <circle cx="109" cy="120" r="4.5"/>
+      <circle cx="132" cy="109" r="4.5"/>
+      <circle cx="158" cy="89" r="4.5"/>
+      <circle cx="185" cy="75" r="4.5"/>
+      <circle cx="209" cy="56" r="4.5"/>
+    </g>
+
+    <text class="label" x="148" y="222">Data</text>
+  </g>
+
+  <!-- Transition 1 -->
+  <path class="secondary"
+        d="M273 110 H408"
+        marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Symbolic search -->
+  <g id="symbolic-search">
+    <!-- Tree branches -->
+    <g class="secondary">
+      <path d="M500 68 L465 101"/>
+      <path d="M500 68 L535 101"/>
+      <path d="M465 131 L445 152"/>
+      <path d="M465 131 L485 152"/>
+      <path d="M535 131 V152"/>
+    </g>
+
+    <!-- Root -->
+    <circle class="node" cx="500" cy="53" r="15"/>
+    <text class="symbol" x="500" y="53">+</text>
+
+    <!-- Internal nodes -->
+    <circle class="node" cx="465" cy="116" r="15"/>
+    <text class="symbol" x="465" y="116">×</text>
+
+    <circle class="node" cx="535" cy="116" r="15"/>
+    <text class="symbol" x="535" y="116">cos</text>
+
+    <!-- Leaves -->
+    <g>
+      <circle class="node" cx="445" cy="164" r="12"/>
+      <circle class="node" cx="485" cy="164" r="12"/>
+      <circle class="node" cx="535" cy="164" r="12"/>
+
+      <text class="symbol" x="445" y="164">x</text>
+      <text class="symbol" x="485" y="164">x</text>
+      <text class="symbol" x="535" y="164">z</text>
+    </g>
+
+    <text class="label" x="500" y="222">Symbolic search</text>
+  </g>
+
+  <!-- Transition 2 -->
+  <path class="secondary"
+        d="M595 110 H680"
+        marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Equations -->
+  <g id="equations">
+    <!-- Open coordinate system -->
+    <path class="primary"
+          d="M704 155 V52"
+          marker-end="url(#arrow)"/>
+    <path class="primary"
+          d="M704 155 H813"
+          marker-end="url(#arrow)"/>
+
+    <!-- Analytic curve -->
+    <path class="primary"
+          d="M708 143
+             C738 143 755 132 773 112
+             C788 94 800 71 809 51"/>
+
+    <!-- Thin reference curve -->
+    <path class="secondary"
+          d="M708 120
+             C730 127 743 142 761 139
+             C778 137 789 119 800 124
+             C806 126 809 132 813 134"/>
+
+    <!-- Formula deliberately outside the plot -->
+    <text class="formula" x="827" y="111">
+      y = x² + cos(z)
+    </text>
+
+    <text class="label" x="850" y="222">Equations</text>
+  </g>
+
+</svg>

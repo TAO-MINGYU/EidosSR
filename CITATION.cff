@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Cite this release for EidosSR and the referenced paper for the upstream PySR and SymbolicRegression.jl work."
+title: "EidosSR: interpretable symbolic regression in Python"
+abstract: >-
+  EidosSR is a Python interface for interpretable symbolic regression, backed by
+  the EidosSRCore Julia search engine.
+authors:
+  - family-names: Tao
+    given-names: Mingyu
+    email: mingyutao020410@gmail.com
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/TAO-MINGYU/EidosSR"
+url: "https://github.com/TAO-MINGYU/EidosSR"
+keywords:
+  - symbolic regression
+  - equation discovery
+  - scientific machine learning
+  - interpretable machine learning
+  - Python
+  - Julia
+references:
+  - type: article
+    title: "Interpretable Machine Learning for Science with PySR and SymbolicRegression.jl"
+    authors:
+      - family-names: Cranmer
+        given-names: Miles
+    year: 2023
+    doi: 10.48550/arXiv.2305.01582
+    url: "https://arxiv.org/abs/2305.01582"
