@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import logging
+import re
 import warnings
 from typing import Any
 
 import pandas as pd
 
 from ._sympy_pickle import _preserve_expression, _restore_expression
+from .export_sympy import assert_valid_sympy_symbol
 
 _CHECKPOINT_SCHEMA_VERSION = 3
 _REMOVED_DIMENSION_PARAMETERS = (
@@ -51,6 +53,7 @@ def encode_checkpoint_state(model: Any, *, logger: logging.Logger) -> dict[str, 
         for key, value in state.items()
     }
     pickled_state["_checkpoint_schema_version"] = _CHECKPOINT_SCHEMA_VERSION
+    pickled_state["_numeric_export_version"] = 1
     pickled_state["_custom_loss_api_version"] = 1
     if ("equations_" in pickled_state) and (
         pickled_state["equations_"] is not None
@@ -92,6 +95,82 @@ def encode_checkpoint_state(model: Any, *, logger: logging.Logger) -> dict[str, 
                     _preserve_expression
                 )
     return pickled_state
+
+
+def _upgrade_numeric_exports(frame, policy):
+    import sympy as sp
+    from sympy.codegen.cfunctions import log2, log10
+
+    from .exponent_policy import exact_exponent_export
+    from .export_numpy import CallableEquation
+    from .export_sympy import eidossr2sympy, sympy_mappings
+
+    if "equation" not in frame or "lambda_format" not in frame:
+        return
+    previous = {
+        "round": lambda x: sp.ceiling(x - 0.5),
+        "atanh": lambda x: sp.atanh(sp.Mod(x + 1, 2) - 1),
+        "log1p": lambda x: sp.log(x + 1),
+        "log1p_abs": lambda x: sp.log(abs(x) + 1),
+        "log": lambda x: sp.log(x),
+        "log2": log2,
+        "log10": log10,
+        "sqrt": lambda x: sp.sqrt(x),
+        "cbrt": lambda x: sp.sign(x) * sp.cbrt(abs(x)),
+        "acosh": lambda x: sp.acosh(x),
+        "square": lambda x: x**2,
+        "cube": lambda x: x**3,
+        "plus": lambda x, y: x + y,
+        "sub": lambda x, y: x - y,
+        "mult": lambda x, y: x * y,
+        "div": lambda x, y: x / y,
+        "neg": lambda x: -x,
+        "inv": lambda x: 1 / x,
+        "pow": lambda x, y: x**y,
+        "pow_abs": lambda x, y: abs(x) ** y,
+        "abs": abs,
+        "mod": sp.Mod,
+        "min": sp.Min,
+        "max": sp.Max,
+        "gamma": sp.gamma,
+        "cond": lambda x, y: sp.Piecewise((y, x > 0), (0.0, True)),
+        "relu": lambda x: sp.Piecewise((0.0, x < 0), (x, True)),
+    }
+    for index, row in frame.iterrows():
+        saved = row["lambda_format"]
+        text = str(row["equation"])
+        if not isinstance(saved, CallableEquation) or text.isidentifier():
+            continue
+        names = [str(symbol) for symbol in saved._sympy_symbols]
+        if any(op not in sympy_mappings for op in re.findall(r"\b(\w+)\s*\(", text)):
+            continue
+        mappings = {**dict(zip(names, saved._sympy_symbols)), **sympy_mappings, **previous}
+        try:
+            try:
+                old_expr = sp.sympify(text, locals=mappings, evaluate=False)
+            except TypeError:
+                old_expr = sp.sympify(text, locals=mappings)
+            old_expr = exact_exponent_export(old_expr, policy)
+            if old_expr != saved._sympy or old_expr != row["sympy_format"]:
+                continue
+            expr = exact_exponent_export(
+                eidossr2sympy(text, feature_names_in=names), policy
+            )
+        except (TypeError, ValueError, SyntaxError, sp.SympifyError):
+            warnings.warn(
+                "Kept the saved equation because its original operator mapping "
+                "could not be reconstructed. Check the equation before use."
+            )
+            continue
+        if expr == old_expr:
+            continue
+        frame.at[index, "sympy_format"] = expr
+        frame.at[index, "lambda_format"] = CallableEquation(
+            expr,
+            saved._sympy_symbols,
+            selection=saved._selection,
+            guarded_power=getattr(saved, "_guarded_power", False),
+        )
 
 
 def decode_checkpoint_state(state: dict[str, Any]) -> dict[str, Any]:
@@ -226,16 +305,21 @@ def decode_checkpoint_state(state: dict[str, Any]) -> dict[str, Any]:
             "Unsupported EidosSR checkpoint schema: "
             f"expected {_CHECKPOINT_SCHEMA_VERSION}, found {schema_version!r}."
         )
+    legacy_export = state.pop("_numeric_export_version", None) is None
     equations = state.get("equations_")
     if equations is not None:
         frames = equations if isinstance(equations, list) else [equations]
         restored_frames = []
         for frame in frames:
             if isinstance(frame, pd.DataFrame) and "sympy_format" in frame:
+                for name in state.get("feature_names_in_", ()):
+                    assert_valid_sympy_symbol(name)
                 frame = frame.copy()
                 frame["sympy_format"] = frame["sympy_format"].map(
                     _restore_expression
                 )
+                if legacy_export:
+                    _upgrade_numeric_exports(frame, state.get("_fitted_exponent_policy_"))
             restored_frames.append(frame)
         state["equations_"] = (
             restored_frames if isinstance(equations, list) else restored_frames[0]

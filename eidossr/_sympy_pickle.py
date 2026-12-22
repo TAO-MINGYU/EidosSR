@@ -7,6 +7,8 @@ from sympy import Add, Basic, Function, Max, Min, Mul, Pow
 from sympy.core.relational import Relational
 from sympy.logic.boolalg import BooleanFunction
 
+from .export_sympy import RoundEven, _Quotient, _RealPower
+
 
 def _reconstruct_held_node(constructor, arguments):
     return constructor(*arguments, evaluate=False)
@@ -18,7 +20,10 @@ class _ExpressionPickler(pickle.Pickler):
         # classes retain their reducers, including state outside their args.
         if isinstance(
             value, (Add, Mul, Pow, Function, Relational, BooleanFunction, Min, Max)
-        ) and type(value).__module__.startswith("sympy."):
+        ) and (
+            type(value).__module__.startswith("sympy.")
+            or isinstance(value, (RoundEven, _Quotient, _RealPower))
+        ):
             return _reconstruct_held_node, (value.func, value.args)
         return NotImplemented
 

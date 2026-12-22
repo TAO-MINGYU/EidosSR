@@ -114,7 +114,11 @@ def exact_exponent_export(expr, policy: ExponentPolicy | None):
             exponent = sympy.Rational(fraction.numerator, fraction.denominator)
         if isinstance(exponent, sympy.Rational):
             args = (args[0], exponent)
-    if isinstance(expr, (sympy.Pow, sympy.Add, sympy.Mul)):
+    if args == expr.args:
+        return expr
+    if isinstance(expr, (sympy.Pow, sympy.Add, sympy.Mul)) or (
+        isinstance(expr, sympy.Function) and type(expr).__module__.startswith("sympy.")
+    ):
         return expr.func(*args, evaluate=False)
     return expr.func(*args)
 

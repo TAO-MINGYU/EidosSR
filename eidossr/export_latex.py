@@ -20,6 +20,28 @@ class PreciseLatexPrinter(LatexPrinter):
         reduced_float = sympy.Float(expr, self.prec)
         return super()._print_Float(reduced_float)
 
+    def _print_Add(self, expr, order=None):
+        return super()._print_Add(_flatten_terms(expr), order=order)
+
+    def _print_Mul(self, expr):
+        return super()._print_Mul(_flatten_terms(expr))
+
+
+def _flatten_terms(expr):
+    def terms(node):
+        if node.func is expr.func:
+            for arg in node.args:
+                yield from terms(arg)
+        elif node.is_Mul:
+            yield _flatten_terms(node)
+        else:
+            yield node
+
+    args = list(terms(expr))
+    if expr.is_Mul and len(args) > 2 and args[0] == -1 and args[1].is_Number:
+        args = [-args[1], *args[2:]]
+    return expr.func(*args, evaluate=False)
+
 
 def sympy2latex(expr, prec=3, full_prec=True, **settings) -> str:
     """Convert sympy expression to LaTeX with custom precision."""

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/eidossr-lockup.svg" alt="EidosSR" width="385">
+  <img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/eidossr-lockup.svg" alt="EidosSR" width="385">
   <p><strong>Discover interpretable equations from data with Python and Julia.</strong></p>
   <p>EidosSR’s Python frontend is derived from <a href="https://github.com/astroautomata/PySR">PySR</a>, and its Julia engine is derived from <a href="https://github.com/astroautomata/SymbolicRegression.jl">SymbolicRegression.jl</a>. We thank both projects’ contributors.</p>
   <p>
@@ -15,10 +15,10 @@
 
 ## Installation
 
-Download the EidosSR 0.1.1 wheel from the package index. From the download directory, run
+Download the EidosSR 0.1.2 wheel from the package index. From the download directory, run
 
 ```bash
-python -m pip install ./eidossr-0.1.1-py3-none-any.whl
+python -m pip install ./eidossr-0.1.2-py3-none-any.whl
 ```
 
 EidosSR requires Python 3.10 or later. On first import, JuliaPkg sets up
@@ -41,7 +41,7 @@ variables, target values, and allowed operators.
    transformations on the original input columns.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/eidossr-workflow.svg" alt="Observations feed a symbolic search that builds expression trees and returns candidate equations." width="830">
+  <img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/eidossr-workflow.svg" alt="Observations feed a symbolic search that builds expression trees and returns candidate equations." width="830">
 </p>
 
 ## Quickstart
@@ -120,11 +120,11 @@ accounts for the complexity of the expanded expression. Prediction recomputes
 the feature from the original inputs.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-afe.png"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-afe.png" alt="Two routes propose features. A product of x1 and x2 becomes the terminal z in sin(z), and the exported expression expands z to its original product." width="760"></a>
+  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-afe.png"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-afe.png" alt="Two routes propose features. A product of x1 and x2 becomes the terminal z in sin(z), and the exported expression expands z to its original product." width="760"></a>
 </p>
 
 The surrogate-guided route draws on AI Feynman, and the evolutionary feature
-route draws on FEAT. See the [AFE guide](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/automatic_feature_engineering.md)
+route draws on FEAT. See the [AFE guide](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/automatic_feature_engineering.md)
 for the supported fit settings and how to inspect generated expressions.
 
 <details>
@@ -149,7 +149,7 @@ Short native search runs feed evaluated expressions and their costs back to the
 initializer within a separate budget.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-rnn-gpsr.png"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-rnn-gpsr.png" alt="In the profile-diverse initializer, group A receives the seed that uses x1 and group B receives the seed that uses x3, according to each group's allowed inputs." width="760"></a>
+  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-rnn-gpsr.png"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-rnn-gpsr.png" alt="In the profile-diverse initializer, group A receives the seed that uses x1 and group B receives the seed that uses x3, according to each group's allowed inputs." width="760"></a>
 </p>
 
 User guesses take priority during insertion. The default `legacy` strategy
@@ -161,14 +161,14 @@ seeds. The diverse strategy removes duplicates, keeps the best eligible seed,
 and can reserve slots for structural variety. Unfilled slots keep their
 initialized members.
 
-See the [initialization guide](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/rnn_gpsr.md)
+See the [initialization guide](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/rnn_gpsr.md)
 for seed fractions, feature eligibility, and diagnostics.
 
 <details>
 <summary>Enable RNN-GPSR in Python</summary>
 
 ```bash
-python -m pip install "./eidossr-0.1.1-py3-none-any.whl[rnn]"
+python -m pip install "./eidossr-0.1.2-py3-none-any.whl[rnn]"
 ```
 
 ```python
@@ -212,7 +212,7 @@ surrogate_model = EidosRegressor(
 Use `("parent",)` for parent scoring alone or `("offspring", "parent")` for
 both. For a parent-scoring comparison on the same current data, set
 `search_surrogate_parent_mode="current_exact"`. See the
-[search surrogate guide](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/search_surrogate.md)
+[search surrogate guide](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/search_surrogate.md)
 for stage requirements, refinement reuse, and diagnostics.
 
 ### Formula type
@@ -229,7 +229,7 @@ to match the target. `semi_theoretical` checks the inner expression and fits one
 outer coefficient `C_dim` to supply any remaining dimensions.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-formula-type.png"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-formula-type.png" alt="For distance d, time t, and target speed, empirical mode can consider d plus t, semi-theoretical mode can use C_dim times d, and theoretical mode can use d divided by t." width="760"></a>
+  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-formula-type.png"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-formula-type.png" alt="For distance d, time t, and target speed, empirical mode can consider d plus t, semi-theoretical mode can use C_dim times d, and theoretical mode can use d divided by t." width="760"></a>
 </p>
 
 For speed, `d / t` has the required length-per-time dimension. In
@@ -237,7 +237,7 @@ For speed, `d / t` has the required length-per-time dimension. In
 has inverse-time dimension. Pass `X_dimensions` and `y_dimensions` at fit time
 for either constrained mode. Theoretical initialization can also propose
 dimension-compatible inputs or short combinations such as `d / t`.
-See [dimension formats and examples](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/dimensions.md).
+See [dimension formats and examples](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/dimensions.md).
 
 <details>
 <summary>Fit a dimension-aware speed model</summary>
@@ -277,10 +277,10 @@ give `74%` and `26%`. Profiles can set their own matrices, and
 `forbidden_features` defines hard input exclusions.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-affinity.png"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-affinity.png" alt="Feature and operator replacement each have two legal choices. Weights of four to one and 20 percent uniform exploration produce probabilities of 74 and 26 percent." width="760"></a>
+  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-affinity.png"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-affinity.png" alt="Feature and operator replacement each have two legal choices. Weights of four to one and 20 percent uniform exploration produce probabilities of 74 and 26 percent." width="760"></a>
 </p>
 
-See [affinity semantics](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/population_profiles.md#affinity-semantics)
+See [affinity semantics](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/population_profiles.md#affinity-semantics)
 for matrix order, exploration, and profile overrides. On supported paths,
 `operator_generation_weights` and `operator_generation_exploration` set the prior
 when the search creates a new operator node.
@@ -299,11 +299,11 @@ constraints and produce finite outputs. The same configuration supports a
 bounded library and fitter for compatible semantic mutations and backsolve.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-semantic-backprop.png"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-semantic-backprop.png" alt="For recipient x1 plus h, compute required outputs y minus x1, compare a donor x2 squared, and insert the donor as h when selected." width="760"></a>
+  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-semantic-backprop.png"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-semantic-backprop.png" alt="For recipient x1 plus h, compute required outputs y minus x1, compare a donor x2 squared, and insert the donor as h when selected." width="760"></a>
 </p>
 
 The semantic mutation and crossover weights are opt-in. See [semantic mutation,
-backsolve and crossover](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/semantic_backprop.md) for operation
+backsolve and crossover](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/semantic_backprop.md) for operation
 weights, library settings, and supported expression types.
 
 ### Profiles
@@ -317,7 +317,7 @@ shares of `0.65` and `0.35` have quotas `3.25` and `1.75`, which gives groups
 of three and two.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-profiles.svg"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.1/assets/extension-profiles.svg" alt="Population profiles split one fit into groups with separate local settings. Migration can sample within a group or between groups and checks the receiving group's feature scope." width="760"></a>
+  <a href="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-profiles.svg"><img src="https://raw.githubusercontent.com/TAO-MINGYU/EidosSR/test-0.1.2/assets/extension-profiles.svg" alt="Population profiles split one fit into groups with separate local settings. Migration can sample within a group or between groups and checks the receiving group's feature scope." width="760"></a>
 </p>
 
 For ordinary migration, the receiving profile's weights select a
@@ -327,8 +327,8 @@ archive. Both routes check the receiver's feature scope. With AFE enabled,
 only the designated profile can use engineered columns, so `x1 + z` can
 migrate into an AFE receiver that permits `z`, while `x1 + x2` can also enter a
 raw-input group that permits both variables. See
-[population profiles](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/population_profiles.md) and
-[AFE receiving profiles](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/afe_profiles.md).
+[population profiles](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/population_profiles.md) and
+[AFE receiving profiles](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/afe_profiles.md).
 
 ## Loss functions
 
@@ -358,7 +358,7 @@ robust_model = EidosRegressor(loss_preset="huber", robust_delta=1.0)
 Built-in losses can supply per-observation scores to epsilon-lexicase.
 A custom `loss_function` is a Julia callback that receives the expression,
 dataset, and search options and returns one scalar. This uses tournament
-selection. See [loss functions](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/loss_functions.md) for preset names,
+selection. See [loss functions](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/loss_functions.md) for preset names,
 `fit` arguments, and the custom objective contract.
 
 ## Core GPSR algorithms
@@ -387,7 +387,7 @@ when weights are supplied. For each case, the adaptive rule keeps candidates
 whose loss is within one median absolute deviation of the best finite loss
 among the remaining candidates. Selection stops at a single survivor or draws
 from the remaining pool. Scalar objectives without per-case scores use
-tournament selection. See [lexicase selection](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/lexicase.md).
+tournament selection. See [lexicase selection](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/lexicase.md).
 
 ### Mutation and crossover
 
@@ -436,8 +436,8 @@ selection_model = EidosRegressor(
 )
 ```
 
-See [lexicase selection](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/lexicase.md) and
-[search-surrogate scoring](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/search_surrogate.md) for optional
+See [lexicase selection](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/lexicase.md) and
+[search-surrogate scoring](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/search_surrogate.md) for optional
 controls during the search.
 
 </details>
@@ -481,11 +481,11 @@ frontier supplies the selected formula and the candidates exposed by
 
 | What you want to do | Where to start |
 | --- | --- |
-| Look up constructor options, fit inputs, or public methods | [Frontend API reference](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/examples/EidosRegressor_frontend_API.py), [migration guide](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/frontend_api_migration.md) |
-| Configure the equations or objective | [Formula types and dimensions](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/dimensions.md), [loss functions](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/loss_functions.md), [exponent policy](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/exponent_policy.md) |
-| Set up feature engineering or profiles | [AFE guide](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/automatic_feature_engineering.md), [population profiles](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/population_profiles.md), [AFE receiving profiles](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/afe_profiles.md) |
-| Control variable selection or initialization | [Feature budgets](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/feature_selection.md), [variable sampling](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/feature_sampling.md), [formula recovery workflow](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/population_profiles.md#optional-formula-proposals-and-precision-selection) |
-| Inspect runtime or replay predictions | [Search statistics](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/search_statistics.md), [prediction and checkpoints](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/docs/prediction_checkpoints.md) |
+| Look up constructor options, fit inputs, or public methods | [Frontend API reference](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/examples/EidosRegressor_frontend_API.py), [migration guide](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/frontend_api_migration.md) |
+| Configure the equations or objective | [Formula types and dimensions](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/dimensions.md), [loss functions](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/loss_functions.md), [exponent policy](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/exponent_policy.md) |
+| Set up feature engineering or profiles | [AFE guide](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/automatic_feature_engineering.md), [population profiles](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/population_profiles.md), [AFE receiving profiles](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/afe_profiles.md) |
+| Control variable selection or initialization | [Feature budgets](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/feature_selection.md), [variable sampling](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/feature_sampling.md), [formula recovery workflow](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/population_profiles.md#optional-formula-proposals-and-precision-selection) |
+| Inspect runtime or replay predictions | [Search statistics](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/search_statistics.md), [prediction and checkpoints](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/docs/prediction_checkpoints.md) |
 
 ## Architecture
 
@@ -513,11 +513,11 @@ python -c "from eidossr import EidosSRCore; print(EidosSRCore)"
 
 Author and maintainer [Mingyu Tao](mailto:mingyutao020410@gmail.com).
 
-Cite the software using [CITATION.cff](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/CITATION.cff).
-EidosSR is an independent [Apache-2.0](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/LICENSE)
+Cite the software using [CITATION.cff](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/CITATION.cff).
+EidosSR is an independent [Apache-2.0](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/LICENSE)
 project derived from a fixed [PySR](https://github.com/astroautomata/PySR)
-2.0.0-beta.3 snapshot. See [NOTICE](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/NOTICE),
-[VENDORING.md](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/VENDORING.md),
-and [FORK_CHANGES.md](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.1/FORK_CHANGES.md)
+2.0.0-beta.3 snapshot. See [NOTICE](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/NOTICE),
+[VENDORING.md](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/VENDORING.md),
+and [FORK_CHANGES.md](https://github.com/TAO-MINGYU/EidosSR/blob/test-0.1.2/FORK_CHANGES.md)
 for upstream attribution and project changes. See the [PySR paper](https://arxiv.org/abs/2305.01582)
 for the upstream algorithmic background.

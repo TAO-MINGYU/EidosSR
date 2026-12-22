@@ -1,7 +1,9 @@
 # Modified from PySR for EidosSR.
 import numpy as np  # noqa: F401
 import sympy  # type: ignore
-from sympy.codegen.cfunctions import log2, log10  # type: ignore
+from sympy.codegen.cfunctions import log1p, log2, log10
+
+from .export_sympy import RoundEven, _Quotient, _RealPower
 
 # Special since need to reduce arguments.
 MUL = 0
@@ -9,6 +11,7 @@ ADD = 1
 
 _jnp_func_lookup = {
     sympy.Mul: MUL,
+    _Quotient: "jnp.divide",
     sympy.Add: ADD,
     sympy.div: "jnp.div",
     sympy.Abs: "jnp.abs",
@@ -16,9 +19,11 @@ _jnp_func_lookup = {
     # Note: May raise error for ints.
     sympy.ceiling: "jnp.ceil",
     sympy.floor: "jnp.floor",
-    sympy.log: "jnp.log",
-    log2: "jnp.log2",
-    log10: "jnp.log10",
+    RoundEven: "jnp.rint",
+    sympy.log: "_log",
+    log2: "_log2",
+    log10: "_log10",
+    log1p: "_log1p",
     sympy.exp: "jnp.exp",
     sympy.sqrt: "jnp.sqrt",
     sympy.cos: "jnp.cos",
@@ -36,19 +41,24 @@ _jnp_func_lookup = {
     sympy.tanh: "jnp.tanh",
     sympy.atanh: "jnp.atanh",
     sympy.Pow: "jnp.power",
+    _RealPower: "_real_power",
     sympy.re: "jnp.real",
     sympy.im: "jnp.imag",
     sympy.arg: "jnp.angle",
     # Note: May raise error for ints and complexes
     sympy.erf: "jsp.erf",
     sympy.erfc: "jsp.erfc",
-    sympy.LessThan: "jnp.less",
-    sympy.GreaterThan: "jnp.greater",
+    sympy.StrictLessThan: "jnp.less",
+    sympy.StrictGreaterThan: "jnp.greater",
+    sympy.LessThan: "jnp.less_equal",
+    sympy.GreaterThan: "jnp.greater_equal",
+    sympy.Eq: "jnp.equal",
+    sympy.Ne: "jnp.not_equal",
     sympy.And: "jnp.logical_and",
     sympy.Or: "jnp.logical_or",
     sympy.Not: "jnp.logical_not",
-    sympy.Max: "jnp.max",
-    sympy.Min: "jnp.min",
+    sympy.Max: "jnp.maximum",
+    sympy.Min: "jnp.minimum",
     sympy.Mod: "jnp.mod",
     sympy.Heaviside: "jnp.heaviside",
     sympy.core.numbers.Half: "(lambda: 0.5)",
@@ -57,6 +67,16 @@ _jnp_func_lookup = {
 
 
 def sympy2jaxtext(expr, parameters, symbols_in, extra_jax_mappings=None):
+    if isinstance(expr, sympy.Piecewise) and sympy.Piecewise not in (extra_jax_mappings or {}):
+        result = "jnp.nan"
+        for value, condition in reversed(expr.args):
+            branch = sympy2jaxtext(value, parameters, symbols_in, extra_jax_mappings)
+            if condition is sympy.true:
+                result = branch
+            else:
+                test = sympy2jaxtext(condition, parameters, symbols_in, extra_jax_mappings)
+                result = f"jnp.where({test}, {branch}, {result})"
+        return result
     if issubclass(expr.func, sympy.Float):
         parameters.append(float(expr))
         return f"parameters[{len(parameters) - 1}]"
@@ -83,12 +103,23 @@ def sympy2jaxtext(expr, parameters, symbols_in, extra_jax_mappings=None):
         sympy2jaxtext(
             arg, parameters, symbols_in, extra_jax_mappings=extra_jax_mappings
         )
-        for arg in expr.args
+        for arg in (expr.operands if isinstance(expr, _Quotient) else expr.args)
     ]
+    if (
+        _func == "jnp.power"
+        and expr.func is sympy.Pow
+        and expr.exp == sympy.S.Half
+    ):
+        return f"jnp.sqrt({args[0]})"
     if _func == MUL:
         return " * ".join(["(" + arg + ")" for arg in args])
     if _func == ADD:
         return " + ".join(["(" + arg + ")" for arg in args])
+    if _func in ("jnp.maximum", "jnp.minimum", "jnp.logical_and", "jnp.logical_or"):
+        result = args[0]
+        for arg in args[1:]:
+            result = f"{_func}({result}, {arg})"
+        return result
     return f"{_func}({', '.join(args)})"
 
 
@@ -113,6 +144,37 @@ def _initialize_jax():
         jnp = _jnp
         jsp = _jsp
         jax_initialized = True
+
+
+def _valid_log_input(x, lower=0):
+    if jnp.iscomplexobj(x):
+        return x
+    return jnp.where(x > lower, x, jnp.nan)
+
+
+def _log(x):
+    return jnp.log(_valid_log_input(x))
+
+
+def _log2(x):
+    return jnp.log2(_valid_log_input(x))
+
+
+def _log10(x):
+    return jnp.log10(_valid_log_input(x))
+
+
+def _log1p(x):
+    return jnp.log1p(_valid_log_input(x, -1))
+
+
+def _real_power(base, exponent):
+    result = jnp.power(base, exponent)
+    if jnp.iscomplexobj(result):
+        return result
+    integer = jnp.isfinite(exponent) & (exponent == jnp.floor(exponent))
+    invalid = ((base == 0) & (exponent < 0)) | ((base < 0) & ~integer)
+    return jnp.where(invalid, jnp.nan, result)
 
 
 def _restricted_power(base, exponent):
@@ -217,12 +279,18 @@ def sympy2jax(
         extra_jax_mappings = {
             **(extra_jax_mappings or {}),
             sympy.Pow: "_restricted_power",
+            _RealPower: "_restricted_power",
+        }
+    elif extra_jax_mappings and sympy.Pow in extra_jax_mappings:
+        extra_jax_mappings = {
+            _RealPower: extra_jax_mappings[sympy.Pow],
+            **extra_jax_mappings,
         }
     parameters = []
     functional_form_text = sympy2jaxtext(
         expression, parameters, symbols_in, extra_jax_mappings
     )
-    hash_string = "A_" + str(abs(hash(str(expression) + str(symbols_in))))
+    hash_string = "A_" + str(abs(hash(functional_form_text)))
     text = f"def {hash_string}(X, parameters):\n"
     if selection is not None:
         # Impose the feature selection:

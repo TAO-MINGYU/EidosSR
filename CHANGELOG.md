@@ -1,5 +1,17 @@
 # EidosSR changelog
 
+## 0.1.2
+
+- Preserve keyword and subscript feature names in exported equations. Reject digit-leading string names that could be read as numeric constants.
+- Keep column names separate from numeric functions and CSV missing-value markers. Apply the same space normalization when loading and fitting.
+- Apply explicit JAX and PyTorch power mappings to unconstrained variable and fractional exponents.
+- Promote NumPy inputs before equation evaluation to prevent integer wraparound and premature overflow in low-precision floating-point inputs.
+- Preserve numeric DataFrame labels across prediction, feature selection and checkpoint loading. Match reordered columns by their original labels.
+- Restore missing numeric labels on older models by passing the original column order to `from_file`. Keep raw feature positions when recovering a selected model from CSV.
+- Preserve expression grouping, evaluate division directly and use the same rounding, logarithm, inverse hyperbolic tangent and power domains as the Julia operators.
+- Rebuild affected built-in predictions on loading older checkpoints when their stored expressions match the previous mapping. Preserve custom expressions.
+- Retain the EidosSRCore 0.1.1 revision and the existing checkpoint format.
+
 ## 0.1.1
 
 Resolve symbolic links to the Julia executable before JuliaCall starts in a JuliaPkg-managed environment. Use EidosSRCore 0.1.1 for two-thread population searches.

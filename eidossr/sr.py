@@ -470,6 +470,68 @@ def _create_julia_operators_and_loss_functions(
     return operators, custom_objective
 
 
+def _are_numeric_column_labels(columns: pd.Index) -> bool:
+    _check_unique_feature_names(columns)
+    if all(isinstance(label, str) for label in columns):
+        return False
+    if all(
+        isinstance(label, (int, float, np.integer, np.floating))
+        and not isinstance(label, (bool, np.bool_, np.timedelta64))
+        for label in columns
+    ):
+        return True
+    raise ValueError(
+        "DataFrame column labels must be all strings or all integer or floating-point "
+        "numbers. Rename the columns or pass an array in training order."
+    )
+
+
+def _normalize_string_columns(columns: pd.Index) -> pd.Index:
+    if not any(" " in label for label in columns):
+        return columns
+    normalized = pd.Index([label.replace(" ", "_") for label in columns])
+    _check_unique_feature_names(normalized)
+    return normalized
+
+
+def _prepare_frame_columns(X: pd.DataFrame) -> tuple[pd.DataFrame, pd.Index | None]:
+    columns = X.columns
+    if _are_numeric_column_labels(columns):
+        return X, columns
+    normalized = _normalize_string_columns(columns)
+    if normalized is not columns:
+        X = X.set_axis(normalized, axis="columns")
+        warnings.warn(
+            "Spaces in DataFrame column names are not supported. "
+            "Spaces have been replaced with underscores. \n"
+            "Please rename the columns to valid names.",
+            stacklevel=3,
+        )
+    return X, None
+
+
+def _numeric_column_keys(labels: pd.Index) -> pd.Index:
+    keys = []
+    for label in labels:
+        if isinstance(label, (int, np.integer)):
+            keys.append((int(label), 1))
+        elif np.isfinite(label):
+            keys.append(label.as_integer_ratio())
+        else:
+            keys.append(str(label))
+    return pd.Index(keys, dtype=object, tupleize_cols=False)
+
+
+def _warn_legacy_numeric_columns() -> None:
+    warnings.warn(
+        "This model did not record its numeric DataFrame column labels. Assuming "
+        "that training used consecutive integers starting at zero in ascending "
+        "order. For any other labels or order, pass an array in training order "
+        "or load with feature_names_in set to the original ordered labels.",
+        stacklevel=3,
+    )
+
+
 def _check_unique_feature_names(names) -> None:
     if not pd.Index(names).is_unique:
         raise ValueError(
@@ -767,8 +829,8 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         Number of individuals in each population.
         Default is `27`.
     max_evals : int
-        Limits the total number of evaluations of expressions to
-        this number.  Default is `None`.
+        Stop when the reported evaluation count reaches this threshold.
+        A completed dispatch can exceed the threshold. Default is `None`.
     maxsize : int
         Max complexity of an equation.  Default is `30`.
     maxdepth : int
@@ -2218,7 +2280,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         binary_operators: list[str] | None = None,
         unary_operators: list[str] | None = None,
         n_features_in: int | None = None,
-        feature_names_in: ArrayLike[str] | None = None,
+        feature_names_in: ArrayLike[str | int | float] | None = None,
         selection_mask: NDArray[np.bool_] | None = None,
         nout: int = 1,
         **eidossr_kwargs,
@@ -2240,10 +2302,13 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             Not needed if loading from a pickle file.
         n_features_in : int
             Number of features passed to the model.
+            With a selection mask, either the original width or the selected
+            width is accepted.
             Not needed if loading from a pickle file.
-        feature_names_in : list[str]
-            Names of the features passed to the model.
-            Not needed if loading from a pickle file.
+        feature_names_in : list[str] or list of numbers
+            Original names in training order, or selected string names in mask
+            order. For a checkpoint with unrecorded numeric column labels, pass
+            all original numeric labels in training order to restore alignment.
         selection_mask : NDArray[np.bool_]
             If using `select_k_features`, you must pass `model.selection_mask_` here.
             Not needed if loading from a pickle file.
@@ -2278,6 +2343,8 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             with open(pkl_filename, "rb") as f:
                 model = cast("EidosRegressor", pkl.load(f))
 
+            if feature_names_in is not None or selection_mask is not None:
+                model._restore_checkpoint_columns(feature_names_in, selection_mask)
             model.set_params(**eidossr_kwargs)
 
             if "equations_" not in model.__dict__ or model.equations_ is None:
@@ -2327,37 +2394,110 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                     "When recreating a model from CSV backups you must provide "
                     "`binary_operators` or `unary_operators`."
                 )
-            assert n_features_in is not None
+            if (
+                isinstance(n_features_in, (bool, np.bool_))
+                or not isinstance(n_features_in, (int, np.integer))
+                or n_features_in < 1
+            ):
+                raise ValueError("`n_features_in` must be a positive integer.")
+            mask = (
+                np.ones(n_features_in, dtype=np.bool_)
+                if selection_mask is None
+                else np.asarray(selection_mask)
+            )
+            if mask.ndim != 1 or mask.dtype != np.bool_ or not mask.any():
+                raise ValueError(
+                    "`selection_mask` must select at least one feature in a boolean vector."
+                )
+            selected = np.flatnonzero(mask)
+            if n_features_in not in (len(mask), len(selected)):
+                raise ValueError(
+                    "`n_features_in` must match the original or selected feature count."
+                )
             model = cls(
                 binary_operators=binary_operators,
                 unary_operators=unary_operators,
                 **eidossr_kwargs,
             )
             model.nout_ = nout
-            model.n_features_in_ = n_features_in
+            model.n_features_in_ = len(selected)
+            model.selection_mask_ = mask.copy()
 
-            if feature_names_in is None:
+            names = (
+                None if feature_names_in is None else pd.Index(feature_names_in, dtype=object)
+            )
+            numeric_names = names is not None and _are_numeric_column_labels(names)
+            if names is None or numeric_names:
                 model.feature_names_in_ = np.array(
-                    [f"x{i}" for i in range(n_features_in)]
+                    [f"x{i}" for i in selected]
                 )
                 model.display_feature_names_in_ = np.array(
-                    [f"x{_subscriptify(i)}" for i in range(n_features_in)]
+                    [f"x{_subscriptify(i)}" for i in selected]
                 )
+                if numeric_names:
+                    model._restore_checkpoint_columns(names, None)
             else:
-                assert len(feature_names_in) == n_features_in
-                model.feature_names_in_ = feature_names_in
-                model.display_feature_names_in_ = feature_names_in
+                names = _normalize_string_columns(names)
+                if len(names) not in (len(mask), len(selected)):
+                    raise ValueError(
+                        "`feature_names_in` must contain the original or selected feature names."
+                    )
+                model.feature_names_in_ = (
+                    names[mask] if len(names) == len(mask) else names
+                ).to_numpy(copy=True)
+                model.display_feature_names_in_ = model.feature_names_in_
 
-            if selection_mask is None:
-                model.selection_mask_ = np.ones(n_features_in, dtype=np.bool_)
-            else:
-                model.selection_mask_ = selection_mask
-
+            if model._supports_export("sympy"):
+                for name in model.feature_names_in_:
+                    assert_valid_sympy_symbol(name)
             model.refresh(run_directory=run_directory)
             model.search_stats_ = None
             model.search_stats_status_ = "csv_recovery"
 
             return model
+
+    def _restore_checkpoint_columns(self, feature_names_in, selection_mask) -> None:
+        mask = self.selection_mask_
+        names = list(self.feature_names_in_)
+        if selection_mask is not None:
+            supplied_mask = np.asarray(selection_mask)
+            expected = np.ones(len(names), dtype=bool) if mask is None else mask
+            if supplied_mask.dtype != np.bool_ or not np.array_equal(
+                supplied_mask, expected
+            ):
+                raise ValueError("`selection_mask` differs from the saved selection mask.")
+        if feature_names_in is None:
+            return
+        labels = pd.Index(feature_names_in, dtype=object)
+        raw_names = getattr(self, "_profile_raw_feature_names_", None)
+        if raw_names is None:
+            raw_names = getattr(self, "raw_feature_names_in_", None)
+        if not _are_numeric_column_labels(labels):
+            labels = _normalize_string_columns(labels)
+            if list(labels) != names and (
+                raw_names is None or list(labels) != list(raw_names)
+            ):
+                raise ValueError("`feature_names_in` differs from the saved feature names.")
+            return
+        if raw_names is not None:
+            width = len(raw_names)
+            names = list(raw_names)
+            positions = range(width)
+        else:
+            width = len(names) if mask is None else len(mask)
+            positions = range(width) if mask is None else np.flatnonzero(mask)
+        if len(labels) != width:
+            raise ValueError("Pass all original numeric column labels in training order.")
+        if hasattr(self, "_numeric_columns_in_"):
+            previous = self._numeric_columns_in_
+            if previous is None or not _numeric_column_keys(previous).equals(
+                _numeric_column_keys(labels)
+            ):
+                raise ValueError("`feature_names_in` differs from the saved column schema.")
+        elif names != [f"x{i}" for i in positions]:
+            raise ValueError("Numeric labels cannot replace the saved feature names.")
+        else:
+            self._numeric_columns_in_ = labels.copy(deep=True)
 
     def __repr__(self) -> str:
         """
@@ -3079,6 +3219,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             Validated dimensions for `y`.
 
         """
+        numeric_columns = None
         if isinstance(X, pd.DataFrame):
             if variable_names is not None:
                 variable_names = None
@@ -3087,16 +3228,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                     "Using DataFrame column names instead."
                 )
 
-            cols_str = X.columns.astype(str)
-            _check_unique_feature_names(cols_str.str.replace(" ", "_", regex=False))
-            if cols_str.str.contains(" ").any():
-                X = X.copy(deep=False)
-                X.columns = cols_str.str.replace(" ", "_")
-                warnings.warn(
-                    "Spaces in DataFrame column names are not supported. "
-                    "Spaces have been replaced with underscores. \n"
-                    "Please rename the columns to valid names."
-                )
+            X, numeric_columns = _prepare_frame_columns(X)
         elif variable_names is not None and any(" " in name for name in variable_names):
             variable_names = [name.replace(" ", "_") for name in variable_names]
             warnings.warn(
@@ -3106,6 +3238,30 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             )
         if variable_names is not None:
             _check_unique_feature_names(variable_names)
+
+        if self.warm_start and getattr(self, "julia_state_stream_", None) is not None:
+            previous = getattr(self, "_numeric_columns_in_", None)
+            if numeric_columns is not None:
+                expected = (
+                    previous if previous is not None else pd.RangeIndex(X.shape[1])
+                )
+                if not _numeric_column_keys(expected).equals(
+                    _numeric_column_keys(numeric_columns)
+                ):
+                    raise ValueError(
+                        "Numeric input columns changed during warm_start. "
+                        "Pass an array in training order to continue positionally."
+                    )
+                if not hasattr(self, "_numeric_columns_in_"):
+                    _warn_legacy_numeric_columns()
+            elif isinstance(X, pd.DataFrame) and previous is not None:
+                raise ValueError("Numeric input columns changed during warm_start")
+            elif not isinstance(X, pd.DataFrame) and variable_names is None:
+                variable_names = getattr(self, "_profile_raw_feature_names_", None)
+        else:
+            self._numeric_columns_in_ = (
+                numeric_columns.copy(deep=True) if numeric_columns is not None else None
+            )
 
         # Data validation and feature name fetching via sklearn
         # This method sets the n_features_in_ attribute
@@ -3692,16 +3848,15 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         """
         # Automatic feature engineering precedes feature selection.
         raw_names = [str(name) for name in variable_names]
-        reuse_selection = (
-            self.warm_start
-            and getattr(self, "julia_state_stream_", None) is not None
-            and getattr(self, "selection_mask_", None) is not None
+        continuing = (
+            self.warm_start and getattr(self, "julia_state_stream_", None) is not None
         )
-        if reuse_selection:
+        reuse_selection = continuing and getattr(self, "selection_mask_", None) is not None
+        if continuing:
             old_names = getattr(self, "_profile_raw_feature_names_", None)
             if old_names is not None and list(old_names) != raw_names:
                 raise ValueError(
-                    "Feature selection input names/order changed during warm_start"
+                    "Input feature names/order changed during warm_start"
                 )
         self._profile_raw_feature_names_ = raw_names
         if self.auto_feature_engineering:
@@ -5015,6 +5170,30 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         self.equations_ = self.get_hof()
         self._record_feature_engineering_usage()
 
+    def _align_prediction_frame(self, X: pd.DataFrame, names, mask) -> pd.DataFrame:
+        X, numeric_columns = _prepare_frame_columns(X)
+        labels = pd.Index(names)
+        if numeric_columns is not None:
+            labels = getattr(self, "_numeric_columns_in_", None)
+            if labels is None:
+                labels = pd.RangeIndex(len(names) if mask is None else len(mask))
+            if mask is not None:
+                labels = labels[mask]
+            positions = _numeric_column_keys(numeric_columns).get_indexer(
+                _numeric_column_keys(labels)
+            )
+        else:
+            positions = X.columns.get_indexer(labels)
+        if (positions < 0).any():
+            kind = "numeric " if numeric_columns is not None else ""
+            raise ValueError(
+                f"Missing {kind}input columns {labels[positions < 0].tolist()}. "
+                "For positional prediction, pass an array in training order."
+            )
+        if numeric_columns is not None and not hasattr(self, "_numeric_columns_in_"):
+            _warn_legacy_numeric_columns()
+        return X.iloc[:, positions].set_axis(names, axis="columns")
+
     def predict(
         self,
         X,
@@ -5055,7 +5234,8 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         )
         best_equation = self.get_best(index=index)
 
-        if not isinstance(X, pd.DataFrame) and not self.auto_feature_engineering:
+        engineer = getattr(self, "feature_engineer_", None)
+        if not isinstance(X, pd.DataFrame) and engineer is None:
             # Validate the complete original input before selecting columns.
             # Fitted names keep the existing sklearn schema checks and warnings.
             X = check_array(X)
@@ -5063,35 +5243,22 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                 X = X[:, self.selection_mask_]
             X = self._validate_data_X(pd.DataFrame(X, columns=self.feature_names_in_))
         else:
-            if isinstance(X, pd.DataFrame) and isinstance(X.columns, pd.RangeIndex):
-                # Assigning fitted names below must not rename caller-owned columns.
-                X = X.copy(deep=False)
-            if not isinstance(X, pd.DataFrame):
-                X = pd.DataFrame(check_array(X))
-            columns = X.columns.astype(str)
-            _check_unique_feature_names(columns.str.replace(" ", "_", regex=False))
-            if columns.str.contains(" ").any():
-                X = X.copy()
-                X.columns = columns.str.replace(" ", "_")
-                warnings.warn(
-                    "Spaces in DataFrame column names are not supported. "
-                    "Spaces have been replaced with underscores. \n"
-                    "Please rename the columns to valid names."
+            if isinstance(X, pd.DataFrame):
+                names = (
+                    self.raw_feature_names_in_
+                    if engineer is not None
+                    else self.feature_names_in_
                 )
-
-            if self.auto_feature_engineering and self.feature_engineer_ is not None:
-                raw_names = pd.Index(self.raw_feature_names_in_)
-                if isinstance(X.columns, pd.RangeIndex):
-                    if X.shape[1] != len(raw_names):
-                        raise ValueError(
-                            "Prediction X must contain the original number of features "
-                            "when automatic feature engineering is enabled"
-                        )
-                    X.columns = raw_names
-                else:
-                    X = X.reindex(columns=raw_names)
+                mask = None if engineer is not None else self.selection_mask_
+                X = self._align_prediction_frame(X, names, mask)
+            if engineer is not None:
                 X_values = check_array(X)
-                X_augmented = self.feature_engineer_.transform(X_values)
+                if X_values.shape[1] != len(self.raw_feature_names_in_):
+                    raise ValueError(
+                        "Prediction X must contain the original number of features "
+                        "when automatic feature engineering is enabled"
+                    )
+                X_augmented = engineer.transform(X_values)
                 X = pd.DataFrame(
                     X_augmented,
                     columns=pd.Index(self.augmented_feature_names_),
@@ -5100,11 +5267,6 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                     X = X.iloc[:, self.selection_mask_]
                 X.columns = self.feature_names_in_
             else:
-                if isinstance(X.columns, pd.RangeIndex):
-                    if self.selection_mask_ is not None:
-                        X = X[X.columns[self.selection_mask_]]
-                    X.columns = self.feature_names_in_
-                X = X.reindex(columns=self.feature_names_in_)
                 X = self._validate_data_X(X)
         if self.expression_spec_.evaluates_in_julia:
             X = np.asarray(X)
@@ -5280,27 +5442,20 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
     def _read_equation_file(self) -> list[pd.DataFrame]:
         """Read the hall of fame file created by `SymbolicRegression.jl`."""
 
+        indices = range(1, self.nout_ + 1) if self.nout_ > 1 else [None]
+        all_outputs = []
         try:
-            if self.nout_ > 1:
-                all_outputs = []
-                for i in range(1, self.nout_ + 1):
-                    cur_filename = str(self.get_equation_file(i)) + ".bak"
-                    if not os.path.exists(cur_filename):
-                        cur_filename = str(self.get_equation_file(i))
-                    with open(cur_filename, "r", encoding="utf-8") as f:
-                        buf = f.read()
-                    buf = _preprocess_julia_floats(buf)
-                    df = self._postprocess_dataframe(pd.read_csv(StringIO(buf)))
-                    all_outputs.append(df)
-            else:
-                filename = str(self.get_equation_file()) + ".bak"
-                if not os.path.exists(filename):
-                    filename = str(self.get_equation_file())
-                with open(filename, "r", encoding="utf-8") as f:
-                    buf = f.read()
-                buf = _preprocess_julia_floats(buf)
-                all_outputs = [self._postprocess_dataframe(pd.read_csv(StringIO(buf)))]
-
+            for i in indices:
+                path = self.get_equation_file(i)
+                backup = path.with_suffix(".csv.bak")
+                text = (backup if backup.exists() else path).read_text(encoding="utf-8")
+                df = pd.read_csv(
+                    StringIO(_preprocess_julia_floats(text)),
+                    keep_default_na=False,
+                    dtype={"Equation": str, "equation": str},
+                    na_values={"Loss": ["", "NaN", "nan"], "loss": ["", "NaN", "nan"]},
+                )
+                all_outputs.append(self._postprocess_dataframe(df))
         except FileNotFoundError:
             raise RuntimeError(
                 "Couldn't find equation file! The equation search likely exited "

@@ -1,5 +1,38 @@
 # Prediction checkpoints
 
+The NumPy evaluator promotes numeric inputs to at least float64 or complex128
+before applying the expression. This also applies when loading a saved equation
+from 0.1.1. The search precision remains independent of this conversion.
+
+Starting with 0.1.2, models retain integer and floating-point DataFrame column
+labels. Labels must be unique and must be either all strings or all integer or
+floating-point numbers. Boolean labels are unsupported. Prediction matches the
+labels before feature engineering or selection. An array always uses the full
+original training order.
+
+String feature names must not begin with a digit. For example, a CSV header
+containing the strings `"0"` and `"1"` can be confused with constants in an
+equation. Rename the columns to `x0` and `x1` or assign integer labels before
+fitting. If an old equation used ambiguous names, refit it with distinct names.
+Python keywords and subscript digits in names such as `lambda` and `x₀` retain
+their original spelling when exported.
+
+Version 0.1.1 did not record numeric labels. If the original labels and order
+are known, pass them when loading the model. For example, if the training table
+had columns `[2, 1, 0]`, use
+`EidosRegressor.from_file(run_directory=path, feature_names_in=[2, 1, 0])`.
+Include columns removed by feature selection. The returned model aligns
+reordered frames and retains the supplied schema when pickled. Use the same
+argument when recovering the equations from CSV, along with the original
+selection mask if applicable.
+
+Without this information, predictions on numeric DataFrames issue a warning
+and assume that training used labels `0, 1, …` in ascending order. Another
+training order can produce incorrect predictions even on the original table.
+For these checkpoints, an array in the original training order works without
+restoring labels. Warm continuation with an array preserves the unresolved
+schema. A continuation on default labels also warns and preserves that status.
+
 Checkpoints store Python and Julia package names. Load checkpoints created before the EidosSR rename in their original environment. Refit with EidosSR to create a native checkpoint.
 
 In the enhanced paired backend, searches retain an independent copy of each
