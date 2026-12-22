@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "eidossr"
-version = "0.1.0"
+version = "0.1.1"
 authors = [
     {name = "Mingyu Tao", email = "mingyutao020410@gmail.com"},
 ]

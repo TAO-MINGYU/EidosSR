@@ -104,6 +104,37 @@ class TestStartup(unittest.TestCase):
             self.assertIn("Loading model from file", result.stdout.decode())
             self.assertIn("Started!", result.stderr.decode())
 
+    @unittest.skipIf(
+        platform.system() == "Windows", "Creating symlinks requires privileges"
+    )
+    def test_juliapkg_symlink(self):
+        with tempfile.TemporaryDirectory() as directory:
+            link = Path(directory) / "julia"
+            link.symlink_to(Path(str(jl.seval("Sys.BINDIR"))) / "julia")
+            project = Path(str(jl.seval("Base.active_project()"))).parent
+            env = os.environ.copy()
+            for key in ("EXE", "PROJECT", "BINDIR"):
+                env.pop("PYTHON_JULIACALL_" + key, None)
+            script = textwrap.dedent(
+                """
+                import os, sys
+                import juliapkg
+                juliapkg.executable = lambda: sys.argv[1]
+                juliapkg.project = lambda: sys.argv[2]
+                import eidossr
+                assert eidossr.jl.seval("1 + 1") == 2
+                assert "PYTHON_JULIACALL_EXE" not in os.environ
+                assert "PYTHON_JULIACALL_PROJECT" not in os.environ
+                """
+            )
+            result = subprocess.run(
+                [sys.executable, "-c", script, str(link), str(project)],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_bad_startup_options(self):
         warning_tests = [
             {

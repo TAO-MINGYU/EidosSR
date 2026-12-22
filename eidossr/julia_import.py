@@ -1,7 +1,9 @@
 # Modified from PySR for EidosSR.
 import os
+import shutil
 import sys
 import warnings
+from importlib import import_module
 from types import ModuleType
 from typing import cast
 
@@ -42,7 +44,34 @@ if autoload_extensions is not None:
 
 
 def _import_juliacall():
-    import juliacall  # type: ignore  # noqa: F401
+    if (
+        "juliacall" in sys.modules
+        or any(
+            f"PYTHON_JULIACALL_{key}" in os.environ
+            for key in ("EXE", "PROJECT", "BINDIR")
+        )
+        or any(
+            f"juliacall-{key}" in sys._xoptions for key in ("exe", "project", "home")
+        )
+    ):
+        return import_module("juliacall")
+
+    import juliapkg
+
+    executable = juliapkg.executable()
+    path = shutil.which(executable) or executable
+    resolved = os.path.realpath(path)
+    if resolved == os.path.abspath(path):
+        return import_module("juliacall")
+
+    project = juliapkg.project()
+    os.environ["PYTHON_JULIACALL_EXE"] = resolved
+    os.environ["PYTHON_JULIACALL_PROJECT"] = project
+    try:
+        return import_module("juliacall")
+    finally:
+        os.environ.pop("PYTHON_JULIACALL_PROJECT", None)
+        os.environ.pop("PYTHON_JULIACALL_EXE", None)
 
 
 try_with_registry_fallback(_import_juliacall)

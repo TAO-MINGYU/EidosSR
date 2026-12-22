@@ -1,5 +1,9 @@
 # EidosSR changelog
 
+## 0.1.1
+
+Resolve symbolic links to the Julia executable before JuliaCall starts in a JuliaPkg-managed environment. Use EidosSRCore 0.1.1 for two-thread population searches.
+
 ## 0.1.0
 
 Introduce the `eidossr` distribution, CLI, and `EidosRegressor` interface, paired with EidosSRCore 0.1.0.
