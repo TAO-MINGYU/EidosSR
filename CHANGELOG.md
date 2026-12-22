@@ -10,7 +10,7 @@
 - Restore missing numeric labels on older models by passing the original column order to `from_file`. Keep raw feature positions when recovering a selected model from CSV.
 - Preserve expression grouping, evaluate division directly and use the same rounding, logarithm, inverse hyperbolic tangent and power domains as the Julia operators.
 - Rebuild affected built-in predictions on loading older checkpoints when their stored expressions match the previous mapping. Preserve custom expressions.
-- Retain the EidosSRCore 0.1.1 revision and the existing checkpoint format.
+- Pin EidosSRCore 0.1.2 and retain the existing checkpoint format.
 
 ## 0.1.1
 
