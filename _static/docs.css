@@ -1,0 +1,32 @@
+@import url("type.css");
+html[data-theme="light"]{
+  --pst-color-primary:var(--blue);
+  --pst-color-link:var(--blue);
+  --pst-color-text-base:var(--ink);
+  --pst-color-text-muted:var(--copy);
+  --pst-color-border:var(--line);
+  --pst-color-inline-code-links:var(--blue);
+  --pst-font-family-base:var(--sans);
+  --pst-font-family-heading:var(--serif);
+  --pst-font-family-monospace:var(--mono);
+}
+.bd-header{box-shadow:none;border-bottom:1px solid var(--line)}
+.bd-header .navbar-nav{font-size:14px;font-weight:500}
+.bd-header .navbar-header-items__center{margin-left:2vw}
+.bd-article h1,.bd-article h2,.bd-article h3{font-family:var(--serif);font-weight:540;letter-spacing:-.035em;line-height:1.18}
+.bd-article h1{font-size:clamp(35px,4vw,48px)}
+.bd-article h2{font-size:clamp(26px,3vw,31px)}
+.bd-article p,.bd-article li{line-height:1.75}
+.bd-article p{margin-bottom:1.25em}
+.bd-article code{font-size:.9em}
+.bd-article pre{font-size:14px;padding:1.25rem;background:#f5f8fd;border:1px solid var(--line);border-radius:9px;line-height:1.6}
+.bd-content .bd-article-container{max-width:52rem}
+.filter-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-weight:550;font-size:14px;margin-bottom:18px}
+#param-filter{border:1px solid #a6b5ce;border-radius:7px;padding:9px 14px;font:14px var(--sans);max-width:100%}
+#param-count{font-weight:400}
+.bd-article table td code{overflow-wrap:anywhere;white-space:normal}
+.bd-article{overflow-wrap:anywhere}
+@media(max-width:680px){.bd-header a.eidos-brand{font-size:25px}}
+@media print{.filter-box{display:none}}
+.bd-article code.literal{color:#1d4c9f}
+.bd-article .highlight pre{tab-size:4}

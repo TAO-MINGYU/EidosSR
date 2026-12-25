@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>RNN-GPSR initialization &#8212; EidosSR 0.1.2</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/docs.css?v=19c2e2d7" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=e5353d3f"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'rnn_gpsr';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/filter.js?v=e629ee19"></script>
+    <link rel="canonical" href="https://tao-mingyu.github.io/EidosSR/rnn_gpsr.html" />
+    <link rel="icon" href="_static/mark.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Epsilon-lexicase parent selection" href="lexicase.html" />
+    <link rel="prev" title="AFE and user-defined profiles" href="afe_profiles.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item"><a class="eidos-brand" href="index.html"><img src="_static/mark.svg" width="32" height="32" alt="">EidosSR</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="repo" href="https://github.com/TAO-MINGYU/EidosSR">GitHub <span aria-hidden="true">↗</span></a></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="repo" href="https://github.com/TAO-MINGYU/EidosSR">GitHub <span aria-hidden="true">↗</span></a></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="dimensions.html">Formula types and fit-time dimensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exponent_policy.html">Constant exponent domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loss_functions.html">Loss functions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="feature_selection.html">Selecting a feature budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="feature_sampling.html">Training-only variable sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="automatic_feature_engineering.html">Automatic feature engineering</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="population_profiles.html">User-defined population profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="afe_profiles.html">AFE and user-defined profiles</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">RNN-GPSR initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lexicase.html">Epsilon-lexicase parent selection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="semantic_backprop.html">Semantic mutation, backsolve and crossover</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search_surrogate.html">Search surrogate</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="search_statistics.html">Search statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prediction_checkpoints.html">Prediction checkpoints</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="guide.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">RNN-GPSR initialization</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="rnn-gpsr-initialization">
+<h1>RNN-GPSR initialization<a class="headerlink" href="#rnn-gpsr-initialization" title="Link to this heading">#</a></h1>
+<p>RNN-GPSR proposes expressions before the formal symbolic search. Enable it with
+<code class="docutils literal notranslate"><span class="pre">rnn_gpsr_seeding=True</span></code>; the default remains <code class="docutils literal notranslate"><span class="pre">False</span></code>. The optional <code class="docutils literal notranslate"><span class="pre">rnn</span></code> package
+extra supplies PyTorch. EidosSRCore evaluates candidates with the active objective
+and checks their legality before they enter a population.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">EidosRegressor</span><span class="p">(</span>
+    <span class="n">rnn_gpsr_seeding</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">rnn_gpsr_seed_strategy</span><span class="o">=</span><span class="s2">"profile_diverse"</span><span class="p">,</span>
+    <span class="n">rnn_gpsr_seed_fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">rnn_gpsr_diversity_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+    <span class="n">population_profiles</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"general"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"specialized"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
+         <span class="s2">"forbidden_features"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"x2"</span><span class="p">],</span>
+         <span class="s2">"rnn_gpsr_seed_fraction"</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">},</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The current default for <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_seed_strategy</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;legacy&quot;</span></code>. The two strategies are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Strategy</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;profile_diverse&quot;</span></code></p></td>
+<td><p>Allocate the existing total budget to active Profile demand, retain evaluated members and their constants, and inject legal, distinct expressions with a quality/diversity balance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;legacy&quot;</span></code></p></td>
+<td><p>Preserve the former shared-pool, recurrent-training and rotating-copy initialization for reproduction.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;profile_diverse&quot;</span></code> is experimental and opt-in. In the predecessor’s matched 0.2.3 empirical
+benchmark, the updated initializer increased useful subexpression injections
+from 6/54 to 29/54. Final formula recovery moved from 30/54 to 31/54, and
+recovery with AFE enabled moved from 9/18 to 10/18. These measurements support
+the seed-quality improvement and leave the downstream recovery gain uncertain.
+Full-run reproducibility remains a limitation.</p>
+<p>For empirical search, the initializer can fit complementary short terms on
+training data and offer legal expressions to the existing population seed
+selector. When AFE is enabled, an expression can use a generated column in an
+eligible destination and is scored with that column’s configured complexity.
+With explicit Profiles, only the receiving Profile can use engineered columns.</p>
+<section id="profile-reception">
+<h2>Profile reception<a class="headerlink" href="#profile-reception" title="Link to this heading">#</a></h2>
+<p>Each Profile can override <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_seeding</span></code>, <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_seed_fraction</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rnn_gpsr_diversity_fraction</span></code>. Missing fields and <code class="docutils literal notranslate"><span class="pre">None</span></code> inherit the global value;
+explicit <code class="docutils literal notranslate"><span class="pre">False</span></code> and zero take effect. The global seeding switch is the master
+switch: a local <code class="docutils literal notranslate"><span class="pre">True</span></code> cannot enable RNN initialization while it is off globally.
+Local overrides require the <code class="docutils literal notranslate"><span class="pre">profile_diverse</span></code> strategy.</p>
+<p>Under <code class="docutils literal notranslate"><span class="pre">&quot;profile_diverse&quot;</span></code>, the seed fraction is an upper bound relative to the
+whole destination population,
+not its remaining free capacity. User guesses have priority. For a population of
+40 with fraction 0.5, at most 20 RNN-GPSR members are injected, subject to space
+left by guesses and the number of distinct legal candidates. Missing candidates
+leave the original random members in place; they are not filled by repeatedly
+copying the same expression. Different populations may share good candidates.
+The legacy strategy rotates through its shared pool and may repeat candidates
+when the pool is too small.</p>
+<p>The diversity fraction reserves part of the selected quota for structural
+variety, after retaining the best candidate and cost-ranked elites. Zero selects
+by cost with exact duplicates removed. Structural distance is a heuristic over
+expression structure and feature use; it is not an information-theoretic
+optimality guarantee.</p>
+<p>Each output has separate evaluated members and costs. Each active Profile uses
+its own search settings and hard feature scope. Compatible candidates can be
+shared only under the destination checks and evaluation budget. Operator and
+feature affinity remain soft preferences, not rejection rules.</p>
+<p>With AFE, only the Profile marked <code class="docutils literal notranslate"><span class="pre">afe=True</span></code> may reference generated columns.
+Other Profiles can still receive seeds using their legal raw columns. Banning a
+raw feature also bans generated columns depending on it. Feature selection runs
+before this stage; RNN initialization uses the columns retained for search.</p>
+</section>
+<section id="budgets-and-retained-members">
+<h2>Budgets and retained members<a class="headerlink" href="#budgets-and-retained-members" title="Link to this heading">#</a></h2>
+<p>The existing controls retain their total-budget meaning:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Control</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_candidate_count</span></code></p></td>
+<td><p>160</p></td>
+<td><p>Bootstrap candidate evaluation slots per output.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_proposal_count</span></code></p></td>
+<td><p>160</p></td>
+<td><p>Proposal slots per configured lightweight population and round, shared among active Profiles.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_rounds</span></code></p></td>
+<td><p>3</p></td>
+<td><p>Proposal/evolution/feedback rounds.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_populations</span></code></p></td>
+<td><p>1</p></td>
+<td><p>Total lightweight population slots per round.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_population_size</span></code></p></td>
+<td><p>8</p></td>
+<td><p>Members in each lightweight population.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_niterations</span></code></p></td>
+<td><p>1</p></td>
+<td><p>Iterations per lightweight population.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_ncycles_per_iteration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code>, resolving to 4</p></td>
+<td><p>Evolution cycles per lightweight iteration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_feedback_fraction</span></code></p></td>
+<td><p>0.2</p></td>
+<td><p>Fraction of lightweight results available for feedback.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_quality_gate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Evaluate random controls and protect their candidate quality during selection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_maxsize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Initialization complexity ceiling, resolving to <code class="docutils literal notranslate"><span class="pre">min(maxsize,</span> <span class="pre">7)</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Adding Profiles divides these totals; it does not give every Profile a complete
+additional budget. Very small allocations can skip neural training or lightweight
+evolution. Fewer than eight distinct finite training structures cause an explicit
+fallback, rather than duplicated rows presented as independent evidence.</p>
+<p>A destination Profile orders compatible shared archive members
+once per round when a proposal slot needs filling. The destination tracks
+the exact keys it has received. Candidate order, destination legality,
+native rescoring and the existing random fallback follow the same rules.</p>
+<p>The bounded archive retains real evaluated bootstrap, proposal, control and
+evolution members. Replaying a known structure can therefore preserve its best
+observed constants. The RNN learns structures; it does not predict those numeric
+constants. Seeds from the archive must not all be interpreted as novel neural
+discoveries.</p>
+<p>For the new strategy, identical token structures contribute one quality target
+and cannot occur on both sides of the training/validation split. Grammar and
+feature masks also apply to entropy regularization. The existing <code class="docutils literal notranslate"><span class="pre">rnn_*</span></code> model,
+training and sampling controls remain available. <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_cycles</span></code> remains a
+deprecated compatibility alias for <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_ncycles_per_iteration</span></code>; explicit
+conflicting values are rejected.</p>
+</section>
+<section id="continuation-and-evidence">
+<h2>Continuation and evidence<a class="headerlink" href="#continuation-and-evidence" title="Link to this heading">#</a></h2>
+<p>Initialization runs only for a new search. Continuing an existing population
+does not run the generator or inject seeds again. Changing effective RNN/Profile
+initialization settings during warm continuation requires a fresh fit. Old
+checkpoints without a strategy field retain the legacy interpretation.</p>
+<p>Inspect <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_diagnostics_</span></code> for neural training, sampling and fallback records.
+Under <code class="docutils literal notranslate"><span class="pre">&quot;profile_diverse&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_initialization_report_</span></code> provides backend
+quality-gate, archive and population-injection records. These reports distinguish
+requested and injected counts,
+Profile coverage, uniqueness and shortfalls; they do not imply that a neural
+proposal outperformed a random control. Evaluate initialization quality and
+downstream search under matching seeds, objectives and total budgets before
+making performance claims.</p>
+<p>Budget slots and report evaluation fields follow the backend’s existing
+accounting. They are not a complete count of physical loss-function calls:
+constant-optimizer baselines and gradient calculations can perform additional
+calls, and worker results may have executed before the controller consumes them.
+Comparisons requiring a strict objective-call budget must measure that work
+separately and use only results available within the common measured budget.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="afe_profiles.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">AFE and user-defined profiles</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="lexicase.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Epsilon-lexicase parent selection</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#profile-reception">Profile reception</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#budgets-and-retained-members">Budgets and retained members</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuation-and-evidence">Continuation and evidence</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Mingyu Tao and contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><a href="project.html">Attribution and license</a></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

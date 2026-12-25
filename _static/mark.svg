@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -4 186 186">
+  <defs>
+    <linearGradient id="markGradient"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0" y1="3" x2="176" y2="175">
+      <stop offset="0%" stop-color="#3967AD"
+            style="stop-color:var(--cobalt,#3967AD)"/>
+      <stop offset="100%" stop-color="#D3E1F1"
+            style="stop-color:var(--pale,#D3E1F1)"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#markGradient)" stroke-width="9">
+    <!-- Upper-left corner -->
+    <path d="M0 89 V3 H62"/>
+
+    <!-- Open graduate arc -->
+    <path d="
+      M13 73
+      C31 41 57 19 86 14
+      C119 8 149 31 163 65
+      C177 99 164 139 128 165
+    "/>
+
+    <!-- Central seed stem -->
+    <path d="M86 90 V139"/>
+
+    <!-- Lower-right corner -->
+    <path d="M176 124 V175 H91"/>
+  </g>
+<circle fill="#2856b4" cx="86" cy="83" r="9"/></svg>

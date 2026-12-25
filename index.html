@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EidosSR — Symbolic regression in Python and Julia</title>
+<meta name="description" content="Find equations in your data with EidosSR. Fit symbolic models in Python, guide the Julia search with physical dimensions, and export the resulting expressions.">
+<link rel="canonical" href="https://tao-mingyu.github.io/EidosSR/">
+<meta property="og:title" content="EidosSR — Symbolic regression in Python and Julia">
+<meta property="og:description" content="Discover equations you can inspect, test and reuse.">
+<meta property="og:image" content="https://tao-mingyu.github.io/EidosSR/_static/art/hero.webp">
+<link rel="icon" href="_static/mark.svg" type="image/svg+xml">
+<link rel="preload" href="_static/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="_static/home.css">
+<script src="_static/home.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="eidos-brand" href="#"><img src="_static/mark.svg" width="32" height="32" alt="">EidosSR</a>
+    <nav id="navigation" aria-label="Main">
+      <a href="quickstart.html">Quickstart</a>
+      <a href="guide.html">User guide</a>
+      <a href="examples.html">Examples</a>
+      <a href="api.html">API reference</a>
+      <a href="project.html">Project</a>
+    </nav>
+    <div class="tools">
+      <form role="search" action="search.html">
+        <label for="query" aria-label="Search documentation"><span class="lens"></span></label>
+        <input type="search" name="q" id="query" aria-label="Search documentation" placeholder="Search" required>
+        <kbd>/</kbd>
+      </form>
+      <a class="repo" href="https://github.com/TAO-MINGYU/EidosSR">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Navigation menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="pitch">
+      <div class="kicker">Symbolic regression</div>
+      <h1>Find <em>equations</em><br>in your data.</h1>
+      <p>EidosSR searches for mathematical expressions that explain your observations. Fit models in Python with a Julia search engine.</p>
+      <div class="actions">
+        <a class="primary" href="quickstart.html">Get started <span aria-hidden="true">→</span></a>
+        <button class="copy" type="button" aria-label="Copy pip install eidossr"><code>pip install eidossr</code><span class="sheets" aria-hidden="true"></span><span class="copied" role="status"></span></button>
+      </div>
+      <div class="meta"><a href="https://github.com/TAO-MINGYU/EidosSR/releases/tag/0.1.2">v0.1.2</a><span>Python 3.10+</span><a href="project.html#citation-and-license">Apache 2.0</a></div>
+    </div>
+    <div class="visual">
+      <img src="_static/art/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Illustration of scattered observations along a blue wireframe surface.">
+    </div>
+  </section>
+  <section class="features wrap" aria-label="Explore the user guide">
+    <a href="automatic_feature_engineering.html">
+      <img src="_static/art/layers.webp" alt="" width="66" height="66">
+      <h2>Build features <span aria-hidden="true">→</span></h2>
+      <p>Turn combinations of input variables into reusable building blocks for the search.</p>
+    </a>
+    <a href="dimensions.html">
+      <img src="_static/art/tree.webp" alt="" width="66" height="66">
+      <h2>Guide the search <span aria-hidden="true">→</span></h2>
+      <p>Specify allowed operators and physical dimensions to constrain candidate equations.</p>
+    </a>
+    <a href="quickstart.html#compare-equations">
+      <img src="_static/art/frontier.webp" alt="" width="66" height="66">
+      <h2>Compare equations <span aria-hidden="true">→</span></h2>
+      <p>See how much the training loss drops as each expression grows more complex.</p>
+    </a>
+  </section>
+  <section id="explore" class="demo">
+    <div class="wrap experiment">
+      <div>
+        <div class="kicker">Interactive example</div>
+        <h2>Which inputs matter?</h2>
+        <p>We gave EidosSR three columns and 200 synthetic observations. The selected equation uses just two columns.</p>
+        <div class="math" aria-label="y equals x zero squared plus 2.4 times cosine of x two minus 0.5"><i>y</i> = <i>x</i>₀² + 2.4 cos(<i>x</i>₂) − 0.5</div>
+        <p>Move the sliders to evaluate the fitted equation. The curve shows how the prediction varies with <i>x</i>₀. Changing <i>x</i>₁ leaves the prediction unchanged.</p>
+        <a class="read" href="quickstart.html#fit-an-equation">See the Python code <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="plot">
+        <div class="plot-head">Predicted value <output id="result" for="x0 x1 x2">2.90</output></div>
+        <svg viewBox="0 0 450 203" role="img" aria-labelledby="plot-title">
+          <title id="plot-title">Predicted response as a function of x₀ at fixed x₂</title>
+          <g id="axes"></g>
+          <path id="curve"></path>
+          <path id="drop"></path>
+          <circle id="point" r="6"></circle>
+        </svg>
+        
+        <label class="control" for="x0"><span><i>x</i>₀</span><input id="x0" type="range" min="-3" max="3" step="0.05" value="1" aria-label="x0"><output for="x0">1.00</output></label>
+        
+        <label class="control" for="x1"><span><i>x</i>₁</span><input id="x1" type="range" min="-3" max="3" step="0.05" value="0" aria-label="x1"><output for="x1">0.00</output></label>
+        
+        <label class="control" for="x2"><span><i>x</i>₂</span><input id="x2" type="range" min="-3" max="3" step="0.05" value="0" aria-label="x2"><output for="x2">0.00</output></label>
+        
+        <noscript>Enable JavaScript to explore the fitted function.</noscript>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div><a class="eidos-brand" href="#"><img src="_static/mark.svg" width="32" height="32" alt="">EidosSR</a><p>Derived from <a href="https://github.com/astroautomata/PySR">PySR</a> and <a href="https://github.com/astroautomata/SymbolicRegression.jl">SymbolicRegression.jl</a>.</p></div>
+  <div class="footlinks">
+    <a href="https://github.com/TAO-MINGYU/EidosSRCore.jl">Julia Core ↗</a>
+    <a href="https://pypi.org/project/eidossr/">PyPI ↗</a>
+    <a href="https://github.com/TAO-MINGYU/EidosSR-Benchmarks">Benchmarks ↗</a>
+    <a href="project.html#citation-and-license">Cite EidosSR</a>
+  </div>
+</footer>
+</body>
+</html>

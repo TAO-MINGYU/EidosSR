@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>User-defined population profiles &#8212; EidosSR 0.1.2</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/docs.css?v=19c2e2d7" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=e5353d3f"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'population_profiles';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/filter.js?v=e629ee19"></script>
+    <link rel="canonical" href="https://tao-mingyu.github.io/EidosSR/population_profiles.html" />
+    <link rel="icon" href="_static/mark.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="AFE and user-defined profiles" href="afe_profiles.html" />
+    <link rel="prev" title="Automatic feature engineering" href="automatic_feature_engineering.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item"><a class="eidos-brand" href="index.html"><img src="_static/mark.svg" width="32" height="32" alt="">EidosSR</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="repo" href="https://github.com/TAO-MINGYU/EidosSR">GitHub <span aria-hidden="true">↗</span></a></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="repo" href="https://github.com/TAO-MINGYU/EidosSR">GitHub <span aria-hidden="true">↗</span></a></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="dimensions.html">Formula types and fit-time dimensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exponent_policy.html">Constant exponent domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loss_functions.html">Loss functions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="feature_selection.html">Selecting a feature budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="feature_sampling.html">Training-only variable sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="automatic_feature_engineering.html">Automatic feature engineering</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">User-defined population profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="afe_profiles.html">AFE and user-defined profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rnn_gpsr.html">RNN-GPSR initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lexicase.html">Epsilon-lexicase parent selection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="semantic_backprop.html">Semantic mutation, backsolve and crossover</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search_surrogate.html">Search surrogate</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="search_statistics.html">Search statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prediction_checkpoints.html">Prediction checkpoints</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="guide.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">User-defined population profiles</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="user-defined-population-profiles">
+<h1>User-defined population profiles<a class="headerlink" href="#user-defined-population-profiles" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">operator_generation_weights</span></code> optionally maps arities to nonnegative vectors in
+configured operator order. These priors affect stochastic operator births in
+initialization and structural mutations. They are independent of operator
+replacement affinity. Each nonempty vector must have positive total weight;
+omitted arities remain uniform. <code class="docutils literal notranslate"><span class="pre">operator_generation_exploration</span></code> mixes uniform
+draws with the prior, with default <code class="docutils literal notranslate"><span class="pre">0.2</span></code>. Both settings can be global or local to
+a profile. Missing or <code class="docutils literal notranslate"><span class="pre">None</span></code> local values inherit the global setting; an empty
+local weight mapping clears the global prior for that profile. In theoretical
+mode, random combinations sample operators using the effective profile weights.
+The fallback enumerates short legal expressions in configured operator order and
+can use an operator with zero birth weight.
+Changing effective birth controls requires a fresh search (<code class="docutils literal notranslate"><span class="pre">warm_start=False</span></code>).</p>
+<p>Profiles assign user-selected replacement priors and input visibility to groups
+of populations solving one shared regression task. Names have no built-in
+meaning. Loss, dimensions and expression constraints remain global.
+Mutation/crossover settings and exploration can be overridden independently
+per profile.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">eidossr</span><span class="w"> </span><span class="kn">import</span> <span class="n">EidosRegressor</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">EidosRegressor</span><span class="p">(</span>
+    <span class="n">populations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">binary_operators</span><span class="o">=</span><span class="p">[</span><span class="s2">"+"</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">],</span>
+    <span class="n">unary_operators</span><span class="o">=</span><span class="p">[],</span>
+    <span class="n">population_profiles</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"my_first_group"</span><span class="p">,</span>
+            <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+            <span class="s2">"operator_affinity"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="mi">1</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
+                <span class="mi">2</span><span class="p">:</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span>
+            <span class="p">},</span>
+            <span class="s2">"feature_affinity"</span><span class="p">:</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span>
+        <span class="p">},</span>
+        <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"my_second_group"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">},</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Fit this example to two input features. The two groups receive
+3 and 7 populations. Positive shares must sum to one. Largest-remainder rounding
+must give every group at least one population; very small positive shares can
+therefore require a larger <code class="docutils literal notranslate"><span class="pre">populations</span></code> setting.</p>
+<section id="public-configuration">
+<h2>Public configuration<a class="headerlink" href="#public-configuration" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">population_profiles</span></code> accepts dictionaries with these fields:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Contract</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>A nonempty string, unique among groups.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">share</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>A finite positive fraction of all populations; all shares sum to one.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">afe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Mark the sole generated-feature receiving profile when AFE is enabled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">operator_affinity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Local operator replacement matrices, overriding the global matrices.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">feature_affinity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>A local feature replacement matrix or a function returning one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">forbidden_features</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Original input names excluded from this profile.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_seeding</span></code></p></td>
+<td><p>Global</p></td>
+<td><p>Whether this group receives RNN-GPSR seeds; the global switch remains the master switch.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_seed_fraction</span></code></p></td>
+<td><p>Global</p></td>
+<td><p>Maximum seed fraction of each population’s full capacity.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rnn_gpsr_diversity_fraction</span></code></p></td>
+<td><p>Global</p></td>
+<td><p>Structural-diversity share of the selected seed quota.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The 13 <code class="docutils literal notranslate"><span class="pre">weight_*</span></code> fields</p></td>
+<td><p>Global effective weight</p></td>
+<td><p>Nonnegative relative mutation weights.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crossover_probability</span></code></p></td>
+<td><p>Global</p></td>
+<td><p>Probability in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">annealing</span></code>, <code class="docutils literal notranslate"><span class="pre">skip_mutation_failures</span></code></p></td>
+<td><p>Global</p></td>
+<td><p>Boolean switches.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alpha</span></code></p></td>
+<td><p>Global</p></td>
+<td><p>Finite positive annealing scale.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perturbation_factor</span></code></p></td>
+<td><p>Global</p></td>
+<td><p>Finite nonnegative constant perturbation scale.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">probability_negate_constant</span></code></p></td>
+<td><p>Global</p></td>
+<td><p>Constant sign-flip probability in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mutation_affinity</span></code></p></td>
+<td><p>Global</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;family&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mutation_affinity_strength</span></code></p></td>
+<td><p>Global</p></td>
+<td><p>Finite positive same-family operator weight.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mutation_affinity_exploration</span></code></p></td>
+<td><p>Global</p></td>
+<td><p>Uniform exploration mixture in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each scalar override is independent: omitting it or setting it to <code class="docutils literal notranslate"><span class="pre">None</span></code> inherits
+the already resolved global value. Explicit <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code> remain effective.
+Unspecified weights retain the global defaults, even when only one local weight
+is supplied. Overrides do not modify global settings or sibling profiles.</p>
+<p>The weight fields are <code class="docutils literal notranslate"><span class="pre">weight_add_node</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_insert_node</span></code>,
+<code class="docutils literal notranslate"><span class="pre">weight_delete_node</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_do_nothing</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_mutate_constant</span></code>,
+<code class="docutils literal notranslate"><span class="pre">weight_mutate_operator</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_mutate_feature</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_swap_operands</span></code>,
+<code class="docutils literal notranslate"><span class="pre">weight_rotate_tree</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_randomize</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_simplify</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_optimize</span></code>
+and <code class="docutils literal notranslate"><span class="pre">weight_backsolve</span></code>. Relative weights are still conditioned on legal
+operations and the internal adaptive mechanism. If none remain available,
+the attempt fails; <code class="docutils literal notranslate"><span class="pre">skip_mutation_failures</span></code> decides whether it replaces a member.
+<code class="docutils literal notranslate"><span class="pre">TemplateExpression</span></code> does not support backsolve: its backsolve weight is
+conditioned to zero, including when a profile supplies a positive value. A
+weight cannot enable an operation unsupported by the expression representation.
+<code class="docutils literal notranslate"><span class="pre">perturbation_factor=0</span></code> preserves the existing fixed minimum perturbation term;
+use <code class="docutils literal notranslate"><span class="pre">weight_mutate_constant=0</span></code> to disable that mutation. The constant sign-flip
+probability now follows its stated meaning: zero never flips and one always
+flips, correcting the former reversed comparison in both global and local use.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">population_profiles</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"local"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"weight_add_node"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+     <span class="s2">"crossover_probability"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"annealing"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"inherited"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">},</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Each entry defines a group, rather than one individual population. Group names
+must be unique. <code class="docutils literal notranslate"><span class="pre">population_profiles=None</span></code> uses the global search configuration.
+RNN overrides require <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_seed_strategy=&quot;profile_diverse&quot;</span></code>; see
+<a class="reference internal" href="rnn_gpsr.html"><span class="std std-doc">RNN-GPSR initialization</span></a>. Its global candidate and lightweight
+evolution budgets are divided among active groups, not repeated for every group.
+With AFE and profiles enabled, exactly one group must set <code class="docutils literal notranslate"><span class="pre">afe=True</span></code>; marking a
+group while AFE is disabled is rejected.</p>
+<p>The former top-level <code class="docutils literal notranslate"><span class="pre">population_profile_groups</span></code> and <code class="docutils literal notranslate"><span class="pre">afe_profile</span></code> parameters
+have been removed. Rename the group list to <code class="docutils literal notranslate"><span class="pre">population_profiles</span></code> and put
+<code class="docutils literal notranslate"><span class="pre">afe=True</span></code> on the former receiving group. A former per-population list must be
+rewritten as groups with explicit shares; there is no implicit remainder group.</p>
+<p>Removed profile fields are rejected: <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">role</span></code>,
+<code class="docutils literal notranslate"><span class="pre">operator_preference_strength</span></code>, <code class="docutils literal notranslate"><span class="pre">mutation_weights</span></code>, <code class="docutils literal notranslate"><span class="pre">crossover_weights</span></code> and
+<code class="docutils literal notranslate"><span class="pre">exploration_floor</span></code>. There are no algebraic, rational, periodic or other built-in
+profile presets. To migrate old configuration, replace <code class="docutils literal notranslate"><span class="pre">id</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span></code>, remove
+the obsolete fields and supply the desired matrices explicitly. Changing a
+profile requires a new search unless its effective configuration is unchanged.
+Old Python checkpoints can replay predictions, but obsolete profile dictionaries
+cannot resume search. Direct Julia serialized profiles from the old schema are
+not supported by the new three-field <code class="docutils literal notranslate"><span class="pre">IslandProfile</span></code> schema.</p>
+</section>
+<section id="affinity-semantics">
+<h2>Affinity semantics<a class="headerlink" href="#affinity-semantics" title="Link to this heading">#</a></h2>
+<p>Rows identify the current source operator/feature; columns identify replacement
+targets. Weights are relative, finite and nonnegative. Operator matrices match
+configured operator order and must include every arity through the configured
+maximum, including a <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">x</span> <span class="pre">0</span></code> matrix for an empty arity. Each nonempty operator
+row must retain a positive destination. Feature matrices are nonempty and square;
+an all-zero legal feature row uses uniform fallback.</p>
+<p>An explicit local matrix enables its corresponding replacement prior even when
+<code class="docutils literal notranslate"><span class="pre">mutation_affinity=&quot;none&quot;</span></code>. A feature override does not enable operator affinity,
+and an operator override does not enable feature affinity. Missing ordinary
+profile priors inherit the matching global matrix. The effective profile
+<code class="docutils literal notranslate"><span class="pre">mutation_affinity</span></code> chooses its mode; a local strength rebuilds family weights
+while preserving explicit global matrices. An explicit local operator matrix
+has precedence over both.</p>
+<p>The uniform exploration mixture uses the effective profile
+<code class="docutils literal notranslate"><span class="pre">mutation_affinity_exploration</span></code>. Matrix priors do not themselves change genetic
+operation weights. Zero affinity
+weights are soft sampling preferences and do not forbid operators or migrants.
+Use <code class="docutils literal notranslate"><span class="pre">forbidden_features</span></code> for hard input exclusion.</p>
+<p>Without AFE, local feature matrices address the final search column order,
+including any feature selection. With AFE, ordinary-profile matrices address
+original input names/order before augmentation and selection, then project by
+original identity. The selected AFE receiver’s local matrix addresses final
+search columns, including generated inputs.</p>
+<p>A callable makes this practical when the final columns are not known in advance:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">choose_feature_prior</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+    <span class="c1"># names is an immutable tuple in the matrix's actual column order.</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)))</span>
+    <span class="n">weights</span><span class="p">[:,</span> <span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"x2"</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">5.0</span>
+    <span class="k">return</span> <span class="n">weights</span>
+</pre></div>
+</div>
+<p>The callable is evaluated once per configured entry after preprocessing and must
+return a valid matrix of the indicated size. Constructor parameters remain intact
+for <code class="docutils literal notranslate"><span class="pre">get_params</span></code>, <code class="docutils literal notranslate"><span class="pre">set_params</span></code> and scikit-learn cloning. Use a top-level function
+if the estimator must be pickled.</p>
+</section>
+<section id="afe-and-migration">
+<h2>AFE and migration<a class="headerlink" href="#afe-and-migration" title="Link to this heading">#</a></h2>
+<p>See <a class="reference internal" href="afe_profiles.html"><span class="std std-doc">AFE profiles</span></a>. AFE requires exactly one receiving entry with
+<code class="docutils literal notranslate"><span class="pre">afe=True</span></code>; this flag does not activate AFE by itself.</p>
+<p>Ordinary <code class="docutils literal notranslate"><span class="pre">migration</span></code> has two channels: another population in the same Profile and
+a population in a different Profile. <code class="docutils literal notranslate"><span class="pre">migration_intra_profile_weight=0.6</span></code> and
+<code class="docutils literal notranslate"><span class="pre">migration_inter_profile_weight=0.4</span></code> select the channel by relative weight first,
+then select a source population uniformly inside it. With A=3 and B=7 populations,
+an A destination chooses its two A peers with total probability0.6 and the seven
+B populations with total probability0.4. Group size does not multiply channel
+weight. These are selection weights, not guaranteed fractions of copied members.</p>
+<p>Both weights accept finite nonnegative numbers and support Profile overrides.
+Missing/<code class="docutils literal notranslate"><span class="pre">None</span></code> inherits the global value; explicit zero disables that channel.
+An enabled nonempty channel receives all selection probability if its alternative
+is disabled or empty. Both zero means no ordinary migration. A singleton Profile
+can receive through its inter channel. Without Profiles all peers are intra;
+one population in total has no source. Both channels use the existing shared
+<code class="docutils literal notranslate"><span class="pre">fraction_replaced</span></code> budget and candidate <code class="docutils literal notranslate"><span class="pre">migration_policy</span></code>.
+An eligible source that has not yet published real candidates supplies no migrants;
+temporary initialization/storage populations never act as donors.
+Both <code class="docutils literal notranslate"><span class="pre">migration_policy</span></code> choices filter hard destination feature visibility;
+<code class="docutils literal notranslate"><span class="pre">best_plus_novelty</span></code> additionally removes duplicate structures and prefers lower
+cost representatives. HOF migration remains global and applies the same feature
+visibility. A migrated individual subsequently follows the destination’s priors.
+The independent <code class="docutils literal notranslate"><span class="pre">hof_migration</span></code> switch still permits compatible global HOF
+discoveries to enter any Profile. User/RNN seed injection is also separate from
+ordinary population migration. Disable these separate channels when testing
+ordinary migration isolation.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">EidosRegressor</span><span class="p">(</span>
+    <span class="n">populations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">migration_intra_profile_weight</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+    <span class="n">migration_inter_profile_weight</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">population_profiles</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"migration_inter_profile_weight"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">},</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>A receives ordinary migrants only from A; B inherits the global60/40 selection.
+HOF migration keeps its independent global semantics and replacement fraction.
+Changing resolved migration settings requires a new search (<code class="docutils literal notranslate"><span class="pre">warm_start=False</span></code>).
+Omitted/<code class="docutils literal notranslate"><span class="pre">None</span></code> and explicit equal inherited values retain the same configuration
+and can continue an existing search.</p>
+<p>Global objectives, dimensional validity, complexity bounds and other expression
+constraints still apply. Profile priors and additional migration paths do not
+guarantee higher search quality.</p>
+</section>
+<section id="semantic-replacement-overrides">
+<h2>Semantic replacement overrides<a class="headerlink" href="#semantic-replacement-overrides" title="Link to this heading">#</a></h2>
+<p>Profiles also accept <code class="docutils literal notranslate"><span class="pre">semantic_backprop</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_semantic_backprop</span></code> and
+<code class="docutils literal notranslate"><span class="pre">weight_semantic_crossover</span></code>. The configuration mapping merges field by field
+with global settings; omitted/None fields inherit and explicit zero weights
+disable the corresponding operation. See <a class="reference internal" href="semantic_backprop.html"><span class="std std-doc">semantic backpropagation</span></a>
+for library preparation, custom callbacks, defaults and supported representations.</p>
+</section>
+<section id="optional-formula-proposals-and-precision-selection">
+<h2>Optional formula proposals and precision selection<a class="headerlink" href="#optional-formula-proposals-and-precision-selection" title="Link to this heading">#</a></h2>
+<p>EidosSR can propose formulas from the current training data and insert them
+through <code class="docutils literal notranslate"><span class="pre">guesses</span></code>. Use this workflow with an ordinary scalar expression and
+unweighted mean squared error. Pass numeric training arrays and the exact search
+column names, in the same order. Specify the operator set and complexity bounds
+used by the estimator. The planner’s report shows the proposed formulas and their
+training-fold checks.</p>
+<p>The example uses two input columns named <code class="docutils literal notranslate"><span class="pre">phase</span></code> and <code class="docutils literal notranslate"><span class="pre">drive</span></code>, applies the
+feature hints globally, and explicitly chooses the formula used for prediction.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eidossr</span><span class="w"> </span><span class="kn">import</span> <span class="n">EidosRegressor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">eidossr.profile_compact_gaussian_guesses</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_profile_compact_gaussian_guesses</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">eidossr.profile_feature_affinity</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_profile_feature_affinity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">eidossr.profile_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">select_precise_profile_row</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"phase"</span><span class="p">,</span> <span class="s2">"drive"</span><span class="p">]</span>
+<span class="n">unary</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sin"</span><span class="p">,</span> <span class="s2">"cos"</span><span class="p">,</span> <span class="s2">"tanh"</span><span class="p">,</span> <span class="s2">"exp"</span><span class="p">]</span>
+<span class="n">binary</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"+"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">]</span>
+<span class="n">hints</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"oscillation"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"features"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"phase"</span><span class="p">],</span> <span class="s2">"operators"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"sin"</span><span class="p">,</span> <span class="s2">"cos"</span><span class="p">]}}</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"oscillation"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"phase"</span><span class="p">]},</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"general"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">},</span>
+<span class="p">]</span>
+<span class="n">pooled</span><span class="p">,</span> <span class="n">local</span><span class="p">,</span> <span class="n">affinity_report</span> <span class="o">=</span> <span class="n">plan_profile_feature_affinity</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">groups</span><span class="p">)</span>
+<span class="n">guesses</span><span class="p">,</span> <span class="n">proposal_report</span> <span class="o">=</span> <span class="n">plan_profile_compact_gaussian_guesses</span><span class="p">(</span>
+    <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">hints</span><span class="p">,</span> <span class="n">unary_operators</span><span class="o">=</span><span class="n">unary</span><span class="p">,</span>
+    <span class="n">binary_operators</span><span class="o">=</span><span class="n">binary</span><span class="p">,</span> <span class="n">grouped</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">maxsize</span><span class="o">=</span><span class="mi">38</span><span class="p">,</span> <span class="n">maxdepth</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">EidosRegressor</span><span class="p">(</span>
+    <span class="n">binary_operators</span><span class="o">=</span><span class="n">binary</span><span class="p">,</span> <span class="n">unary_operators</span><span class="o">=</span><span class="n">unary</span><span class="p">,</span> <span class="n">maxsize</span><span class="o">=</span><span class="mi">38</span><span class="p">,</span> <span class="n">maxdepth</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span>
+    <span class="n">guesses</span><span class="o">=</span><span class="n">guesses</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">variable_names</span><span class="o">=</span><span class="n">names</span><span class="p">,</span> <span class="n">feature_affinity</span><span class="o">=</span><span class="n">pooled</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+
+<span class="n">equations</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">equations_</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">select_precise_profile_row</span><span class="p">(</span><span class="n">equations</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">selected_row</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">get_best</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="n">position</span> <span class="o">=</span> <span class="n">equations</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+<span class="n">formula</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_best</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">position</span><span class="p">)[</span><span class="s2">"equation"</span><span class="p">]</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_new</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">position</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For a grouped run, call the planner with <code class="docutils literal notranslate"><span class="pre">grouped=True</span></code> and supply
+<code class="docutils literal notranslate"><span class="pre">population_profiles</span></code> in the estimator. Use each group’s <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">share</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">feature_affinity=local[name].tolist()</span></code> as its profile fields. Other priors can
+use the same global or per-profile options described above. When adding
+dimensional rules or nested constraints, pass only guesses that satisfy those
+rules. EidosSR raises an error if a supplied guess violates the search constraints.</p>
+<p>Precision selection uses the archived training losses. When candidates reach
+MSE at most <code class="docutils literal notranslate"><span class="pre">1e-18</span> <span class="pre">*</span> <span class="pre">var(y_train)</span></code>, it chooses the simplest among them,
+breaking ties by loss. Otherwise it uses the profile selector’s ordinary
+training-loss tolerance. Pass the returned position explicitly to subsequent
+calls that need that same equation.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="automatic_feature_engineering.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Automatic feature engineering</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="afe_profiles.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">AFE and user-defined profiles</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-configuration">Public configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#affinity-semantics">Affinity semantics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#afe-and-migration">AFE and migration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#semantic-replacement-overrides">Semantic replacement overrides</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-formula-proposals-and-precision-selection">Optional formula proposals and precision selection</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Mingyu Tao and contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><a href="project.html">Attribution and license</a></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

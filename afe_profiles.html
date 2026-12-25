@@ -1,0 +1,719 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>AFE and user-defined profiles &#8212; EidosSR 0.1.2</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/docs.css?v=19c2e2d7" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=e5353d3f"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'afe_profiles';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/filter.js?v=e629ee19"></script>
+    <link rel="canonical" href="https://tao-mingyu.github.io/EidosSR/afe_profiles.html" />
+    <link rel="icon" href="_static/mark.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="RNN-GPSR initialization" href="rnn_gpsr.html" />
+    <link rel="prev" title="User-defined population profiles" href="population_profiles.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item"><a class="eidos-brand" href="index.html"><img src="_static/mark.svg" width="32" height="32" alt="">EidosSR</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="repo" href="https://github.com/TAO-MINGYU/EidosSR">GitHub <span aria-hidden="true">↗</span></a></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="guide.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="repo" href="https://github.com/TAO-MINGYU/EidosSR">GitHub <span aria-hidden="true">↗</span></a></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="dimensions.html">Formula types and fit-time dimensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exponent_policy.html">Constant exponent domains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loss_functions.html">Loss functions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="feature_selection.html">Selecting a feature budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="feature_sampling.html">Training-only variable sampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="automatic_feature_engineering.html">Automatic feature engineering</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="population_profiles.html">User-defined population profiles</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">AFE and user-defined profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rnn_gpsr.html">RNN-GPSR initialization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lexicase.html">Epsilon-lexicase parent selection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="semantic_backprop.html">Semantic mutation, backsolve and crossover</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search_surrogate.html">Search surrogate</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="search_statistics.html">Search statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prediction_checkpoints.html">Prediction checkpoints</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="guide.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">AFE and user-defined profiles</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="afe-and-user-defined-profiles">
+<h1>AFE and user-defined profiles<a class="headerlink" href="#afe-and-user-defined-profiles" title="Link to this heading">#</a></h1>
+<p>The FEAT-like engine’s <code class="docutils literal notranslate"><span class="pre">max_seed_nodes</span></code> limits generated-feature seeds. Raw
+variables remain in every downstream regression and search input; they do not
+consume the generated singleton proposal budget. Tight budgets can therefore
+evaluate nonlinear features even when the raw input has more columns than
+the seed limit. This does not guarantee that the bounded proposal set covers
+every useful expression or input column.</p>
+<p><code class="docutils literal notranslate"><span class="pre">FEATEngineConfig.seed_layout=&quot;balanced&quot;</span></code> explicitly mixes raw/unary products
+such as <code class="docutils literal notranslate"><span class="pre">sin(x0)*x1</span></code> into that bounded library. It keeps atomic seeds and
+interleaves two such products with one legacy compound. The default is
+<code class="docutils literal notranslate"><span class="pre">&quot;legacy&quot;</span></code>, preserving the existing library and random draws. An unavailable
+multiplication/unary grammar, insufficient depth, or unsupported products use
+the legacy library; the FEAT report’s <code class="docutils literal notranslate"><span class="pre">seed_layout</span></code> record describes the actual
+policy and mixed seed counts. This heuristic uses only input columns and the
+configured vocabulary. Both layouts now stream base candidates in the original order and preserve
+random-padding draws, avoiding construction of unused quadratic pools. Extra
+products are also generated lazily. Candidate evaluation can still grow with
+input width or rejected nodes. Selection, domain,
+dimension and expanded-complexity checks remain in force. Compare policies on
+independent validation data within the full preparation and search budget.</p>
+<p><code class="docutils literal notranslate"><span class="pre">seed_layout=&quot;round_robin&quot;</span></code> is a separate explicit policy for tight libraries
+with more input columns. It visits all eligible unary inputs at one cyclic
+raw-partner offset before moving to the next offset, using the same atomic
+seeds and two-products/one-compound schedule as <code class="docutils literal notranslate"><span class="pre">balanced</span></code>. This improves input
+coverage in a short prefix; it does not cover every pair at a fixed small cap.
+Both policies exclude deterministic same-column raw/unary products; mutation
+can still construct them. Check the actual seed-layout report and generation
+counts, and compare policies on independent validation problems. The default
+and existing <code class="docutils literal notranslate"><span class="pre">balanced</span></code> ordering are unchanged.</p>
+<p><code class="docutils literal notranslate"><span class="pre">FEATEngineConfig.evolution_reserve</span></code> can explicitly reserve candidate evaluations
+for evolution within the existing <code class="docutils literal notranslate"><span class="pre">max_evaluations</span></code> budget. Its default is 0,
+preserving the old allocation and reports. For example, reserve 16 out of 64 to
+limit all initialization, including residual beam work, to 48. The reserve must
+be a nonnegative integer leaving at least <code class="docutils literal notranslate"><span class="pre">population_size</span></code> initial evaluations.
+Evolution may also use unused initialization budget; the reserve is not a cap on
+its work or a guarantee of useful new offspring or a requested generation count.
+Check the optional <code class="docutils literal notranslate"><span class="pre">evaluation_allocation</span></code> record: initialization/evolution
+counts, unused reserve and remaining budget count unique FEAT candidates, not
+all physical work or CPU time. A nonzero reserve can trade useful initial
+combinations for mutations, so compare the complete fit and validation outcome.</p>
+<p>Raw variables remain available as operands inside a generated-feature mutation.
+For example, a <code class="docutils literal notranslate"><span class="pre">sin(x0)</span></code> subtree can combine with raw <code class="docutils literal notranslate"><span class="pre">x1</span></code>; noncommutative
+operators can use the raw operand on either side. These operands are created on
+demand and do not occupy generated seed slots or become duplicate standalone
+feature proposals. Existing depth, domain and dimensional checks still apply.</p>
+<p>FEAT can also prepare one sparse initial expression with <code class="docutils literal notranslate"><span class="pre">seed_search=True</span></code>
+and a positive <code class="docutils literal notranslate"><span class="pre">seed_max_terms</span></code> budget (default 3) in <code class="docutils literal notranslate"><span class="pre">FEATEngineConfig</span></code>. Both
+automatic feature engineering and its FEAT engine must be enabled. The option
+defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>; it adds no seed preparation to the ordinary AFE workflow.
+The formula uses raw inputs and selected generated columns at their expanded
+complexities. It is selected using the engine’s private training/construction
+rows, checked against its independent internal validation threshold, and then
+refitted on the full training set. It does not read external validation or test
+data. The native backend checks vocabulary, complexity, depth and finite
+predictions before the initial expression enters normal true-loss evaluation.</p>
+<p>This initialization currently applies to ordinary empirical real single-output
+searches without explicit <code class="docutils literal notranslate"><span class="pre">guesses</span></code>, RNN seeding or population profiles. Existing
+initialization choices take priority. Check
+<code class="docutils literal notranslate"><span class="pre">feature_engineering_report_[&quot;search_initialization&quot;]</span></code> for an accepted seed or
+the reason it was skipped, including removed features or incompatible native
+constraints. The record retains preparation time and successful linear-solve
+and preview counts; these are incomplete physical-work counters. Include all
+preparation in the total fit budget. A good internal proxy is not evidence that
+the resulting symbolic search improves validation quality.</p>
+<p>Nonfinite internal validation or baseline metrics reject an automatic seed
+before its full-training refit. The diagnostic record stores unavailable metric
+values as <code class="docutils literal notranslate"><span class="pre">None</span></code> (JSON <code class="docutils literal notranslate"><span class="pre">null</span></code>) and retains the reason for rejection.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">auto_feature_engineering=True</span></code> and profiles are configured, mark exactly one
+receiving group with <code class="docutils literal notranslate"><span class="pre">afe=True</span></code> inside <code class="docutils literal notranslate"><span class="pre">population_profiles</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">population_profiles</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"raw_search"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"my_generated_search"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"afe"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+<span class="p">]</span>
+<span class="c1"># EidosRegressor(..., auto_feature_engineering=True,</span>
+<span class="c1">#               population_profiles=population_profiles)</span>
+</pre></div>
+</div>
+<p>Names are freely chosen. The optional <code class="docutils literal notranslate"><span class="pre">afe</span></code> field defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>; it marks
+a receiver and does not enable feature generation. AFE without profiles needs
+no receiver. Non-boolean flags, multiple receivers and <code class="docutils literal notranslate"><span class="pre">afe=True</span></code> while AFE is
+disabled are rejected. There is no reserved <code class="docutils literal notranslate"><span class="pre">AFE</span></code> name or <code class="docutils literal notranslate"><span class="pre">role</span></code>. The receiver
+can reference legal original inputs and generated columns from either enabled
+feature engine. Other groups use original inputs only.</p>
+<p>The receiver defaults to uniform legal feature sampling and ignores global raw
+feature affinity. It can override uniform replacement sampling with its own
+<code class="docutils literal notranslate"><span class="pre">feature_affinity</span></code> matrix or matrix-building function. Its matrix addresses final
+search names/order; a builder receives those names after augmentation and feature
+selection. No generated-feature weights are invented. An explicit local prior
+also works when global <code class="docutils literal notranslate"><span class="pre">mutation_affinity=&quot;none&quot;</span></code>. Random new leaves remain
+uniform over legal variables; affinity controls feature replacement.</p>
+<p>Ordinary profiles may each override global <code class="docutils literal notranslate"><span class="pre">feature_affinity</span></code>. All profiles, including the receiver, also support the independent scalar search
+overrides documented in <a class="reference internal" href="population_profiles.html"><span class="std std-doc">population profiles</span></a>. Omitted
+or <code class="docutils literal notranslate"><span class="pre">None</span></code> scalar fields inherit global values; these settings never widen the
+hard feature scope.</p>
+<p>In joint AFE mode,
+ordinary local matrices and the global matrix address the original input names
+and order; weights project into selected raw inputs without renumbering the
+expression’s shared column identifiers. Ordinary builders receive original names.
+Without AFE, the existing final-search-column matrix contract applies.</p>
+<p>Every profile may set <code class="docutils literal notranslate"><span class="pre">forbidden_features=[&quot;x3&quot;]</span></code>, using original input names.
+This removes that input and all generated features depending on it. Unknown
+names are rejected and every profile must retain at least one legal variable
+after feature selection. Profile names must be unique.</p>
+<p>Scope checks cover initialization, dimensional proposals, mutation, constraints,
+parents, survival, seed injection, saved populations and migration. Ordinary
+population migration chooses weighted intra/inter-Profile source channels. Both
+migration policies continue to check feature
+visibility. The separate global HOF and seed channels also enforce this
+restriction, so ordinary profiles cannot receive expressions referencing generated
+columns. Legal discoveries remain in the shared HOF.</p>
+<p>The RNN-GPSR <code class="docutils literal notranslate"><span class="pre">profile_diverse</span></code> strategy allocates its existing total budget across
+active Profiles and builds candidates under each destination’s scope. Only the
+receiver may use generated columns. The <code class="docutils literal notranslate"><span class="pre">legacy</span></code> strategy builds its shared pool
+using the selected receiving Profile. Injection rechecks destination visibility
+in both strategies; see <a class="reference internal" href="rnn_gpsr.html"><span class="std std-doc">RNN-GPSR initialization</span></a>. If no features
+are generated, the receiver keeps its configured share and searches legal raw
+inputs. AFE without profiles requires no receiver. Prediction still replays the
+fitted feature definitions. Existing AFE restrictions on warm start,
+weighted/uncertainty fitting remain. The Python frontend supports ordinary
+numeric values; custom-value TypeSpec configuration is available only in Julia.</p>
+<p>The fitted AFE report contains <code class="docutils literal notranslate"><span class="pre">profile_feature_scope</span></code>, including
+<code class="docutils literal notranslate"><span class="pre">available_features</span></code> and <code class="docutils literal notranslate"><span class="pre">uniform_feature_sampling</span></code> for every profile. Uniform
+replacement priors do not imply equal final feature use or equal learned RNN
+proposal probabilities.</p>
+<p>Template scope follows dataset-column argument bindings, including fixed combiner
+references. Direct reversed bindings project feature affinity into local argument
+order. Composite bindings have no automatic affinity aggregation rule and reject
+non-null feature affinity. Template parameters are separate from input features.
+These rules neither expand generated features into editable Julia subtrees nor
+turn operator affinity into a hard operator allowlist.</p>
+<section id="training-only-screened-seeds">
+<h2>Training-only screened seeds<a class="headerlink" href="#training-only-screened-seeds" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">feat_engine.seed_layout=&quot;screened&quot;</span></code> explicitly ranks grammar-derived raw/unary
+products using the private training split’s raw Ridge residual. It includes
+same-column products and eligible deeper unary expressions. The existing raw
+baseline fit is reused; one additional training prediction is made, with no
+additional regression fit. Construction/validation targets are not used for
+this ranking. Full FEAT candidate evaluation and acceptance still use their
+existing separate splits; native search still evaluates actual loss.</p>
+<p>The positive integer <code class="docutils literal notranslate"><span class="pre">seed_screen_budget</span></code> defaults to 256 and bounds product
+attempts, including rejected products. These correlation proxies and the extra
+training prediction are additional work outside <code class="docutils literal notranslate"><span class="pre">max_evaluations</span></code>; include all
+preparation in total fit cost. The cyclic bounded prefix does not enumerate
+every pair for wide data. Ranking does not guarantee the best candidate or a
+benefit on every problem. The default remains <code class="docutils literal notranslate"><span class="pre">seed_layout=&quot;legacy&quot;</span></code>.</p>
+<p>Atomic seeds are retained; ranked products and legacy compounds share remaining
+slots in a two-to-one order. Depth, numerical support, dimensions and expanded
+complexity checks remain applicable. Unavailable grammar, slots or an inactive
+training residual retain the legacy library. Inspect the actual <code class="docutils literal notranslate"><span class="pre">seed_layout</span></code>
+report, its fallback reason and <code class="docutils literal notranslate"><span class="pre">screening</span></code> counters;
+<code class="docutils literal notranslate"><span class="pre">physical_work_complete=False</span></code> records that these are not total physical work.</p>
+</section>
+<section id="bounded-numerical-support-reuse">
+<h2>Bounded numerical support reuse<a class="headerlink" href="#bounded-numerical-support-reuse" title="Link to this heading">#</a></h2>
+<p>FEAT reuses numerical feature values and their intermediate-domain validity
+masks while fitting. Reuse is limited to immutable node identity and the three
+owned private-split input arrays. The cache retains object references to avoid
+ID reuse and does not use rounded expression signatures. External inputs and
+post-fit calls are recomputed; no cache state enters prediction or checkpoints.</p>
+<p>The numeric payload is capped at 8 MiB per FEAT fit; dictionary/reference
+bookkeeping is additional. Once full, uncached nodes are computed normally.
+Storage is cleared on success, disabled fits and exceptions. This changes
+preparation work, with the same numerical support, scores, candidates and search
+budgets. A local matrix-replay speedup is not evidence of whole-search speedup.</p>
+</section>
+<section id="exact-floating-point-feature-identities-and-expressions">
+<h2>Exact floating-point feature identities and expressions<a class="headerlink" href="#exact-floating-point-feature-identities-and-expressions" title="Link to this heading">#</a></h2>
+<p>Constants and power exponents retain the old compact token when it round-trips
+to the same Float64 value; otherwise the shortest lossless representation is
+used. Negative zero is emitted as <code class="docutils literal notranslate"><span class="pre">-0.0</span></code> so executable literals retain its sign.
+This prevents close numerical candidates from sharing a rounded signature and
+keeps rendered expressions consistent with the stored numerical tree.</p>
+<p>Variable-only trees and ordinary exact compact tokens keep their identifiers.
+Previously rounded constants/exponents and negative-zero labels may change in
+newly generated metadata. Existing trusted pickles retain their numeric node
+values and saved metadata strings; old reports are not silently rewritten. AFE
+prediction already replays stored nodes, and native search receives augmented
+columns. Do not interpret corrected rendering as measured GP accuracy/speed.</p>
+</section>
+<section id="bounded-periodic-feature-parameters">
+<h2>Bounded periodic feature parameters<a class="headerlink" href="#bounded-periodic-feature-parameters" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">feature_engineering_config[&quot;feat_engine&quot;][&quot;parameterized_trig_budget&quot;]</span></code> is an
+opt-in non-negative integer, default <code class="docutils literal notranslate"><span class="pre">0</span></code>. A positive value bounds additional
+small projection solves, including finite-difference probes, while proposing
+at most two <code class="docutils literal notranslate"><span class="pre">sin(frequency*x</span> <span class="pre">+</span> <span class="pre">phase)</span></code> atoms. This requires <code class="docutils literal notranslate"><span class="pre">sin</span></code>, <code class="docutils literal notranslate"><span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">mul</span></code>
+and <code class="docutils literal notranslate"><span class="pre">max_depth</span> <span class="pre">&gt;=</span> <span class="pre">3</span></code>; it fits only private training rows and selects columns
+and refinements on construction rows. Ordinary FEAT validation, dimensions,
+full-row support and expanded complexity still apply. The probe skips
+underdetermined projections; standardized frequencies are bounded to
+<code class="docutils literal notranslate"><span class="pre">[0.125,</span> <span class="pre">8]</span></code>, so coverage and globally optimal parameters are not guaranteed.</p>
+<p>Inspect <code class="docutils literal notranslate"><span class="pre">engine_reports[&quot;feat&quot;][&quot;periodic_parameter_search&quot;]</span></code>. Its additional
+work is separate from <code class="docutils literal notranslate"><span class="pre">max_evaluations</span></code> and must be included in total CPU time.
+The feature count and existing seed/evaluation budgets remain bounded. This is
+not general constant optimization or a search over arbitrary affine mixtures
+of variables. The default path and its reports remain unchanged when disabled.</p>
+<p><code class="docutils literal notranslate"><span class="pre">complexity_tiebreak</span></code> contributes an additive complexity cost to normalized
+validation error during FEAT selection. A positive value can favor a shorter
+approximation over a more accurate expression. For a declared noise-free
+precision target, comparing <code class="docutils literal notranslate"><span class="pre">0.0</span></code> is reasonable on development data; preserve
+the protocol’s selection rule for formal comparisons.</p>
+</section>
+<section id="optional-two-input-periodic-phases">
+<h2>Optional two-input periodic phases<a class="headerlink" href="#optional-two-input-periodic-phases" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">FEATEngineConfig.parameterized_trig_pair_budget=0</span></code> disables this development
+option. A positive budget (for example1024) attempts one <code class="docutils literal notranslate"><span class="pre">sin(a*x_i+b*x_j+phase)</span></code>
+atom; set <code class="docutils literal notranslate"><span class="pre">max_depth&gt;=4</span></code>, include <code class="docutils literal notranslate"><span class="pre">sin</span></code>, <code class="docutils literal notranslate"><span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">mul</span></code>, and provide at least two
+dimensionally eligible nonconstant inputs. Existing univariate parameter work
+has its own independent <code class="docutils literal notranslate"><span class="pre">parameterized_trig_budget</span></code> and remains unchanged.
+All small projection attempts, including finite differences, count toward the
+pair budget. Training rows rank a bounded grid and refine at most three pairs;
+construction rows choose the result, then ordinary FEAT validation applies.
+Only completed pair grids are candidates; partial enumeration and budget exits
+are reported. Inputs use private-training standardization, std threshold1e-10,
+first standardized frequency bounds[.125,8] and second[-8,8]. This is one bounded
+two-input atom, not arbitrary multivariate periodic discovery. Check
+<code class="docutils literal notranslate"><span class="pre">periodic_pair_parameter_search</span></code>, actual solve counts, support and skip reasons;
+include the extra preparation in the full fit budget. Default reports and RNG
+are unchanged when disabled. Public native search benefit is still unproven.</p>
+</section>
+<section id="optional-nonperiodic-feature-parameters">
+<h2>Optional nonperiodic feature parameters<a class="headerlink" href="#optional-nonperiodic-feature-parameters" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">FEATEngineConfig.parameterized_curve_budget</span></code> is a non-negative integer,
+default <code class="docutils literal notranslate"><span class="pre">0</span></code>. A positive value, such as <code class="docutils literal notranslate"><span class="pre">512</span></code>, proposes at most two
+<code class="docutils literal notranslate"><span class="pre">exp(a*x+b)</span></code> or <code class="docutils literal notranslate"><span class="pre">1/(a*x+b)</span></code> atoms using private training and construction rows.
+Enable the corresponding <code class="docutils literal notranslate"><span class="pre">exp</span></code> or <code class="docutils literal notranslate"><span class="pre">reciprocal</span></code> vocabulary, include <code class="docutils literal notranslate"><span class="pre">add</span></code> and
+<code class="docutils literal notranslate"><span class="pre">mul</span></code>, and set <code class="docutils literal notranslate"><span class="pre">max_depth&gt;=3</span></code>. Inputs must support dimensionless scalar offsets;
+the engine does not infer units for fitted float constants. Original inputs
+remain available. Full-training support, dimensions, expanded complexity and
+ordinary internal FEAT validation still decide whether a proposal is accepted.</p>
+<p>The bounded search retains a small family-diverse set of one-atom prefixes
+before jointly refining two-atom candidates. It allows at most one atom of each
+family per input column. Standardized exponential rates lie in <code class="docutils literal notranslate"><span class="pre">[-8,8]</span></code>;
+reciprocal poles are outside the private-training/construction interval, with
+standardized distance in <code class="docutils literal notranslate"><span class="pre">[0.02,16]</span></code>. These bounds and the finite candidate
+budget do not guarantee the best formula or parameter values.</p>
+<p>Inspect <code class="docutils literal notranslate"><span class="pre">engine_reports[&quot;feat&quot;][&quot;curve_parameter_search&quot;]</span></code>, including
+<code class="docutils literal notranslate"><span class="pre">small_projection_solves</span></code>, <code class="docutils literal notranslate"><span class="pre">failed_projection_attempts</span></code>, <code class="docutils literal notranslate"><span class="pre">budget_exhausted</span></code>,
+<code class="docutils literal notranslate"><span class="pre">refinement_candidates</span></code>, <code class="docutils literal notranslate"><span class="pre">supported_nodes</span></code> and skip reasons. Every small
+projection attempt, including optimizer finite differences and failures,
+counts toward this extra budget. It is separate from <code class="docutils literal notranslate"><span class="pre">max_evaluations</span></code> and
+from the periodic budgets; include all preparation in full fit CPU time.
+The selected engineering-feature parameters remain fixed during downstream
+native search. <code class="docutils literal notranslate"><span class="pre">seed_search=True</span></code> can use accepted atoms through the existing
+initialization policy and its compatibility checks.</p>
+<p>Independent component probes cover single/two exponentials, left/right
+reciprocal poles, mixed families, noise, input scaling and a late relevant
+column. They are component evidence; actual native-search quality and full fit
+cost still require a matched small comparison. This optional development
+feature is not a formal benchmark result or a default recommendation.</p>
+<p>The opt-in nonperiodic curve search preserves a jointly fitted pair after
+support checks and seed-library truncation. FEAT scores that pair using one
+existing initialization slot before singleton ranking, then applies its usual
+construction and internal validation gates. The total FEAT evaluation budget
+and evolution reserve remain unchanged. This does not guarantee recovery or
+a performance gain for arbitrary tasks.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="population_profiles.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">User-defined population profiles</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="rnn_gpsr.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">RNN-GPSR initialization</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-only-screened-seeds">Training-only screened seeds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bounded-numerical-support-reuse">Bounded numerical support reuse</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exact-floating-point-feature-identities-and-expressions">Exact floating-point feature identities and expressions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bounded-periodic-feature-parameters">Bounded periodic feature parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-two-input-periodic-phases">Optional two-input periodic phases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-nonperiodic-feature-parameters">Optional nonperiodic feature parameters</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Mingyu Tao and contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><a href="project.html">Attribution and license</a></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
