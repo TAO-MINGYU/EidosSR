@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/docs.css?v=19c2e2d7" />
     <link rel="stylesheet" type="text/css" href="_static/navigation.css?v=0c1d0652" />
-    <link rel="stylesheet" type="text/css" href="_static/reference.css?v=b45bea09" />
+    <link rel="stylesheet" type="text/css" href="_static/reference.css?v=e0cc9852" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -49,7 +49,7 @@
     <script src="_static/copybutton.js?v=f281be69"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'algorithms';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="_static/filter.js?v=65aa724c"></script>
+    <script src="_static/filter.js?v=7c692a72"></script>
     <script src="_static/navigation.js?v=7ee0a5e7"></script>
     <link rel="canonical" href="https://tao-mingyu.github.io/EidosSR/algorithms.html" />
     <link rel="icon" href="_static/mark.svg"/>
@@ -136,9 +136,9 @@
   <details>
     <summary>Python</summary>
     <div>
-      <a href="index.html">Python · EidosSR</a>
-      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/">Julia · EidosSRCore.jl</a>
-      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/api.html">Julia API</a>
+      
+      <a href="#" aria-current="page">Python</a>
+      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/algorithms.html">Julia</a>
     </div>
   </details>
   <details>
@@ -194,10 +194,6 @@
   
 
   
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
 </div>
 
     </header>
@@ -209,7 +205,7 @@
       
       
       <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -234,9 +230,9 @@
   <details>
     <summary>Python</summary>
     <div>
-      <a href="index.html">Python · EidosSR</a>
-      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/">Julia · EidosSRCore.jl</a>
-      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/api.html">Julia API</a>
+      
+      <a href="#" aria-current="page">Python</a>
+      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/algorithms.html">Julia</a>
     </div>
   </details>
   <details>
@@ -270,6 +266,76 @@
     
     
   </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="api-nav" aria-label="Python algorithms">
+  <a class="api-start" href="#">Python algorithms</a>
+  
+  <details open>
+    <summary>Training data</summary>
+    <div>
+      
+      <a href="#inputs-and-targets">Inputs and targets</a>
+      
+      <a href="#weights-and-uncertainty">Weights and uncertainty</a>
+      
+    </div>
+  </details>
+  
+  <details open>
+    <summary>AFE</summary>
+    <div>
+      
+      <a href="#surrogate-proposals">Surrogate proposals</a>
+      
+      <a href="#feat-bundles">FEAT bundles</a>
+      
+      <a href="#selection-and-sampling">Selection and sampling</a>
+      
+    </div>
+  </details>
+  
+  <details open>
+    <summary>RNN-GPSR</summary>
+    <div>
+      
+      <a href="#training-the-generator">Training the generator</a>
+      
+      <a href="#sampling-expressions">Sampling expressions</a>
+      
+      <a href="#reading-feedback">Reading feedback</a>
+      
+    </div>
+  </details>
+  
+  <details open>
+    <summary>GPSR configuration</summary>
+    <div>
+      
+      <a href="#population-profiles">Population profiles</a>
+      
+      <a href="#parent-selection-settings">Parent selection settings</a>
+      
+      <a href="#search-controls">Search controls</a>
+      
+    </div>
+  </details>
+  
+  <details open>
+    <summary>Prediction and export</summary>
+    <div>
+      
+      <a href="#choosing-an-equation">Choosing an equation</a>
+      
+      <a href="#replaying-features">Replaying features</a>
+      
+    </div>
+  </details>
+  
+</nav></div>
+    </div>
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
@@ -318,52 +384,129 @@
                   
   <section id="algorithm-design">
 <h1>Algorithm design<a class="headerlink" href="#algorithm-design" title="Link to this heading">#</a></h1>
-<p>Follow an observation from the training matrix to an equation you can evaluate. EidosSR prepares the inputs in Python, then hands the search to EidosSRCore.jl.</p>
-<figure class="design-map"><div class="map-label">Before evolution</div><div class="lane start"><a class="map-step" href="api.html#data"><b>Data</b><small>X, y and units</small></a><a class="map-step" href="api.html#afe"><b>AFE</b><small>Build features</small></a><a class="map-step" href="api.html#features"><b>Selection</b><small>Keep columns</small></a><a class="map-step" href="api.html#rnn"><b>RNN-GPSR</b><small>Propose trees</small></a><a class="map-step" href="api.html#population"><b>Populations</b><small>Initialize</small></a></div><div class="map-label">Evolution cycle</div><div class="lane loop"><a class="map-step" href="api.html#selection"><span>1</span><b>Parents</b><small>Tournament or ε-lexicase</small></a><a class="map-step" href="api.html#variation"><span>2</span><b>Variation</b><small>Mutate or cross trees</small></a><a class="map-step" href="api.html#dimensions"><span>3</span><b>Legality</b><small>Units, depth and scope</small></a><a class="map-step" href="api.html#refinement"><span>4</span><b>Refinement</b><small>Tune constants</small></a><a class="map-step" href="api.html#loss"><span>5</span><b>Evaluation</b><small>Measure training loss</small></a><a class="map-step" href="api.html#selection"><span>6</span><b>Survival</b><small>Compare age and fitness</small></a></div><div class="loop-note"><a href="api.html#profiles">Profiles</a><span>↻ Repeat across populations</span><a href="api.html#surrogate">Surrogate</a></div><div class="map-label">Archive and output</div><div class="lane end"><a class="map-step" href="api.html#output"><b>Pareto frontier</b><small>Compare loss and size</small></a><a class="map-step" href="api.html#output"><b>Select a row</b><small>Check predictions</small></a><a class="map-step" href="api.html#methods"><b>Export</b><small>SymPy, JAX or Torch</small></a></div><figcaption>Choose any stage to open its API. AFE, feature selection, recurrent seeding and surrogate screening are optional.</figcaption></figure><section id="how-an-input-becomes-a-search-feature">
-<h2>How an input becomes a search feature<a class="headerlink" href="#how-an-input-becomes-a-search-feature" title="Link to this heading">#</a></h2>
-<p>Suppose that the target is a rate and the measurements are distance <code class="docutils literal notranslate"><span class="pre">d</span></code> and time <code class="docutils literal notranslate"><span class="pre">t</span></code>.
-The search could discover <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">/</span> <span class="pre">t</span></code> by joining two leaves with a division node.
-Automatic feature engineering (AFE) can also propose the ratio as a new column.
-These paths give the search different ways to reach the same expression.</p>
+<p>Follow <code class="docutils literal notranslate"><span class="pre">EidosRegressor</span></code> from a table of observations to a prediction. The Python estimator builds the training features, configures the search and turns the returned equations into a fitted model.</p>
+<figure class="design-map">
+<div class="map-label">Prepare training data</div>
+<div class="lane">
+<a class="map-step" href="api.html#data"><b>Inputs</b><small>Rows and targets</small></a>
+<a class="map-step" href="api.html#afe"><b>AFE</b><small>Build features</small></a>
+<a class="map-step" href="api.html#features"><b>Selection</b><small>Keep columns</small></a>
+</div>
+<div class="map-label">Configure the search</div>
+<div class="lane policy">
+<a class="map-step" href="api.html#rnn"><svg aria-hidden="true"><use href="_static/art/steps.svg#wave"/></svg><b>RNN-GPSR</b><small>Optional proposals</small></a>
+<a class="map-step" href="api.html#profiles"><svg aria-hidden="true"><use href="_static/art/steps.svg#fork"/></svg><b>Profiles</b><small>Assign columns</small></a>
+<a class="map-step" href="api.html#budget"><svg aria-hidden="true"><use href="_static/art/steps.svg#clock"/></svg><b>GPSR settings</b><small>Set the budget</small></a>
+</div>
+<div class="handoff"><span>↓</span> EidosSRCore.jl runs the search and returns candidate equations <span>↓</span></div>
+<div class="map-label">Use the fitted estimator</div>
+<div class="lane">
+<a class="map-step" href="api.html#fitted-attributes"><b>Inspect</b><small>Read reports</small></a>
+<a class="map-step" href="api.html#output"><b>Select</b><small>Compare rows</small></a>
+<a class="map-step" href="api.html#methods"><b>Predict</b><small>Replay features</small></a>
+</div>
+<figcaption>Choose a step to open its Python API. Feature generation, column selection and recurrent proposals are optional.</figcaption>
+</figure><section id="training-data">
+<span id="how-an-input-becomes-a-search-feature"></span><h2>Training data<a class="headerlink" href="#training-data" title="Link to this heading">#</a></h2>
+<section id="inputs-and-targets">
+<h3>Inputs and targets<a class="headerlink" href="#inputs-and-targets" title="Link to this heading">#</a></h3>
+<p>Suppose each observation records distance <code class="docutils literal notranslate"><span class="pre">d</span></code> and time <code class="docutils literal notranslate"><span class="pre">t</span></code>, and the target is a rate.
+Pass an <code class="docutils literal notranslate"><span class="pre">X</span></code> with shape <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">2)</span></code> and a one-dimensional <code class="docutils literal notranslate"><span class="pre">y</span></code> to
+<a class="reference internal" href="api.html#data"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">model.fit</span></code></span></a>. A row such as <code class="docutils literal notranslate"><span class="pre">[12,</span> <span class="pre">3]</span></code> represents one observation.
+Keep the test rows separate before fitting. Both feature generation and column ranking can use <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+</section>
+<section id="weights-and-uncertainty">
+<h3>Weights and uncertainty<a class="headerlink" href="#weights-and-uncertainty" title="Link to this heading">#</a></h3>
+<p>Weights describe how much influence a training observation should have.
+Measurement uncertainties describe its error scale. Choose a compatible
+<a class="reference internal" href="loss_functions.html"><span class="std std-doc">loss and uncertainty mode</span></a> before preprocessing.
+The estimator validates the shapes against the target and keeps the observation
+order when it prepares the search matrix.</p>
+</section>
+</section>
+<section id="afe">
+<h2>AFE<a class="headerlink" href="#afe" title="Link to this heading">#</a></h2>
+<section id="surrogate-proposals">
+<h3>Surrogate proposals<a class="headerlink" href="#surrogate-proposals" title="Link to this heading">#</a></h3>
+<p>With <a class="reference internal" href="automatic_feature_engineering.html"><span class="std std-doc">automatic feature engineering</span></a> enabled,
+the surrogate engine can test whether changing <code class="docutils literal notranslate"><span class="pre">d</span></code> and <code class="docutils literal notranslate"><span class="pre">t</span></code> together leaves the
+predicted rate approximately unchanged. For instance, <code class="docutils literal notranslate"><span class="pre">[12,</span> <span class="pre">3]</span></code> and <code class="docutils literal notranslate"><span class="pre">[24,</span> <span class="pre">6]</span></code>
+have the same ratio. This gives the engine a reason to test <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">/</span> <span class="pre">t</span></code> as a
+candidate column. Domain and validation checks still apply.
+Read <a class="reference internal" href="api.html#afe-surrogate"><span class="std std-ref">the surrogate controls</span></a> and inspect
+<code class="docutils literal notranslate"><span class="pre">feature_engineering_engine_reports_</span></code> to see which proposals passed.</p>
+</section>
+<section id="feat-bundles">
+<h3>FEAT bundles<a class="headerlink" href="#feat-bundles" title="Link to this heading">#</a></h3>
+<p>The <a class="reference internal" href="api.html#afe-feat"><span class="std std-ref">FEAT engine</span></a> evolves small sets of expression trees. It fits a
+proxy on a construction split and scores a whole bundle on validation rows.
+Compare <code class="docutils literal notranslate"><span class="pre">validation_nmse</span></code> with <code class="docutils literal notranslate"><span class="pre">baseline_validation_nmse</span></code> in a bundle record.
+A lower normalized mean squared error means that the bundle improved this proxy
+on the validation split. The final equation may use only part of the bundle.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Stage</p></th>
-<th class="head"><p>What changes</p></th>
-<th class="head"><p>What to inspect after fitting</p></th>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>Fitted attribute</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api.html#afe-surrogate"><span class="std std-ref">Surrogate AFE</span></a></p></td>
-<td><p>A learned response is probed for approximate symmetries and separable terms.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">feature_engineering_engine_reports_</span></code></p></td>
+<tr class="row-even"><td><p>Which formulas were accepted?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engineered_feature_expressions_</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api.html#afe-feat"><span class="std std-ref">FEAT</span></a></p></td>
-<td><p>Small bundles of feature trees evolve and compete on a validation split of the training data.</p></td>
+<tr class="row-odd"><td><p>How much does an expanded feature cost?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engineered_feature_complexities_</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Which bundles passed validation?</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">engineered_feature_bundles_</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="feature_selection.html"><span class="std std-doc">Selection</span></a></p></td>
-<td><p>A column budget may remove raw or generated features before evolution.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">selection_mask_</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="feature_sampling.html"><span class="std std-doc">Sampling</span></a></p></td>
-<td><p>A prior changes how often the search draws the remaining features.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">feature_sampling_report_</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The cost of a generated leaf includes its expanded formula. For an accepted
-<code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">/</span> <span class="pre">t</span></code> feature, the estimator keeps the transformation and its input dependencies.
-Pass the <strong>original columns</strong> to <code class="docutils literal notranslate"><span class="pre">predict</span></code> so it can replay those transformations.
-See <a class="reference internal" href="automatic_feature_engineering.html"><span class="std std-doc">automatic feature engineering</span></a> for the
-single-output and weighting restrictions.</p>
 </section>
-<section id="profiles-and-recurrent-seeds">
-<h2>Profiles and recurrent seeds<a class="headerlink" href="#profiles-and-recurrent-seeds" title="Link to this heading">#</a></h2>
-<p>Four populations with equal shares give each of two profiles two populations.
-A raw profile can use the original columns. A second profile marked <code class="docutils literal notranslate"><span class="pre">afe=True</span></code>
-can additionally use the generated ratio. A candidate that uses a restricted
-leaf must satisfy the destination profile’s rules when it migrates.</p>
+<section id="selection-and-sampling">
+<h3>Selection and sampling<a class="headerlink" href="#selection-and-sampling" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="feature_selection.html"><span class="std std-doc">Selection</span></a> ranks columns after augmentation. If the
+candidate columns are <code class="docutils literal notranslate"><span class="pre">d</span></code>, <code class="docutils literal notranslate"><span class="pre">t</span></code> and <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">/</span> <span class="pre">t</span></code>, a budget of two keeps two columns
+in their original order. Inspect <code class="docutils literal notranslate"><span class="pre">selection_mask_</span></code> and <code class="docutils literal notranslate"><span class="pre">search_feature_names_</span></code>.</p>
+<p><a class="reference internal" href="feature_sampling.html"><span class="std std-doc">Sampling</span></a> instead assigns probabilities to the retained
+columns. With <code class="docutils literal notranslate"><span class="pre">feature_sampling=&quot;relevance&quot;</span></code>, half the probability mass is
+uniform. On two columns, a relevance distribution of <code class="docutils literal notranslate"><span class="pre">[0.8,</span> <span class="pre">0.2]</span></code> therefore
+becomes <code class="docutils literal notranslate"><span class="pre">[0.65,</span> <span class="pre">0.35]</span></code>. Inspect <code class="docutils literal notranslate"><span class="pre">feature_sampling_report_</span></code> for the effective mode.</p>
+</section>
+</section>
+<section id="rnn-gpsr">
+<span id="profiles-and-recurrent-seeds"></span><h2>RNN-GPSR<a class="headerlink" href="#rnn-gpsr" title="Link to this heading">#</a></h2>
+<section id="training-the-generator">
+<h3>Training the generator<a class="headerlink" href="#training-the-generator" title="Link to this heading">#</a></h3>
+<p>For a fresh fit with <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_seeding=True</span></code>, the estimator supplies a recurrent
+policy to the search engine. The <a class="reference internal" href="api.html#rnn-training"><span class="std std-ref">network settings</span></a> choose an
+LSTM or GRU and its training schedule. The policy learns from token sequences
+and their costs. A formula-type token supplies context for the first prediction.</p>
+</section>
+<section id="sampling-expressions">
+<h3>Sampling expressions<a class="headerlink" href="#sampling-expressions" title="Link to this heading">#</a></h3>
+<p>The generator tracks how many child slots remain open. A binary operator
+consumes one slot and opens two. A variable closes one slot. Starting with
+one slot, the tokens <code class="docutils literal notranslate"><span class="pre">+,</span> <span class="pre">d,</span> <span class="pre">t</span></code> leave two, then one, then zero slots.
+The <a class="reference internal" href="api.html#rnn-sampling"><span class="std std-ref">sampling settings</span></a> control the distribution over eligible
+tokens and the share of previously seen sequences reused in proposals.</p>
+</section>
+<section id="reading-feedback">
+<h3>Reading feedback<a class="headerlink" href="#reading-feedback" title="Link to this heading">#</a></h3>
+<p>The engine evaluates the proposed trees and returns feedback for the next
+round. Use <a class="reference internal" href="api.html#rnn-pilot"><span class="std std-ref">pilot settings</span></a> to limit that work. The estimator records
+training quality and fallbacks in <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_diagnostics_</span></code>. Compare these with
+<code class="docutils literal notranslate"><span class="pre">rnn_gpsr_initialization_report_</span></code> to see how many proposals reached a
+population. The <a class="reference internal" href="rnn_gpsr.html"><span class="std std-doc">initialization guide</span></a> explains the two strategies.</p>
+</section>
+</section>
+<section id="gpsr-configuration">
+<h2>GPSR configuration<a class="headerlink" href="#gpsr-configuration" title="Link to this heading">#</a></h2>
+<section id="population-profiles">
+<h3>Population profiles<a class="headerlink" href="#population-profiles" title="Link to this heading">#</a></h3>
+<p>In this example, four populations split evenly between two profiles.
+Only <code class="docutils literal notranslate"><span class="pre">expanded</span></code> receives generated features. A profile can still use the
+original inputs, subject to its own restrictions.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eidossr</span><span class="w"> </span><span class="kn">import</span> <span class="n">EidosRegressor</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">EidosRegressor</span><span class="p">(</span>
@@ -377,73 +520,64 @@ leaf must satisfy the destination profile’s rules when it migrates.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p><a class="reference internal" href="rnn_gpsr.html"><span class="std std-doc">Recurrent seeding</span></a> offers another way to influence initialization.
-A recurrent neural network (RNN) proposes token sequences. Short genetic programming
-runs score legal trees and supply feedback. User guesses have priority when
-the main populations are filled. The optional <code class="docutils literal notranslate"><span class="pre">profile_diverse</span></code> strategy allocates
-slots by profile and filters duplicates. A requested fraction is a ceiling, so
-check <code class="docutils literal notranslate"><span class="pre">rnn_gpsr_initialization_report_</span></code> for actual insertions. Inspect
-<code class="docutils literal notranslate"><span class="pre">rnn_gpsr_diagnostics_</span></code> separately for training and feedback.</p>
+<p>The estimator translates names into column permissions. Check
+<code class="docutils literal notranslate"><span class="pre">model.feature_engineering_report_[&quot;profile_feature_scope&quot;]</span></code> after fitting.</p>
 </section>
-<section id="why-parent-selection-can-preserve-specialists">
-<h2>Why parent selection can preserve specialists<a class="headerlink" href="#why-parent-selection-can-preserve-specialists" title="Link to this heading">#</a></h2>
-<p>Imagine three equations with the following <strong>illustrative</strong> per-case losses.
-With <code class="docutils literal notranslate"><span class="pre">epsilon_mode=&quot;absolute&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">epsilon=0.1</span></code>, the filter keeps equations
-within 0.1 of the best surviving loss on the current case.</p>
+<section id="parent-selection-settings">
+<span id="why-parent-selection-can-preserve-specialists"></span><h3>Parent selection settings<a class="headerlink" href="#parent-selection-settings" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">parent_selection=&quot;epsilon_lexicase&quot;</span></code> to request case-wise selection.
+With <code class="docutils literal notranslate"><span class="pre">epsilon_mode=&quot;absolute&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> sets a loss tolerance for each case.
+The estimator forwards these <a class="reference internal" href="api.html#selection"><span class="std std-ref">selection settings</span></a> to the engine.
+Inspect <code class="docutils literal notranslate"><span class="pre">parent_selection_diagnostic_</span></code> after the fit.</p>
+</section>
+<section id="search-controls">
+<span id="editing-an-equation-under-constraints"></span><h3>Search controls<a class="headerlink" href="#search-controls" title="Link to this heading">#</a></h3>
+<p>Set <a class="reference internal" href="api.html#space"><span class="std std-ref">operators</span></a>, <a class="reference internal" href="dimensions.html"><span class="std std-doc">dimensional rules</span></a> and
+<a class="reference internal" href="api.html#semantic"><span class="std std-ref">semantic edits</span></a> on the estimator. The backend applies those rules
+during evolution. Use <a class="reference internal" href="api.html#parallelism"><span class="std std-ref">parallelism</span></a> to choose how to run the search
+and <a class="reference internal" href="api.html#budget"><span class="std std-ref">stopping criteria</span></a> to bound it. With <code class="docutils literal notranslate"><span class="pre">return_statistics=True</span></code>,
+check <code class="docutils literal notranslate"><span class="pre">search_stats_status_</span></code> before reading <code class="docutils literal notranslate"><span class="pre">search_stats_</span></code>.</p>
+</section>
+</section>
+<section id="prediction-and-export">
+<h2>Prediction and export<a class="headerlink" href="#prediction-and-export" title="Link to this heading">#</a></h2>
+<section id="choosing-an-equation">
+<h3>Choosing an equation<a class="headerlink" href="#choosing-an-equation" title="Link to this heading">#</a></h3>
+<p>The estimator applies <code class="docutils literal notranslate"><span class="pre">model_selection</span></code> to the rows of <code class="docutils literal notranslate"><span class="pre">equations_</span></code>.
+For an illustrative pair with losses <code class="docutils literal notranslate"><span class="pre">0.100</span></code> and <code class="docutils literal notranslate"><span class="pre">0.105</span></code>, the second row
+can win under <code class="docutils literal notranslate"><span class="pre">&quot;simplicity&quot;</span></code> if it is simpler and the absolute loss
+tolerance is <code class="docutils literal notranslate"><span class="pre">0.01</span></code>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Equation</p></th>
-<th class="head text-right"><p>Case 1</p></th>
-<th class="head text-right"><p>Case 2</p></th>
-<th class="head text-right"><p>Mean</p></th>
+<tr class="row-odd"><th class="head"><p>Policy</p></th>
+<th class="head"><p>How the estimator selects a row</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>A</p></td>
-<td class="text-right"><p>0.00</p></td>
-<td class="text-right"><p>1.00</p></td>
-<td class="text-right"><p>0.50</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;accuracy&quot;</span></code></p></td>
+<td><p>Minimize loss.</p></td>
 </tr>
-<tr class="row-odd"><td><p>B</p></td>
-<td class="text-right"><p>0.30</p></td>
-<td class="text-right"><p>0.30</p></td>
-<td class="text-right"><p>0.30</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;simplicity&quot;</span></code></p></td>
+<td><p>Minimize complexity within the allowed absolute loss gap.</p></td>
 </tr>
-<tr class="row-even"><td><p>C</p></td>
-<td class="text-right"><p>1.00</p></td>
-<td class="text-right"><p>0.00</p></td>
-<td class="text-right"><p>0.50</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;score&quot;</span></code></p></td>
+<td><p>Maximize the improvement in log loss per added unit of complexity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code></p></td>
+<td><p>Choose the highest score among rows with loss at most 1.5 times the minimum.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Case 1 first leaves A. Case 2 first leaves C. B has the best mean yet loses
-either first comparison. The default adaptive tolerance uses the median
-absolute deviation among survivors. <a class="reference internal" href="lexicase.html"><span class="std std-doc">Epsilon-lexicase</span></a> chooses
-a parent. Survival decides which members keep a population slot after variation.</p>
+<p>When the table lacks a score column, the score-based policies fall back to accuracy.</p>
 </section>
-<section id="editing-an-equation-under-constraints">
-<h2>Editing an equation under constraints<a class="headerlink" href="#editing-an-equation-under-constraints" title="Link to this heading">#</a></h2>
-<p>For the parent <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">g(x)</span></code>, a semantic edit can ask which values the subtree
-<code class="docutils literal notranslate"><span class="pre">g</span></code> would need to produce to match the target. With a fixed sibling <code class="docutils literal notranslate"><span class="pre">a</span></code>,
-those values are <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">−</span> <span class="pre">a</span></code>. A constant or a library term can approximate that
-target. The resulting tree still has to satisfy the active <a class="reference internal" href="dimensions.html"><span class="std std-doc">dimension policy</span></a>,
-<a class="reference internal" href="exponent_policy.html"><span class="std std-doc">exponent rules</span></a> and feature permissions. See
-<a class="reference internal" href="semantic_backprop.html"><span class="std std-doc">semantic edits</span></a> for replacement and crossover settings.</p>
-<p>A second, independent <a class="reference internal" href="search_surrogate.html"><span class="std std-doc">search surrogate</span></a> can screen
-offspring using earlier real evaluations. Its estimate can decide where to
-spend an evaluation. Only actual evaluations supply new fitness values for
-the population and archive.</p>
+<section id="replaying-features">
+<h3>Replaying features<a class="headerlink" href="#replaying-features" title="Link to this heading">#</a></h3>
+<p>Pass the <strong>original columns</strong> to <code class="docutils literal notranslate"><span class="pre">model.predict(X_test)</span></code>. The fitted estimator
+reconstructs generated columns and reapplies the selection mask before evaluating
+the chosen expression. Use <code class="docutils literal notranslate"><span class="pre">model.get_best()</span></code> to inspect the row and <code class="docutils literal notranslate"><span class="pre">model.sympy()</span></code>
+to inspect the formula. See <a class="reference internal" href="api.html#output"><span class="std std-ref">export options</span></a> and <a class="reference internal" href="examples.html"><span class="std std-doc">worked examples</span></a>.</p>
 </section>
-<section id="choosing-an-equation">
-<h2>Choosing an equation<a class="headerlink" href="#choosing-an-equation" title="Link to this heading">#</a></h2>
-<p>The engine keeps the best eligible expression at each complexity. The Pareto
-frontier retains rows that improve on all simpler expressions. The estimator’s
-<code class="docutils literal notranslate"><span class="pre">model_selection</span></code> rule chooses a row for prediction. Compare alternatives on a
-held-out split before choosing the final formula. See the <a class="reference internal" href="examples.html"><span class="std std-doc">worked examples</span></a>
-and the <a class="reference external" href="https://tao-mingyu.github.io/EidosSRCore.jl/algorithms.html">Julia engine design</a>.</p>
-<p>EidosSR builds on <a class="reference internal" href="project.html"><span class="std std-doc">PySR and SymbolicRegression.jl</span></a>. The design above
-describes how these search techniques work together in this release.</p>
 </section>
 </section>
 
@@ -481,28 +615,6 @@ describes how these search techniques work together in this release.</p>
             </div>
             
             
-              
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-an-input-becomes-a-search-feature">How an input becomes a search feature</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#profiles-and-recurrent-seeds">Profiles and recurrent seeds</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-parent-selection-can-preserve-specialists">Why parent selection can preserve specialists</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#editing-an-equation-under-constraints">Editing an equation under constraints</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-an-equation">Choosing an equation</a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>

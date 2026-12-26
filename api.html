@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/docs.css?v=19c2e2d7" />
     <link rel="stylesheet" type="text/css" href="_static/navigation.css?v=0c1d0652" />
-    <link rel="stylesheet" type="text/css" href="_static/reference.css?v=b45bea09" />
+    <link rel="stylesheet" type="text/css" href="_static/reference.css?v=e0cc9852" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -49,7 +49,7 @@
     <script src="_static/copybutton.js?v=f281be69"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="_static/filter.js?v=65aa724c"></script>
+    <script src="_static/filter.js?v=7c692a72"></script>
     <script src="_static/navigation.js?v=7ee0a5e7"></script>
     <link rel="canonical" href="https://tao-mingyu.github.io/EidosSR/api.html" />
     <link rel="icon" href="_static/mark.svg"/>
@@ -136,9 +136,9 @@
   <details>
     <summary>Python</summary>
     <div>
-      <a href="index.html">Python · EidosSR</a>
-      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/">Julia · EidosSRCore.jl</a>
-      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/api.html">Julia API</a>
+      
+      <a href="#" aria-current="page">Python</a>
+      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/api.html">Julia</a>
     </div>
   </details>
   <details>
@@ -230,9 +230,9 @@
   <details>
     <summary>Python</summary>
     <div>
-      <a href="index.html">Python · EidosSR</a>
-      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/">Julia · EidosSRCore.jl</a>
-      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/api.html">Julia API</a>
+      
+      <a href="#" aria-current="page">Python</a>
+      <a href="https://tao-mingyu.github.io/EidosSRCore.jl/api.html">Julia</a>
     </div>
   </details>
   <details>
@@ -268,62 +268,113 @@
   </div>
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item"><nav class="api-nav" aria-label="API topics">
+        <div class="sidebar-primary-item">
+
+<nav class="api-nav" aria-label="Python API">
   <a class="api-start" href="#">Python API</a>
   
-    <a href="#data">Data & targets</a>
+  <details open>
+    <summary>Data & model</summary>
+    <div>
+      
+      <a href="#data">Data & targets</a>
+      
+      <a href="#space">Expressions & operators</a>
+      
+      <a href="#dimensions">Dimensions & powers</a>
+      
+      <a href="#loss">Loss & uncertainty</a>
+      
+      <a href="#features">Feature selection & sampling</a>
+      
+    </div>
+  </details>
   
-    <a href="#space">Expressions & operators</a>
+  <details open>
+    <summary>AFE</summary>
+    <div>
+      
+      <a href="#afe">Setup & feature limits</a>
+      
+      <a href="#afe-surrogate">Surrogate engine</a>
+      
+      <a href="#afe-feat">FEAT engine</a>
+      
+    </div>
+  </details>
   
-    <a href="#dimensions">Dimensions & powers</a>
+  <details>
+    <summary>RNN-GPSR</summary>
+    <div>
+      
+      <a href="#rnn">Seeding & allocation</a>
+      
+      <a href="#rnn-training">Network & training</a>
+      
+      <a href="#rnn-sampling">Sampling & replay</a>
+      
+      <a href="#rnn-pilot">Pilot search & feedback</a>
+      
+    </div>
+  </details>
   
-    <a href="#afe">Automatic features · AFE</a>
+  <details>
+    <summary>GPSR</summary>
+    <div>
+      
+      <a href="#population">Populations & migration</a>
+      
+      <a href="#profiles">Population profiles</a>
+      
+      <a href="#complexity">Complexity & parsimony</a>
+      
+      <a href="#selection">Selection & survival</a>
+      
+      <a href="#variation">Mutation & crossover</a>
+      
+      <a href="#affinity">Operator & feature priors</a>
+      
+      <a href="#semantic">Semantic backpropagation</a>
+      
+      <a href="#refinement">Constant refinement</a>
+      
+      <a href="#surrogate">Search surrogate</a>
+      
+    </div>
+  </details>
   
-    <a href="#afe-surrogate">AFE · surrogate engine</a>
+  <details>
+    <summary>Execution</summary>
+    <div>
+      
+      <a href="#budget">Budgets & stopping</a>
+      
+      <a href="#parallelism">Parallelism & performance</a>
+      
+      <a href="#state">Seeds & continuation</a>
+      
+      <a href="#report">Monitoring & files</a>
+      
+    </div>
+  </details>
   
-    <a href="#afe-feat">AFE · FEAT engine</a>
+  <details>
+    <summary>Results & extensions</summary>
+    <div>
+      
+      <a href="#output">Selection & export</a>
+      
+      <a href="#methods">Estimator methods</a>
+      
+      <a href="#fitted-attributes">Fitted attributes</a>
+      
+      <a href="#extensions">Templates & extensions</a>
+      
+      <a href="#package-exports">Package exports</a>
+      
+    </div>
+  </details>
   
-    <a href="#features">Feature selection & sampling</a>
-  
-    <a href="#rnn">RNN-GPSR</a>
-  
-    <a href="#population">Populations & migration</a>
-  
-    <a href="#profiles">Population profiles</a>
-  
-    <a href="#loss">Loss & uncertainty</a>
-  
-    <a href="#complexity">Complexity & parsimony</a>
-  
-    <a href="#selection">Selection & survival</a>
-  
-    <a href="#variation">Mutation & crossover</a>
-  
-    <a href="#affinity">Operator & feature priors</a>
-  
-    <a href="#semantic">Semantic backpropagation</a>
-  
-    <a href="#refinement">Constant refinement</a>
-  
-    <a href="#surrogate">Search surrogate</a>
-  
-    <a href="#budget">Budgets & stopping</a>
-  
-    <a href="#parallelism">Parallelism & performance</a>
-  
-    <a href="#state">Seeds & continuation</a>
-  
-    <a href="#report">Monitoring & files</a>
-  
-    <a href="#output">Selection & export</a>
-  
-    <a href="#methods">Estimator methods</a>
-  
-    <a href="#extensions">Templates & extensions</a>
-  
-    <a href="#fitted-attributes">Fitted attributes</a>
-  
-  <a href="#package-exports">Package exports</a>
 </nav></div>
     </div>
   
@@ -374,13 +425,15 @@
                   
   <section id="python-api">
 <span id="eidosregressor"></span><span id="api-reference"></span><h1>Python API<a class="headerlink" href="#python-api" title="Link to this heading">#</a></h1>
-<p>Choose a topic or search by parameter, method or fitted attribute. Pass settings to <code class="docutils literal notranslate"><span class="pre">EidosRegressor(...)</span></code>
+<p>Expand a group in the sidebar or search by setting, method or fitted attribute. Pass settings to <code class="docutils literal notranslate"><span class="pre">EidosRegressor(...)</span></code>
 unless the entry names another owner. Each row of <code class="docutils literal notranslate"><span class="pre">X</span></code> is one observation.
 <code class="docutils literal notranslate"><span class="pre">None</span></code> leaves a value unspecified. Some settings then take a data-dependent value.</p>
-<p><a class="reference internal" href="quickstart.html"><span class="std std-doc">First fit</span></a> · <a class="reference internal" href="examples.html"><span class="std std-doc">Worked examples</span></a> · <a class="reference internal" href="algorithms.html"><span class="std std-doc">Algorithm design</span></a> · <a class="reference external" href="https://tao-mingyu.github.io/EidosSRCore.jl/api.html">Julia API</a></p>
-<div class="api-tools"><label><input type="search" id="param-filter" placeholder="Find a name, type or purpose…" aria-label="Filter API entries" autocomplete="off"></label><output id="param-count" for="param-filter"></output></div><section id="data-targets">
-<span id="data"></span><span id="fit-and-predict"></span><h2>Data &amp; targets<a class="headerlink" href="#data-targets" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="data"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Inputs</b>X and y</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Measurements</b>Weights or σ</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Search data</b>Named features</div></div>
+<p><a class="reference internal" href="quickstart.html"><span class="std std-doc">First fit</span></a> · <a class="reference internal" href="examples.html"><span class="std std-doc">Worked examples</span></a> · <a class="reference internal" href="algorithms.html"><span class="std std-doc">Algorithm design</span></a></p>
+<div class="api-tools"><label><input type="search" id="param-filter" placeholder="Find a name, type or purpose…" aria-label="Filter API entries" autocomplete="off"></label><output id="param-count" for="param-filter"></output></div><section id="data-model">
+<h2>Data &amp; model<a class="headerlink" href="#data-model" title="Link to this heading">#</a></h2>
+<section id="data-targets">
+<span id="data"></span><span id="fit-and-predict"></span><h3>Data &amp; targets<a class="headerlink" href="#data-targets" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="data" data-group="Data &amp; model"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Inputs</b>X and y</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Measurements</b>Weights or σ</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Search data</b>Named features</div></div>
 <p class="ref-brief">Match each observation with its targets and optional measurement errors. The example uses two features and a configured estimator named model.</p>
 <div class="ref-snippet"><code>model.fit(X, y, variable_names=[&quot;d&quot;, &quot;t&quot;])</code></div>
 <div class="ref-entry" id="model-fit-X"><div class="binding"><a href="#model-fit-X">X</a> <small>model.fit</small> </div><div class="facts"><span>Type <code>array-like</code></span> <span>Default <code>Required</code></span> </div> <p class="meaning">NumPy array or DataFrame of shape (n_samples, n_features).</p></div>
@@ -396,8 +449,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="model-fit-y_dimensions"><div class="binding"><a href="#model-fit-y_dimensions">y_dimensions</a> <small>model.fit</small> </div><div class="facts"><span>Type <code>DimensionVector | ArrayLike[DimensionVector] | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Target dimensions for formula_type, one set per target for multi-output fits.</p></div>
 </div></section>
 <section id="expressions-operators">
-<span id="space"></span><span id="constructor-parameters"></span><h2>Expressions &amp; operators<a class="headerlink" href="#expressions-operators" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="space"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#ops"/></svg><b>Operators</b>+, ×, cos</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Expression</b>Combine leaves</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Limits</b>Size and depth</div></div>
+<span id="space"></span><span id="constructor-parameters"></span><h3>Expressions &amp; operators<a class="headerlink" href="#expressions-operators" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="space" data-group="Data &amp; model"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#ops"/></svg><b>Operators</b>+, ×, cos</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Expression</b>Combine leaves</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Limits</b>Size and depth</div></div>
 <p class="ref-brief">Define the mathematical building blocks and bound the shape of a legal expression.</p>
 <div class="ref-snippet"><code>EidosRegressor(binary_operators=[&quot;+&quot;, &quot;*&quot;], unary_operators=[&quot;cos&quot;], maxsize=18)</code></div>
 <div class="ref-entry" id="EidosRegressor-binary_operators"><div class="binding"><a href="#EidosRegressor-binary_operators">binary_operators</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>list[str] | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Binary operators. None uses the default operators.</p></div>
@@ -410,8 +463,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="eidossr-ExpressionSpec"><div class="binding"><a href="#eidossr-ExpressionSpec">ExpressionSpec()</a> <small>eidossr</small> </div><div class="facts"><span>Constructor</span><span>No arguments</span></div> <p class="meaning">Use the standard expression tree without a template.</p></div>
 </div></section>
 <section id="dimensions-powers">
-<span id="dimensions"></span><h2>Dimensions &amp; powers<a class="headerlink" href="#dimensions-powers" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="dimensions"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Units</b>d [L], t [T]</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Candidate</b>d ÷ t</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Target</b>[L T⁻¹] ✓</div></div>
+<span id="dimensions"></span><h3>Dimensions &amp; powers<a class="headerlink" href="#dimensions-powers" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="dimensions" data-group="Data &amp; model"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Units</b>d [L], t [T]</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Candidate</b>d ÷ t</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Target</b>[L T⁻¹] ✓</div></div>
 <p class="ref-brief">Use dimensions and exponent rules to keep expressions consistent with physical constraints.</p>
 <div class="ref-snippet"><code>EidosRegressor(binary_operators=[&quot;+&quot;, &quot;*&quot;, &quot;^&quot;], formula_type=&quot;theoretical&quot;, exponent_mode=&quot;integer&quot;)</code></div>
 <div class="ref-entry" id="EidosRegressor-exponent_mode"><div class="binding"><a href="#EidosRegressor-exponent_mode">exponent_mode</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;integer&#x27;, &#x27;fractional&#x27;, &#x27;rational&#x27;] | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Restrict constant exponents of binary ^/pow. None disables this. integer allows integers, fractional allows non-integer rationals, and rational also allows integers.</p></div>
@@ -419,9 +472,32 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-exponent_max_denominator"><div class="binding"><a href="#EidosRegressor-exponent_max_denominator">exponent_max_denominator</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Maximum denominator after reduction, from 1 to 256. None defaults to 1 in integer mode and 8 in the other modes.</p></div>
 <div class="ref-entry" id="EidosRegressor-formula_type"><div class="binding"><a href="#EidosRegressor-formula_type">formula_type</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;empirical&#x27;, &#x27;semi_theoretical&#x27;, &#x27;theoretical&#x27;]</code></span> <span>Default <code>&#x27;empirical&#x27;</code></span> </div> <p class="meaning">empirical applies no hard dimensional rejection, theoretical enforces target units, and semi_theoretical uses C_dim * f.</p></div>
 </div></section>
-<section id="automatic-features-afe">
-<span id="afe"></span><h2>Automatic features · AFE<a class="headerlink" href="#automatic-features-afe" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="afe"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Raw columns</b>a, b</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Transform</b>Test a × b</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Search inputs</b>a, b, a × b</div></div>
+<section id="loss-uncertainty">
+<span id="loss"></span><h3>Loss &amp; uncertainty<a class="headerlink" href="#loss-uncertainty" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="loss" data-group="Data &amp; model"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>Prediction</b>Estimate ŷ</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Residuals</b>Compare ŷ and y</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Objective</b>Reduce errors</div></div>
+<p class="ref-brief">Choose how to measure prediction errors and how strongly to penalize large residuals.</p>
+<div class="ref-snippet"><code>EidosRegressor(loss_preset=&quot;huber&quot;, robust_delta=1.0)</code></div>
+<div class="ref-entry" id="EidosRegressor-loss_function"><div class="binding"><a href="#EidosRegressor-loss_function">loss_function</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>str | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">The custom loss entry point accepts Julia source and receives the complete expression, dataset, and options. Supports ordinary and template expressions. An optional fourth argument, idx, selects the batch. The function returns a scalar.</p></div>
+<div class="ref-entry" id="EidosRegressor-loss_scale"><div class="binding"><a href="#EidosRegressor-loss_scale">loss_scale</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;log&#x27;, &#x27;linear&#x27;]</code></span> <span>Default <code>&#x27;log&#x27;</code></span> </div> <p class="meaning">Loss scale for model comparison and scoring. The prediction target stays on its original scale.</p></div>
+<div class="ref-entry" id="EidosRegressor-loss_preset"><div class="binding"><a href="#EidosRegressor-loss_preset">loss_preset</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>str</code></span> <span>Default <code>&#x27;default&#x27;</code></span> </div> <p class="meaning">Built-in loss preset. See the loss functions guide for compatibility.</p></div>
+<div class="ref-entry" id="EidosRegressor-uncertainty_mode"><div class="binding"><a href="#EidosRegressor-uncertainty_mode">uncertainty_mode</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;none&#x27;, &#x27;symmetry&#x27;, &#x27;asymmetry&#x27;]</code></span> <span>Default <code>&#x27;none&#x27;</code></span> </div> <p class="meaning">Use none for no measurement uncertainty, symmetry with fit(sigma=...), or asymmetry with left and right sigma.</p></div>
+<div class="ref-entry" id="EidosRegressor-robust_delta"><div class="binding"><a href="#EidosRegressor-robust_delta">robust_delta</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>1.0</code></span> </div> <p class="meaning">Positive threshold for robust losses such as Huber and pseudo-Huber.</p></div>
+<div class="ref-entry" id="EidosRegressor-student_nu"><div class="binding"><a href="#EidosRegressor-student_nu">student_nu</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>4.0</code></span> </div> <p class="meaning">Positive degrees of freedom for Student-t loss.</p></div>
+</div></section>
+<section id="feature-selection-sampling">
+<span id="features"></span><h3>Feature selection &amp; sampling<a class="headerlink" href="#feature-selection-sampling" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="features" data-group="Data &amp; model"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Columns</b>Original or AFE</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Relevance</b>Rank or weight</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Leaf choice</b>Use a feature</div></div>
+<p class="ref-brief">Selection can remove columns. Sampling changes how often available columns appear in new expressions.</p>
+<div class="ref-snippet"><code>EidosRegressor(select_k_features=4, feature_sampling=&quot;relevance&quot;)</code></div>
+<div class="ref-entry" id="EidosRegressor-select_k_features"><div class="binding"><a href="#EidosRegressor-select_k_features">select_k_features</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Keep exactly k original or AFE-augmented columns in their original order for evolution. None disables feature selection. The grouped-importance selection proxy uses at most 4096 rows. The search keeps all rows and the original target. k must be a positive integer no larger than the available column count. Resuming reuses the mask. Refit if k changes. Clean, denoise, or resample your data before calling fit.</p></div>
+<div class="ref-entry" id="EidosRegressor-feature_sampling"><div class="binding"><a href="#EidosRegressor-feature_sampling">feature_sampling</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;uniform&#x27;, &#x27;relevance&#x27;, &#x27;relevance_adaptive&#x27;]</code></span> <span>Default <code>&#x27;uniform&#x27;</code></span> </div> <p class="meaning">Variable sampling. uniform preserves uniform sampling. relevance uses a training-set distance association prior and keeps all search input columns. relevance uses up to 256 rows with positive weights per output and retains 50% uniform probability mass. Non-uniform weights use a separate weighted empirical kernel. relevance_adaptive is experimental and retains 10% to 50% uniform mass. Check the reported mode and effective row count.</p></div>
+</div></section>
+</section>
+<section id="automatic-feature-engineering-afe">
+<h2>Automatic feature engineering · AFE<a class="headerlink" href="#automatic-feature-engineering-afe" title="Link to this heading">#</a></h2>
+<section id="setup-feature-limits">
+<span id="afe"></span><span id="automatic-features-afe"></span><h3>Setup &amp; feature limits<a class="headerlink" href="#setup-feature-limits" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="afe" data-group="AFE"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Raw columns</b>a, b</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Transform</b>Test a × b</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Search inputs</b>a, b, a × b</div></div>
 <p class="ref-brief">Derive training features and keep their formulas for prediction. The search can use both original and generated columns.</p>
 <div class="ref-snippet"><code>EidosRegressor(auto_feature_engineering=True, feature_engineering_config={&quot;max_generated_features&quot;: 8})</code></div>
 <div class="ref-entry" id="EidosRegressor-auto_feature_engineering"><div class="binding"><a href="#EidosRegressor-auto_feature_engineering">auto_feature_engineering</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>False</code></span> </div> <p class="meaning">Enable frontend AFE. Supply a bool.</p></div>
@@ -440,9 +516,9 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="FeatureNode-index"><div class="binding"><a href="#FeatureNode-index">index</a> <small>FeatureNode</small> </div><div class="facts"><span>Type <code>int | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Give the column index for an input node.</p></div>
 <div class="ref-entry" id="FeatureNode-value"><div class="binding"><a href="#FeatureNode-value">value</a> <small>FeatureNode</small> </div><div class="facts"><span>Type <code>float | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Set the numerical value of a constant node.</p></div>
 </div></section>
-<section id="afe-surrogate-engine">
-<span id="afe-surrogate"></span><h2>AFE · surrogate engine<a class="headerlink" href="#afe-surrogate-engine" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="afe-surrogate"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Training split</b>Observed y</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>Surrogate</b>Test invariance</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Proposals</b>Rank transforms</div></div>
+<section id="surrogate-engine">
+<span id="afe-surrogate"></span><span id="afe-surrogate-engine"></span><h3>Surrogate engine<a class="headerlink" href="#surrogate-engine" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="afe-surrogate" data-group="AFE"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Training split</b>Observed y</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>Surrogate</b>Test invariance</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Proposals</b>Rank transforms</div></div>
 <p class="ref-brief">Probe a learned response for symmetries, separable terms and useful compositions. This stage runs before evolution.</p>
 <div class="ref-snippet"><code>SurrogateEngineConfig(enable_pairwise_symmetry=True, max_candidate_pairs=64)</code></div>
 <div class="ref-entry" id="SurrogateEngineConfig-enabled"><div class="binding"><a href="#SurrogateEngineConfig-enabled">enabled</a> <small>SurrogateEngineConfig</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>True</code></span> </div> <p class="meaning">Enable this feature generation engine.</p></div>
@@ -549,9 +625,9 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="FeatureProposal-to_record"><div class="binding"><a href="#FeatureProposal-to_record">to_record()</a> <small>FeatureProposal</small> </div><div class="facts"><span>Method</span><span>No arguments</span></div> <p class="meaning">Return a dictionary describing this proposal.</p></div>
 <div class="ref-entry" id="DecompositionProposal-to_record"><div class="binding"><a href="#DecompositionProposal-to_record">to_record()</a> <small>DecompositionProposal</small> </div><div class="facts"><span>Method</span><span>No arguments</span></div> <p class="meaning">Return a dictionary describing this proposal.</p></div>
 </div></section>
-<section id="afe-feat-engine">
-<span id="afe-feat"></span><h2>AFE · FEAT engine<a class="headerlink" href="#afe-feat-engine" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="afe-feat"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Seeds</b>Feature trees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Bundles</b>Mutate and mix</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Validation</b>Select features</div></div>
+<section id="feat-engine">
+<span id="afe-feat"></span><span id="afe-feat-engine"></span><h3>FEAT engine<a class="headerlink" href="#feat-engine" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="afe-feat" data-group="AFE"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Seeds</b>Feature trees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Bundles</b>Mutate and mix</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Validation</b>Select features</div></div>
 <p class="ref-brief">Evolve small bundles of expressions. A proxy model scores their usefulness on a held-out part of the training data.</p>
 <div class="ref-snippet"><code>FEATEngineConfig(enabled=True, generations=4, max_bundle_size=3)</code></div>
 <div class="ref-entry" id="FEATEngineConfig-enabled"><div class="binding"><a href="#FEATEngineConfig-enabled">enabled</a> <small>FEATEngineConfig</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>False</code></span> </div> <p class="meaning">Enable this feature generation engine.</p></div>
@@ -611,29 +687,27 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="FeatureBundleProposal-rejection_reason"><div class="binding"><a href="#FeatureBundleProposal-rejection_reason">rejection_reason</a> <small>FeatureBundleProposal</small> </div><div class="facts"><span>Type <code>str | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Why the candidate failed a check, if recorded.</p></div>
 <div class="ref-entry" id="FeatureBundleProposal-to_record"><div class="binding"><a href="#FeatureBundleProposal-to_record">to_record()</a> <small>FeatureBundleProposal</small> </div><div class="facts"><span>Method</span><span>No arguments</span></div> <p class="meaning">Return a dictionary describing this proposal.</p></div>
 </div></section>
-<section id="feature-selection-sampling">
-<span id="features"></span><h2>Feature selection &amp; sampling<a class="headerlink" href="#feature-selection-sampling" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="features"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Columns</b>Original or AFE</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Relevance</b>Rank or weight</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Leaf choice</b>Use a feature</div></div>
-<p class="ref-brief">Selection can remove columns. Sampling changes how often available columns appear in new expressions.</p>
-<div class="ref-snippet"><code>EidosRegressor(select_k_features=4, feature_sampling=&quot;relevance&quot;)</code></div>
-<div class="ref-entry" id="EidosRegressor-select_k_features"><div class="binding"><a href="#EidosRegressor-select_k_features">select_k_features</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Keep exactly k original or AFE-augmented columns in their original order for evolution. None disables feature selection. The grouped-importance selection proxy uses at most 4096 rows. The search keeps all rows and the original target. k must be a positive integer no larger than the available column count. Resuming reuses the mask. Refit if k changes. Clean, denoise, or resample your data before calling fit.</p></div>
-<div class="ref-entry" id="EidosRegressor-feature_sampling"><div class="binding"><a href="#EidosRegressor-feature_sampling">feature_sampling</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;uniform&#x27;, &#x27;relevance&#x27;, &#x27;relevance_adaptive&#x27;]</code></span> <span>Default <code>&#x27;uniform&#x27;</code></span> </div> <p class="meaning">Variable sampling. uniform preserves uniform sampling. relevance uses a training-set distance association prior and keeps all search input columns. relevance uses up to 256 rows with positive weights per output and retains 50% uniform probability mass. Non-uniform weights use a separate weighted empirical kernel. relevance_adaptive is experimental and retains 10% to 50% uniform mass. Check the reported mode and effective row count.</p></div>
-</div></section>
-<section id="rnn-gpsr">
-<span id="rnn"></span><h2>RNN-GPSR<a class="headerlink" href="#rnn-gpsr" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="rnn"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#wave"/></svg><b>Proposals</b>Token sequences</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Pilot search</b>Score legal trees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Seed slots</b>Fill populations</div></div>
-<p class="ref-brief">A recurrent model proposes starting expressions. Short searches provide feedback before the main populations evolve.</p>
+</section>
+<section id="rnn-gpsr-initialization">
+<h2>RNN-GPSR initialization<a class="headerlink" href="#rnn-gpsr-initialization" title="Link to this heading">#</a></h2>
+<section id="seeding-allocation">
+<span id="rnn"></span><span id="rnn-gpsr"></span><h3>Seeding &amp; allocation<a class="headerlink" href="#seeding-allocation" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="rnn" data-group="RNN-GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#wave"/></svg><b>Proposals</b>Token sequences</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Pilot search</b>Score legal trees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Seed slots</b>Fill populations</div></div>
+<p class="ref-brief">Enable the optional PyTorch generator and choose how much of each population may start from its proposals. Inspect rnn_gpsr_initialization_report_ after fitting.</p>
 <div class="ref-snippet"><code>EidosRegressor(rnn_gpsr_seeding=True, rnn_gpsr_seed_strategy=&quot;profile_diverse&quot;, rnn_gpsr_seed_fraction=0.25)</code></div>
 <div class="ref-entry" id="EidosRegressor-rnn_gpsr_seeding"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_seeding">rnn_gpsr_seeding</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>False</code></span> </div> <p class="meaning">Enable seeding with an RNN, a lightweight GPSR search, and elite feedback. Requires the optional torch dependency.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_gpsr_seed_strategy"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_seed_strategy">rnn_gpsr_seed_strategy</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>str</code></span> <span>Default <code>&#x27;legacy&#x27;</code></span> </div> <p class="meaning">Initialization strategy. profile_diverse allocates a shared budget by profile, preserves constants, and deduplicates. legacy reproduces the earlier path.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_gpsr_diversity_fraction"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_diversity_fraction">rnn_gpsr_diversity_fraction</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.25</code></span> </div> <p class="meaning">Fraction of profile_diverse seeds reserved for structural diversity. With 0, select by cost and deduplicate.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_gpsr_seed_fraction"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_seed_fraction">rnn_gpsr_seed_fraction</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.5</code></span> </div> <p class="meaning">Seed fraction relative to the full initial population. The new strategy treats this as a cap and retains random members if too few valid unique seeds are available.</p></div>
-<div class="ref-entry" id="EidosRegressor-rnn_gpsr_candidate_count"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_candidate_count">rnn_gpsr_candidate_count</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>160</code></span> </div> <p class="meaning">Number of bootstrap-round candidates, scored using the true backend objective. The new strategy shares the total budget across profiles.</p></div>
-<div class="ref-entry" id="EidosRegressor-rnn_gpsr_proposal_count"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_proposal_count">rnn_gpsr_proposal_count</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>160</code></span> </div> <p class="meaning">Number of expression candidates requested from the RNN each round.</p></div>
-<div class="ref-entry" id="EidosRegressor-rnn_gpsr_populations"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_populations">rnn_gpsr_populations</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>1</code></span> </div> <p class="meaning">Number of independent lightweight GPSR populations per round.</p></div>
-<div class="ref-entry" id="EidosRegressor-rnn_gpsr_population_size"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_population_size">rnn_gpsr_population_size</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>8</code></span> </div> <p class="meaning">Number of individuals in each lightweight GPSR population.</p></div>
-<div class="ref-entry" id="EidosRegressor-rnn_gpsr_niterations"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_niterations">rnn_gpsr_niterations</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>1</code></span> </div> <p class="meaning">Number of lightweight GPSR iterations per round.</p></div>
-<div class="ref-entry" id="EidosRegressor-rnn_gpsr_ncycles_per_iteration"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_ncycles_per_iteration">rnn_gpsr_ncycles_per_iteration</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Evolution cycles per lightweight GPSR iteration. None uses the backward-compatible default.</p></div>
+</div></section>
+<section id="network-training">
+<span id="rnn-training"></span><h3>Network &amp; training<a class="headerlink" href="#network-training" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="rnn-training" data-group="RNN-GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Sequences</b>Prefix tokens</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#wave"/></svg><b>Policy</b>LSTM or GRU</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Validation</b>Rank agreement</div></div>
+<p class="ref-brief">Choose the recurrent cell, configure optimization and reserve examples for validation. Install the rnn extra to train a generator.</p>
+<div class="ref-snippet"><code>EidosRegressor(
+    rnn_gpsr_seeding=True,
+    rnn_cell=&quot;gru&quot;, rnn_epochs=32,
+)</code></div>
 <div class="ref-entry" id="EidosRegressor-rnn_hidden_size"><div class="binding"><a href="#EidosRegressor-rnn_hidden_size">rnn_hidden_size</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>32</code></span> </div> <p class="meaning">RNN hidden state width.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_cell"><div class="binding"><a href="#EidosRegressor-rnn_cell">rnn_cell</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;lstm&#x27;, &#x27;gru&#x27;]</code></span> <span>Default <code>&#x27;lstm&#x27;</code></span> </div> <p class="meaning">Recurrent cell type, lstm or gru.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_embedding_size"><div class="binding"><a href="#EidosRegressor-rnn_embedding_size">rnn_embedding_size</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>16</code></span> </div> <p class="meaning">Expression token embedding dimension.</p></div>
@@ -649,20 +723,49 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-rnn_rank_loss_weight"><div class="binding"><a href="#EidosRegressor-rnn_rank_loss_weight">rnn_rank_loss_weight</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.35</code></span> </div> <p class="meaning">Weight of the pairwise ranking loss.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_elite_supervision_weight"><div class="binding"><a href="#EidosRegressor-rnn_elite_supervision_weight">rnn_elite_supervision_weight</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.15</code></span> </div> <p class="meaning">Weight of the supervised loss on elite expressions.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_diversity_weight"><div class="binding"><a href="#EidosRegressor-rnn_diversity_weight">rnn_diversity_weight</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.02</code></span> </div> <p class="meaning">Diversity regularization weight for generated expressions.</p></div>
+</div></section>
+<section id="sampling-replay">
+<span id="rnn-sampling"></span><h3>Sampling &amp; replay<a class="headerlink" href="#sampling-replay" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="rnn-sampling" data-group="RNN-GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#wave"/></svg><b>Logits</b>Next token</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Sampling</b>Temperature &amp; top k</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Proposals</b>Valid prefixes</div></div>
+<p class="ref-brief">Adjust how the generator samples complete expressions and how often it reuses training sequences. Inspect rnn_gpsr_diagnostics_ for the resulting mix.</p>
+<div class="ref-snippet"><code>EidosRegressor(
+    rnn_gpsr_seeding=True,
+    rnn_sampling_temperature=0.9,
+    rnn_sampling_top_k=8,
+)</code></div>
 <div class="ref-entry" id="EidosRegressor-rnn_length_penalty"><div class="binding"><a href="#EidosRegressor-rnn_length_penalty">rnn_length_penalty</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.0</code></span> </div> <p class="meaning">Length penalty when ranking RNN proposals.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_sampling_temperature"><div class="binding"><a href="#EidosRegressor-rnn_sampling_temperature">rnn_sampling_temperature</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>1.0</code></span> </div> <p class="meaning">RNN sampling temperature.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_sampling_top_k"><div class="binding"><a href="#EidosRegressor-rnn_sampling_top_k">rnn_sampling_top_k</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>0</code></span> </div> <p class="meaning">Number of top tokens retained during sampling. Use 0 to disable top-k filtering.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_sampling_top_p"><div class="binding"><a href="#EidosRegressor-rnn_sampling_top_p">rnn_sampling_top_p</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>1.0</code></span> </div> <p class="meaning">Cumulative probability threshold for nucleus sampling. Use 1 to disable this filter.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_replay_fraction"><div class="binding"><a href="#EidosRegressor-rnn_replay_fraction">rnn_replay_fraction</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.25</code></span> </div> <p class="meaning">Fraction of proposals each round reserved for known high-quality training expressions, also called elite replay.</p></div>
+</div></section>
+<section id="pilot-search-feedback">
+<span id="rnn-pilot"></span><h3>Pilot search &amp; feedback<a class="headerlink" href="#pilot-search-feedback" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="rnn-pilot" data-group="RNN-GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Pilot</b>Small populations</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Ranking</b>Evaluate trees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Feedback</b>Next round</div></div>
+<p class="ref-brief">Set the budget for short searches and the fraction of evaluated expressions returned for another proposal round. These settings apply before the main GPSR iterations.</p>
+<div class="ref-snippet"><code>EidosRegressor(
+    rnn_gpsr_seeding=True,
+    rnn_gpsr_rounds=2,
+    rnn_gpsr_population_size=8,
+)</code></div>
+<div class="ref-entry" id="EidosRegressor-rnn_gpsr_candidate_count"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_candidate_count">rnn_gpsr_candidate_count</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>160</code></span> </div> <p class="meaning">Number of bootstrap-round candidates, scored using the true backend objective. The new strategy shares the total budget across profiles.</p></div>
+<div class="ref-entry" id="EidosRegressor-rnn_gpsr_proposal_count"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_proposal_count">rnn_gpsr_proposal_count</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>160</code></span> </div> <p class="meaning">Number of expression candidates requested from the RNN each round.</p></div>
+<div class="ref-entry" id="EidosRegressor-rnn_gpsr_populations"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_populations">rnn_gpsr_populations</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>1</code></span> </div> <p class="meaning">Number of independent lightweight GPSR populations per round.</p></div>
+<div class="ref-entry" id="EidosRegressor-rnn_gpsr_population_size"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_population_size">rnn_gpsr_population_size</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>8</code></span> </div> <p class="meaning">Number of individuals in each lightweight GPSR population.</p></div>
+<div class="ref-entry" id="EidosRegressor-rnn_gpsr_niterations"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_niterations">rnn_gpsr_niterations</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>1</code></span> </div> <p class="meaning">Number of lightweight GPSR iterations per round.</p></div>
+<div class="ref-entry" id="EidosRegressor-rnn_gpsr_ncycles_per_iteration"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_ncycles_per_iteration">rnn_gpsr_ncycles_per_iteration</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Evolution cycles per lightweight GPSR iteration. None uses the backward-compatible default.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_gpsr_cycles"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_cycles">rnn_gpsr_cycles</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Deprecated alias for rnn_gpsr_ncycles_per_iteration. If both are provided, their values must agree.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_gpsr_rounds"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_rounds">rnn_gpsr_rounds</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>3</code></span> </div> <p class="meaning">Number of alternating rounds of RNN generation, GPSR, and feedback.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_gpsr_feedback_fraction"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_feedback_fraction">rnn_gpsr_feedback_fraction</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.2</code></span> </div> <p class="meaning">Fraction of lightweight GPSR elites used for feedback each round.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_gpsr_quality_gate"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_quality_gate">rnn_gpsr_quality_gate</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>True</code></span> </div> <p class="meaning">Evaluate a random control. legacy compares entire groups. The new strategy retains candidates jointly and protects control group quality.</p></div>
 <div class="ref-entry" id="EidosRegressor-rnn_gpsr_maxsize"><div class="binding"><a href="#EidosRegressor-rnn_gpsr_maxsize">rnn_gpsr_maxsize</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Maximum expression complexity for lightweight GPSR. None derives the limit from the main search and the defaults.</p></div>
 </div></section>
+</section>
+<section id="gpsr-settings">
+<h2>GPSR settings<a class="headerlink" href="#gpsr-settings" title="Link to this heading">#</a></h2>
 <section id="populations-migration">
-<span id="population"></span><h2>Populations &amp; migration<a class="headerlink" href="#populations-migration" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="population"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Population A</b>Local candidates</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#exchange"/></svg><b>Migration</b>Exchange trees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Population B</b>New candidates</div></div>
+<span id="population"></span><h3>Populations &amp; migration<a class="headerlink" href="#populations-migration" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="population" data-group="GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Population A</b>Local candidates</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#exchange"/></svg><b>Migration</b>Exchange trees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Population B</b>New candidates</div></div>
 <p class="ref-brief">Set how many expressions evolve together and how members move between populations.</p>
 <div class="ref-snippet"><code>EidosRegressor(populations=4, population_size=32, ncycles_per_iteration=35)</code></div>
 <div class="ref-entry" id="EidosRegressor-populations"><div class="binding"><a href="#EidosRegressor-populations">populations</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>31</code></span> </div> <p class="meaning">Total number of main search populations, independent of the number of individuals per population.</p></div>
@@ -677,8 +780,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-topn"><div class="binding"><a href="#EidosRegressor-topn">topn</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>12</code></span> </div> <p class="meaning">Number of top candidates each population keeps for migration.</p></div>
 </div></section>
 <section id="population-profiles">
-<span id="profiles"></span><h2>Population profiles<a class="headerlink" href="#population-profiles" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="profiles"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Budget</b>Population count</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#fork"/></svg><b>Profiles</b>Allocate shares</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Islands</b>Local rules</div></div>
+<span id="profiles"></span><h3>Population profiles<a class="headerlink" href="#population-profiles" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="profiles" data-group="GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Budget</b>Population count</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#fork"/></svg><b>Profiles</b>Allocate shares</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Islands</b>Local rules</div></div>
 <p class="ref-brief">Allocate populations to different search policies. Each group can have its own feature and operator preferences.</p>
 <div class="ref-snippet"><code>EidosRegressor(populations=4, population_profiles=[{&quot;name&quot;: &quot;a&quot;, &quot;share&quot;: 0.5}, {&quot;name&quot;: &quot;b&quot;, &quot;share&quot;: 0.5}])</code></div>
 <div class="ref-entry" id="EidosRegressor-population_profiles"><div class="binding"><a href="#EidosRegressor-population_profiles">population_profiles</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Sequence[Mapping[str, Any]] | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">List of profiles. Each profile needs a name and share, and the shares must sum to 1. The optional afe flag marks AFE recipients.</p></div>
@@ -723,21 +826,9 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="population_profiles-operator_generation_weights"><div class="binding"><a href="#population_profiles-operator_generation_weights">operator_generation_weights</a> <small>population_profiles</small> </div><div class="facts"><span>Type <code>Mapping[int, ArrayLike] | None</code></span> <span>Default <code>Inherit global</code></span> </div> <p class="meaning">Override this setting for one profile. New-node operator weights keyed by arity, in configured operator order. Unspecified arities stay uniform.</p></div>
 <div class="ref-entry" id="population_profiles-operator_generation_exploration"><div class="binding"><a href="#population_profiles-operator_generation_exploration">operator_generation_exploration</a> <small>population_profiles</small> </div><div class="facts"><span>Type <code>float | None</code></span> <span>Default <code>Inherit global</code></span> </div> <p class="meaning">Override this setting for one profile. Fraction of uniform exploration when new-node weights are enabled, in [0, 1]. A profile can override it independently.</p></div>
 </div></section>
-<section id="loss-uncertainty">
-<span id="loss"></span><h2>Loss &amp; uncertainty<a class="headerlink" href="#loss-uncertainty" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="loss"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>Prediction</b>Estimate ŷ</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Residuals</b>Compare ŷ and y</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Objective</b>Reduce errors</div></div>
-<p class="ref-brief">Choose how to measure prediction errors and how strongly to penalize large residuals.</p>
-<div class="ref-snippet"><code>EidosRegressor(loss_preset=&quot;huber&quot;, robust_delta=1.0)</code></div>
-<div class="ref-entry" id="EidosRegressor-loss_function"><div class="binding"><a href="#EidosRegressor-loss_function">loss_function</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>str | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">The custom loss entry point accepts Julia source and receives the complete expression, dataset, and options. Supports ordinary and template expressions. An optional fourth argument, idx, selects the batch. The function returns a scalar.</p></div>
-<div class="ref-entry" id="EidosRegressor-loss_scale"><div class="binding"><a href="#EidosRegressor-loss_scale">loss_scale</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;log&#x27;, &#x27;linear&#x27;]</code></span> <span>Default <code>&#x27;log&#x27;</code></span> </div> <p class="meaning">Loss scale for model comparison and scoring. The prediction target stays on its original scale.</p></div>
-<div class="ref-entry" id="EidosRegressor-loss_preset"><div class="binding"><a href="#EidosRegressor-loss_preset">loss_preset</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>str</code></span> <span>Default <code>&#x27;default&#x27;</code></span> </div> <p class="meaning">Built-in loss preset. See the loss functions guide for compatibility.</p></div>
-<div class="ref-entry" id="EidosRegressor-uncertainty_mode"><div class="binding"><a href="#EidosRegressor-uncertainty_mode">uncertainty_mode</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;none&#x27;, &#x27;symmetry&#x27;, &#x27;asymmetry&#x27;]</code></span> <span>Default <code>&#x27;none&#x27;</code></span> </div> <p class="meaning">Use none for no measurement uncertainty, symmetry with fit(sigma=...), or asymmetry with left and right sigma.</p></div>
-<div class="ref-entry" id="EidosRegressor-robust_delta"><div class="binding"><a href="#EidosRegressor-robust_delta">robust_delta</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>1.0</code></span> </div> <p class="meaning">Positive threshold for robust losses such as Huber and pseudo-Huber.</p></div>
-<div class="ref-entry" id="EidosRegressor-student_nu"><div class="binding"><a href="#EidosRegressor-student_nu">student_nu</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>4.0</code></span> </div> <p class="meaning">Positive degrees of freedom for Student-t loss.</p></div>
-</div></section>
 <section id="complexity-parsimony">
-<span id="complexity"></span><h2>Complexity &amp; parsimony<a class="headerlink" href="#complexity-parsimony" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="complexity"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Expression</b>x × x</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Count costs</b>Two leaves, one ×</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Frontier</b>Loss vs. size</div></div>
+<span id="complexity"></span><h3>Complexity &amp; parsimony<a class="headerlink" href="#complexity-parsimony" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="complexity" data-group="GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Expression</b>x × x</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Count costs</b>Two leaves, one ×</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Frontier</b>Loss vs. size</div></div>
 <p class="ref-brief">Assign costs to parts of a tree and control how the search trades accuracy against simplicity.</p>
 <div class="ref-snippet"><code>EidosRegressor(complexity_of_operators={&quot;*&quot;: 2}, parsimony=0.001)</code></div>
 <div class="ref-entry" id="EidosRegressor-warmup_maxsize_by"><div class="binding"><a href="#EidosRegressor-warmup_maxsize_by">warmup_maxsize_by</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Gradually increase maxsize during the initial portion of the search. None uses the default rule.</p></div>
@@ -750,8 +841,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-adaptive_parsimony_scaling"><div class="binding"><a href="#EidosRegressor-adaptive_parsimony_scaling">adaptive_parsimony_scaling</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>1040.0</code></span> </div> <p class="meaning">Scale of frequency-based adaptive parsimony pressure.</p></div>
 </div></section>
 <section id="selection-survival">
-<span id="selection"></span><h2>Selection &amp; survival<a class="headerlink" href="#selection-survival" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="selection"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Contenders</b>Case errors</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Selection</b>Choose parents</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Survival</b>Age and fitness</div></div>
+<span id="selection"></span><h3>Selection &amp; survival<a class="headerlink" href="#selection-survival" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="selection" data-group="GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#dots"/></svg><b>Contenders</b>Case errors</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Selection</b>Choose parents</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Survival</b>Age and fitness</div></div>
 <p class="ref-brief">Select parents to make children, then decide which individuals keep a place in the population.</p>
 <div class="ref-snippet"><code>EidosRegressor(parent_selection=&quot;epsilon_lexicase&quot;, epsilon_mode=&quot;mad&quot;, survival_strategy=&quot;age_fitness_pareto&quot;)</code></div>
 <div class="ref-entry" id="EidosRegressor-tournament_selection_n"><div class="binding"><a href="#EidosRegressor-tournament_selection_n">tournament_selection_n</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>15</code></span> </div> <p class="meaning">Candidate count for tournaments. Also used in the fallback when lexicase cannot evaluate individual cases.</p></div>
@@ -762,8 +853,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-survival_strategy"><div class="binding"><a href="#EidosRegressor-survival_strategy">survival_strategy</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;regularized_evolution&#x27;, &#x27;age_fitness_pareto&#x27;]</code></span> <span>Default <code>&#x27;age_fitness_pareto&#x27;</code></span> </div> <p class="meaning">Keep individuals by age and fitness, or remove the oldest individual after replacement.</p></div>
 </div></section>
 <section id="mutation-crossover">
-<span id="variation"></span><h2>Mutation &amp; crossover<a class="headerlink" href="#mutation-crossover" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="variation"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Parent</b>x + y</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#exchange"/></svg><b>Edit</b>Change operator</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Child</b>x × y</div></div>
+<span id="variation"></span><h3>Mutation &amp; crossover<a class="headerlink" href="#mutation-crossover" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="variation" data-group="GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Parent</b>x + y</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#exchange"/></svg><b>Edit</b>Change operator</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Child</b>x × y</div></div>
 <p class="ref-brief">Modify one tree or exchange subtrees between two parents. Weights control the relative frequency of edits.</p>
 <div class="ref-snippet"><code>EidosRegressor(weight_add_node=1.0, crossover_probability=0.15)</code></div>
 <div class="ref-entry" id="EidosRegressor-alpha"><div class="binding"><a href="#EidosRegressor-alpha">alpha</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>3.17</code></span> </div> <p class="meaning">Scale of the default simulated annealing acceptance rule.</p></div>
@@ -798,8 +889,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="eidossr-DoNothingMutation"><div class="binding"><a href="#eidossr-DoNothingMutation">DoNothingMutation()</a> <small>eidossr</small> </div><div class="facts"><span>Constructor</span><span>No arguments</span></div> <p class="meaning">Leave the expression unchanged.</p></div>
 </div></section>
 <section id="operator-feature-priors">
-<span id="affinity"></span><h2>Operator &amp; feature priors<a class="headerlink" href="#operator-feature-priors" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="affinity"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#ops"/></svg><b>Source</b>Current operator</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Prior</b>Weight legal edits</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Replacement</b>Sample a target</div></div>
+<span id="affinity"></span><h3>Operator &amp; feature priors<a class="headerlink" href="#operator-feature-priors" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="affinity" data-group="GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#ops"/></svg><b>Source</b>Current operator</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Prior</b>Weight legal edits</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Replacement</b>Sample a target</div></div>
 <p class="ref-brief">Generation weights bias a new node. Affinity matrices bias a replacement conditional on the existing node.</p>
 <div class="ref-snippet"><code>EidosRegressor(mutation_affinity=&quot;family&quot;, mutation_affinity_exploration=0.2)</code></div>
 <div class="ref-entry" id="EidosRegressor-mutation_affinity"><div class="binding"><a href="#EidosRegressor-mutation_affinity">mutation_affinity</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;family&#x27;, &#x27;none&#x27;]</code></span> <span>Default <code>&#x27;family&#x27;</code></span> </div> <p class="meaning">family uses an operator-family replacement prior and none uses uniform weights. Explicit profile affinity can apply independently.</p></div>
@@ -810,8 +901,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-operator_generation_exploration"><div class="binding"><a href="#EidosRegressor-operator_generation_exploration">operator_generation_exploration</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.2</code></span> </div> <p class="meaning">Fraction of uniform exploration when new-node weights are enabled, in [0, 1]. A profile can override it independently.</p></div>
 </div></section>
 <section id="semantic-backpropagation">
-<span id="semantic"></span><h2>Semantic backpropagation<a class="headerlink" href="#semantic-backpropagation" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="semantic"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>Target</b>Desired outputs</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#fork"/></svg><b>Backsolve</b>Subtree values</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Replacement</b>Check legality</div></div>
+<span id="semantic"></span><h3>Semantic backpropagation<a class="headerlink" href="#semantic-backpropagation" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="semantic" data-group="GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>Target</b>Desired outputs</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#fork"/></svg><b>Backsolve</b>Subtree values</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Replacement</b>Check legality</div></div>
 <p class="ref-brief">Work back from desired outputs to a subtree target, then test a compatible replacement.</p>
 <div class="ref-snippet"><code>EidosRegressor(weight_semantic_backprop=0.1, semantic_backprop={&quot;mutation_strategy&quot;: &quot;constant&quot;})</code></div>
 <div class="ref-entry" id="EidosRegressor-weight_backsolve"><div class="binding"><a href="#EidosRegressor-weight_backsolve">weight_backsolve</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Global base mutation weight for replacing a subtree via backsolving.</p></div>
@@ -829,8 +920,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="semantic_backprop-max_iter"><div class="binding"><a href="#semantic_backprop-max_iter">max_iter</a> <small>semantic_backprop</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>10</code></span> </div> <p class="meaning">Limit the iterations of the replacement fitter.</p></div>
 </div></section>
 <section id="constant-refinement">
-<span id="refinement"></span><h2>Constant refinement<a class="headerlink" href="#constant-refinement" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="refinement"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Tree</b>a × x + b</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Optimization</b>Adjust a and b</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>Refined fit</b>Check residuals</div></div>
+<span id="refinement"></span><h3>Constant refinement<a class="headerlink" href="#constant-refinement" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="refinement" data-group="GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Tree</b>a × x + b</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Optimization</b>Adjust a and b</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>Refined fit</b>Check residuals</div></div>
 <p class="ref-brief">Tune numeric coefficients within the allowed budget and check the resulting expression against the objective.</p>
 <div class="ref-snippet"><code>EidosRegressor(child_refinement=&quot;safe&quot;, optimizer_iterations=8)</code></div>
 <div class="ref-entry" id="EidosRegressor-should_optimize_constants"><div class="binding"><a href="#EidosRegressor-should_optimize_constants">should_optimize_constants</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>True</code></span> </div> <p class="meaning">Enable constant optimization. This also affects some refinement and semi-theoretical dimensional paths.</p></div>
@@ -842,8 +933,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-optimizer_iterations"><div class="binding"><a href="#EidosRegressor-optimizer_iterations">optimizer_iterations</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>8</code></span> </div> <p class="meaning">Iteration budget for constant optimization.</p></div>
 </div></section>
 <section id="search-surrogate">
-<span id="surrogate"></span><h2>Search surrogate<a class="headerlink" href="#search-surrogate" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="surrogate"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Offspring</b>Candidate tree</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Screen</b>Probe neighbors</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>True loss</b>Score survivors</div></div>
+<span id="surrogate"></span><h3>Search surrogate<a class="headerlink" href="#search-surrogate" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="surrogate" data-group="GPSR"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Offspring</b>Candidate tree</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Screen</b>Probe neighbors</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>True loss</b>Score survivors</div></div>
 <p class="ref-brief">Screen candidate evaluations during evolution. Only a genuine evaluation can assign a new candidate its fitness.</p>
 <div class="ref-snippet"><code>EidosRegressor(search_surrogate_enabled=True, search_surrogate_stages=(&quot;offspring&quot;,))</code></div>
 <div class="ref-entry" id="EidosRegressor-search_surrogate_enabled"><div class="binding"><a href="#EidosRegressor-search_surrogate_enabled">search_surrogate_enabled</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>False</code></span> </div> <p class="meaning">Enable the backend surrogate gate for candidate evaluation. This gate is independent of the frontend AFE surrogate_engine.</p></div>
@@ -861,9 +952,12 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-search_surrogate_parent_max_samples"><div class="binding"><a href="#EidosRegressor-search_surrogate_parent_max_samples">search_surrogate_parent_max_samples</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>128</code></span> </div> <p class="meaning">Separate limits for the exact training sample count per parent model and for its scoring-request FIFO.</p></div>
 <div class="ref-entry" id="EidosRegressor-search_surrogate_parent_max_bytes"><div class="binding"><a href="#EidosRegressor-search_surrogate_parent_max_bytes">search_surrogate_parent_max_bytes</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>67108864</code></span> </div> <p class="meaning">Limit on the total payload of a parent model&#x27;s persistent arrays, including training arrays and retained prediction descriptors. This limit excludes the exact per-case cache for the active population and covers only part of process memory.</p></div>
 </div></section>
+</section>
+<section id="execution">
+<h2>Execution<a class="headerlink" href="#execution" title="Link to this heading">#</a></h2>
 <section id="budgets-stopping">
-<span id="budget"></span><h2>Budgets &amp; stopping<a class="headerlink" href="#budgets-stopping" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="budget"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Iterations</b>Search cycles</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#clock"/></svg><b>Limits</b>Time or work</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Stop</b>Collect results</div></div>
+<span id="budget"></span><h3>Budgets &amp; stopping<a class="headerlink" href="#budgets-stopping" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="budget" data-group="Execution"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Iterations</b>Search cycles</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#clock"/></svg><b>Limits</b>Time or work</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Stop</b>Collect results</div></div>
 <p class="ref-brief">Control how long a run can search. The first applicable stop condition can end the run before the iteration cap.</p>
 <div class="ref-snippet"><code>EidosRegressor(niterations=50, timeout_in_seconds=60.0)</code></div>
 <div class="ref-entry" id="EidosRegressor-niterations"><div class="binding"><a href="#EidosRegressor-niterations">niterations</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>100</code></span> </div> <p class="meaning">Number of main search iterations.</p></div>
@@ -872,8 +966,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-early_stop_condition"><div class="binding"><a href="#EidosRegressor-early_stop_condition">early_stop_condition</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>float | str | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Early stopping condition, either a numeric loss threshold or the source of a Julia predicate.</p></div>
 </div></section>
 <section id="parallelism-performance">
-<span id="parallelism"></span><h2>Parallelism &amp; performance<a class="headerlink" href="#parallelism-performance" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="parallelism"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Controller</b>Assign jobs</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#fork"/></svg><b>Workers</b>Threads or processes</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Results</b>Merge archives</div></div>
+<span id="parallelism"></span><h3>Parallelism &amp; performance<a class="headerlink" href="#parallelism-performance" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="parallelism" data-group="Execution"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Controller</b>Assign jobs</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#fork"/></svg><b>Workers</b>Threads or processes</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Results</b>Merge archives</div></div>
 <p class="ref-brief">Choose where populations run and how each candidate is evaluated.</p>
 <div class="ref-snippet"><code>EidosRegressor(
     parallelism=&quot;multiprocessing&quot;,
@@ -894,8 +988,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-autodiff_backend"><div class="binding"><a href="#EidosRegressor-autodiff_backend">autodiff_backend</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;Zygote&#x27;, &#x27;Mooncake&#x27;, &#x27;Enzyme&#x27;] | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Automatic differentiation backend for constant optimization. None uses the default path. Numeric types, operators, and exponent constraints affect availability.</p></div>
 </div></section>
 <section id="seeds-continuation">
-<span id="state"></span><h2>Seeds &amp; continuation<a class="headerlink" href="#seeds-continuation" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="state"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Starting point</b>Guess or state</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Search</b>Evolve trees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Checkpoint</b>Save progress</div></div>
+<span id="state"></span><h3>Seeds &amp; continuation<a class="headerlink" href="#seeds-continuation" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="state" data-group="Execution"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Starting point</b>Guess or state</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Search</b>Evolve trees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Checkpoint</b>Save progress</div></div>
 <p class="ref-brief">Supply initial guesses, control random choices or continue a previous search using its state.</p>
 <div class="ref-snippet"><code>EidosRegressor(random_state=7, deterministic=True, parallelism=&quot;serial&quot;)</code></div>
 <div class="ref-entry" id="EidosRegressor-random_state"><div class="binding"><a href="#EidosRegressor-random_state">random_state</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int | np.random.RandomState | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Random seed or a NumPy RandomState.</p></div>
@@ -904,8 +998,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-guesses"><div class="binding"><a href="#EidosRegressor-guesses">guesses</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>list[str] | list[list[str]] | list[dict[str, str]] | list[list[dict[str, str]]] | list[AnyValue] | list[list[AnyValue]] | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">User-supplied seed expressions. Supports strings for ordinary expressions, template dictionaries, Julia objects, and nested structures for multiple outputs.</p></div>
 </div></section>
 <section id="monitoring-files">
-<span id="report"></span><h2>Monitoring &amp; files<a class="headerlink" href="#monitoring-files" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="report"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Run</b>Active search</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Statistics</b>Counts and time</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Report</b>Stop reason</div></div>
+<span id="report"></span><h3>Monitoring &amp; files<a class="headerlink" href="#monitoring-files" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="report" data-group="Execution"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Run</b>Active search</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Statistics</b>Counts and time</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Report</b>Stop reason</div></div>
 <p class="ref-brief">Inspect progress, choose output locations and request a report of the work recorded by the search.</p>
 <div class="ref-snippet"><code>EidosRegressor(return_statistics=True, progress=False, verbosity=0)</code></div>
 <div class="ref-entry" id="EidosRegressor-verbosity"><div class="binding"><a href="#EidosRegressor-verbosity">verbosity</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>1</code></span> </div> <p class="meaning">Verbosity of search output.</p></div>
@@ -922,9 +1016,12 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="EidosRegressor-delete_tempfiles"><div class="binding"><a href="#EidosRegressor-delete_tempfiles">delete_tempfiles</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>True</code></span> </div> <p class="meaning">Clean up internal temporary files.</p></div>
 <div class="ref-entry" id="EidosRegressor-update"><div class="binding"><a href="#EidosRegressor-update">update</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>False</code></span> </div> <p class="meaning">Update Julia dependencies before the run.</p></div>
 </div></section>
+</section>
+<section id="results-extensions">
+<h2>Results &amp; extensions<a class="headerlink" href="#results-extensions" title="Link to this heading">#</a></h2>
 <section id="selection-export">
-<span id="output"></span><span id="results-and-export"></span><h2>Selection &amp; export<a class="headerlink" href="#selection-export" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="output"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Frontier</b>Compare losses</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Selection</b>Pick an equation</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>Prediction</b>Reuse the formula</div></div>
+<span id="output"></span><span id="results-and-export"></span><h3>Selection &amp; export<a class="headerlink" href="#selection-export" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="output" data-group="Results &amp; extensions"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Frontier</b>Compare losses</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#gate"/></svg><b>Selection</b>Pick an equation</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>Prediction</b>Reuse the formula</div></div>
 <p class="ref-brief">Choose an expression from the loss–complexity frontier and translate it for another tool.</p>
 <div class="ref-snippet"><code>model.get_best()</code></div>
 <div class="ref-entry" id="EidosRegressor-model_selection"><div class="binding"><a href="#EidosRegressor-model_selection">model_selection</a> <small>EidosRegressor</small> </div><div class="facts"><span>Type <code>Literal[&#x27;best&#x27;, &#x27;accuracy&#x27;, &#x27;score&#x27;, &#x27;simplicity&#x27;]</code></span> <span>Default <code>&#x27;best&#x27;</code></span> </div> <p class="meaning">Select from equations_. best balances error and complexity, accuracy minimizes loss, and score maximizes score. simplicity chooses the least complex model within the allowed training loss gap using training data alone.</p></div>
@@ -948,8 +1045,8 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="sympy2torch-precision"><div class="binding"><a href="#sympy2torch-precision">precision</a> <small>sympy2torch</small> </div><div class="facts"><span>Type <code>int | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Choose the numeric precision of exported parameters.</p></div>
 </div></section>
 <section id="estimator-methods">
-<span id="methods"></span><h2>Estimator methods<a class="headerlink" href="#estimator-methods" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="methods"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Training data</b>fit</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Equations</b>get_best</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>New data</b>predict</div></div>
+<span id="methods"></span><h3>Estimator methods<a class="headerlink" href="#estimator-methods" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="methods" data-group="Results &amp; extensions"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Training data</b>fit</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Equations</b>get_best</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#curve"/></svg><b>New data</b>predict</div></div>
 <p class="ref-brief">Use the fitted estimator to predict, compare equations and export them. Method arguments are separate from constructor settings.</p>
 <div class="ref-snippet"><code>model.predict(X, index=None)</code></div>
 <div class="ref-entry" id="model-fit"><div class="binding"><a href="#model-fit">fit()</a> <small>model</small> </div><div class="facts"><span>Method</span><a href="#data">Training arguments ↑</a></div> <p class="meaning">Learn equations from rows of training data. Returns the fitted estimator.</p></div>
@@ -1012,37 +1109,9 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="model-sympy"><div class="binding"><a href="#model-sympy">sympy()</a> <small>model</small> </div><div class="facts"><span>Method</span></div> <p class="meaning">Convert a selected equation to a symbolic expression.</p></div>
 <div class="ref-entry" id="model-sympy-index"><div class="binding"><a href="#model-sympy-index">index</a> <small>model.sympy</small> </div><div class="facts"><span>Type <code>int | list[int] | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Select a row of the equation table, or one index per output.</p></div>
 </div></section>
-<section id="templates-extensions">
-<span id="extensions"></span><h2>Templates &amp; extensions<a class="headerlink" href="#templates-extensions" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="extensions"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Template</b>Free subtrees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#ops"/></svg><b>Components</b>Configure behavior</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Search</b>Apply rules</div></div>
-<p class="ref-brief">Constrain expression structure and configure reusable components for logging or custom edits.</p>
-<div class="ref-snippet"><code>TemplateExpressionSpec(expressions=[&quot;f&quot;], variable_names=[&quot;x1&quot;], combine=&quot;f(x1)&quot;)</code></div>
-<div class="ref-entry" id="TemplateExpressionSpec-combine"><div class="binding"><a href="#TemplateExpressionSpec-combine">combine</a> <small>TemplateExpressionSpec</small> </div><div class="facts"><span>Type <code>str</code></span> <span>Default <code>Required</code></span> </div> <p class="meaning">Julia expression that combines the evolving subexpressions.</p></div>
-<div class="ref-entry" id="TemplateExpressionSpec-expressions"><div class="binding"><a href="#TemplateExpressionSpec-expressions">expressions</a> <small>TemplateExpressionSpec</small> </div><div class="facts"><span>Type <code>list[str]</code></span> <span>Default <code>Required</code></span> </div> <p class="meaning">Names for the subexpressions that may evolve.</p></div>
-<div class="ref-entry" id="TemplateExpressionSpec-variable_names"><div class="binding"><a href="#TemplateExpressionSpec-variable_names">variable_names</a> <small>TemplateExpressionSpec</small> </div><div class="facts"><span>Type <code>list[str]</code></span> <span>Default <code>Required</code></span> </div> <p class="meaning">Input names available to the template.</p></div>
-<div class="ref-entry" id="TemplateExpressionSpec-parameters"><div class="binding"><a href="#TemplateExpressionSpec-parameters">parameters</a> <small>TemplateExpressionSpec</small> </div><div class="facts"><span>Type <code>dict[str, int] | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Map each free parameter name to its vector length.</p></div>
-<div class="ref-entry" id="TensorBoardLoggerSpec-log_dir"><div class="binding"><a href="#TensorBoardLoggerSpec-log_dir">log_dir</a> <small>TensorBoardLoggerSpec</small> </div><div class="facts"><span>Type <code>str</code></span> <span>Default <code>&#x27;logs/run&#x27;</code></span> </div> <p class="meaning">Directory for TensorBoard event files.</p></div>
-<div class="ref-entry" id="TensorBoardLoggerSpec-log_interval"><div class="binding"><a href="#TensorBoardLoggerSpec-log_interval">log_interval</a> <small>TensorBoardLoggerSpec</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>1</code></span> </div> <p class="meaning">Number of iterations between log updates.</p></div>
-<div class="ref-entry" id="TensorBoardLoggerSpec-overwrite"><div class="binding"><a href="#TensorBoardLoggerSpec-overwrite">overwrite</a> <small>TensorBoardLoggerSpec</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>False</code></span> </div> <p class="meaning">Allow the logger to replace an existing log.</p></div>
-<div class="ref-entry" id="ConstantMutation-perturbation_factor"><div class="binding"><a href="#ConstantMutation-perturbation_factor">perturbation_factor</a> <small>ConstantMutation</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.086</code></span> </div> <p class="meaning">Control the size of random changes to a constant.</p></div>
-<div class="ref-entry" id="ConstantMutation-probability_negate"><div class="binding"><a href="#ConstantMutation-probability_negate">probability_negate</a> <small>ConstantMutation</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.01</code></span> </div> <p class="meaning">Probability of reversing the sign of a constant.</p></div>
-<div class="ref-entry" id="BacksolveMutation-max_library_size"><div class="binding"><a href="#BacksolveMutation-max_library_size">max_library_size</a> <small>BacksolveMutation</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>500</code></span> </div> <p class="meaning">Limit the number of available subtree replacements.</p></div>
-<div class="ref-entry" id="BacksolveMutation-lambda_"><div class="binding"><a href="#BacksolveMutation-lambda_">lambda_</a> <small>BacksolveMutation</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.01</code></span> </div> <p class="meaning">Set the sparsification threshold in the built-in replacement fitter.</p></div>
-<div class="ref-entry" id="BacksolveMutation-max_iter"><div class="binding"><a href="#BacksolveMutation-max_iter">max_iter</a> <small>BacksolveMutation</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>10</code></span> </div> <p class="meaning">Limit the iterations of the replacement fitter.</p></div>
-<div class="ref-entry" id="SimulatedAnnealingPlugin-alpha"><div class="binding"><a href="#SimulatedAnnealingPlugin-alpha">alpha</a> <small>SimulatedAnnealingPlugin</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.1</code></span> </div> <p class="meaning">Scale the temperature used to accept a worse mutation.</p></div>
-<div class="ref-entry" id="AdaptiveParsimonyPlugin-tournament"><div class="binding"><a href="#AdaptiveParsimonyPlugin-tournament">tournament</a> <small>AdaptiveParsimonyPlugin</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>True</code></span> </div> <p class="meaning">Use the frequency penalty during parent selection.</p></div>
-<div class="ref-entry" id="AdaptiveParsimonyPlugin-mutation_acceptance"><div class="binding"><a href="#AdaptiveParsimonyPlugin-mutation_acceptance">mutation_acceptance</a> <small>AdaptiveParsimonyPlugin</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>True</code></span> </div> <p class="meaning">Apply the frequency penalty during mutation acceptance.</p></div>
-<div class="ref-entry" id="AdaptiveMutationWeightsPlugin-smoothing"><div class="binding"><a href="#AdaptiveMutationWeightsPlugin-smoothing">smoothing</a> <small>AdaptiveMutationWeightsPlugin</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.02</code></span> </div> <p class="meaning">Set the update rate for learned mutation rewards.</p></div>
-<div class="ref-entry" id="AdaptiveMutationWeightsPlugin-floor"><div class="binding"><a href="#AdaptiveMutationWeightsPlugin-floor">floor</a> <small>AdaptiveMutationWeightsPlugin</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.05</code></span> </div> <p class="meaning">Keep a lower bound on mutation weights so edits remain available.</p></div>
-<div class="ref-entry" id="AdaptiveMutationWeightsPlugin-reward"><div class="binding"><a href="#AdaptiveMutationWeightsPlugin-reward">reward</a> <small>AdaptiveMutationWeightsPlugin</small> </div><div class="facts"><span>Type <code>Literal[&#x27;cost&#x27;, &#x27;loss&#x27;]</code></span> <span>Default <code>&#x27;cost&#x27;</code></span> </div> <p class="meaning">Choose the improvement measure used to adapt edit weights.</p></div>
-<div class="ref-entry" id="MutationBurstPlugin-retry_attempts"><div class="binding"><a href="#MutationBurstPlugin-retry_attempts">retry_attempts</a> <small>MutationBurstPlugin</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>4</code></span> </div> <p class="meaning">Limit retries after an unsuccessful mutation.</p></div>
-<div class="ref-entry" id="MutationBurstPlugin-compound_probability"><div class="binding"><a href="#MutationBurstPlugin-compound_probability">compound_probability</a> <small>MutationBurstPlugin</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.25</code></span> </div> <p class="meaning">Probability of trying more than one edit.</p></div>
-<div class="ref-entry" id="MutationBurstPlugin-compound_max_steps"><div class="binding"><a href="#MutationBurstPlugin-compound_max_steps">compound_max_steps</a> <small>MutationBurstPlugin</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>2</code></span> </div> <p class="meaning">Cap the edits in a compound mutation.</p></div>
-<div class="ref-entry" id="eidossr-load_all_packages"><div class="binding"><a href="#eidossr-load_all_packages">load_all_packages()</a> <small>eidossr</small> </div><div class="facts"><span>Function</span><span>No arguments</span></div> <p class="meaning">Install and load all available Julia extensions for the frontend.</p></div>
-</div></section>
 <section id="fitted-attributes">
-<span id="id1"></span><h2>Fitted attributes<a class="headerlink" href="#fitted-attributes" title="Link to this heading">#</a></h2>
-<div class="ref-block" data-topic="fitted-attributes"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Fit</b>Train the model</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Inspect</b>View equations</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Diagnose</b>Read reports</div></div>
+<span id="id1"></span><h3>Fitted attributes<a class="headerlink" href="#fitted-attributes" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="fitted-attributes" data-group="Results &amp; extensions"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#grid"/></svg><b>Fit</b>Train the model</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#plot"/></svg><b>Inspect</b>View equations</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#bars"/></svg><b>Diagnose</b>Read reports</div></div>
 <p class="ref-brief">Inspect results after fitting. The selected options determine which reports are populated.</p>
 <div class="ref-snippet"><code>print(model.equations_)</code></div>
 <div class="ref-entry" id="model-equations_"><div class="binding"><a href="#model-equations_">equations_</a> <small>model</small> </div><div class="facts"><span>Type <code>pd.DataFrame | list[pd.DataFrame] | None</code></span> <span>Status <code>Fitted output</code></span> </div> <p class="meaning">Equation results as a DataFrame or a list of DataFrames for multiple outputs. It may include equation, loss, complexity, score, and lambda_format.</p></div>
@@ -1090,6 +1159,35 @@ unless the entry names another owner. Each row of <code class="docutils literal 
 <div class="ref-entry" id="model-raw_julia_state_"><div class="binding"><a href="#model-raw_julia_state_">raw_julia_state_</a> <small>model</small> </div><div class="facts"><span>Type <code>Julia object | None</code></span> <span>Status <code>Deprecated</code></span> </div> <p class="meaning">Deprecated attribute that returns julia_state_ and warns.</p></div>
 <div class="ref-entry" id="model-equation_file_"><div class="binding"><a href="#model-equation_file_">equation_file_</a> <small>model</small> </div><div class="facts"><span>Type <code>Not applicable</code></span> <span>Status <code>Removed</code></span> </div> <p class="meaning">Removed legacy attribute. Access raises NotImplementedError.</p></div>
 </div></section>
+<section id="templates-extensions">
+<span id="extensions"></span><h3>Templates &amp; extensions<a class="headerlink" href="#templates-extensions" title="Link to this heading">#</a></h3>
+<div class="ref-block" data-topic="extensions" data-group="Results &amp; extensions"><div class="flow"><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#tree"/></svg><b>Template</b>Free subtrees</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#ops"/></svg><b>Components</b>Configure behavior</div><div class="stage"><svg aria-hidden="true"><use href="_static/art/steps.svg#cycle"/></svg><b>Search</b>Apply rules</div></div>
+<p class="ref-brief">Constrain expression structure and configure reusable components for logging or custom edits.</p>
+<div class="ref-snippet"><code>TemplateExpressionSpec(expressions=[&quot;f&quot;], variable_names=[&quot;x1&quot;], combine=&quot;f(x1)&quot;)</code></div>
+<div class="ref-entry" id="TemplateExpressionSpec-combine"><div class="binding"><a href="#TemplateExpressionSpec-combine">combine</a> <small>TemplateExpressionSpec</small> </div><div class="facts"><span>Type <code>str</code></span> <span>Default <code>Required</code></span> </div> <p class="meaning">Julia expression that combines the evolving subexpressions.</p></div>
+<div class="ref-entry" id="TemplateExpressionSpec-expressions"><div class="binding"><a href="#TemplateExpressionSpec-expressions">expressions</a> <small>TemplateExpressionSpec</small> </div><div class="facts"><span>Type <code>list[str]</code></span> <span>Default <code>Required</code></span> </div> <p class="meaning">Names for the subexpressions that may evolve.</p></div>
+<div class="ref-entry" id="TemplateExpressionSpec-variable_names"><div class="binding"><a href="#TemplateExpressionSpec-variable_names">variable_names</a> <small>TemplateExpressionSpec</small> </div><div class="facts"><span>Type <code>list[str]</code></span> <span>Default <code>Required</code></span> </div> <p class="meaning">Input names available to the template.</p></div>
+<div class="ref-entry" id="TemplateExpressionSpec-parameters"><div class="binding"><a href="#TemplateExpressionSpec-parameters">parameters</a> <small>TemplateExpressionSpec</small> </div><div class="facts"><span>Type <code>dict[str, int] | None</code></span> <span>Default <code>None</code></span> </div> <p class="meaning">Map each free parameter name to its vector length.</p></div>
+<div class="ref-entry" id="TensorBoardLoggerSpec-log_dir"><div class="binding"><a href="#TensorBoardLoggerSpec-log_dir">log_dir</a> <small>TensorBoardLoggerSpec</small> </div><div class="facts"><span>Type <code>str</code></span> <span>Default <code>&#x27;logs/run&#x27;</code></span> </div> <p class="meaning">Directory for TensorBoard event files.</p></div>
+<div class="ref-entry" id="TensorBoardLoggerSpec-log_interval"><div class="binding"><a href="#TensorBoardLoggerSpec-log_interval">log_interval</a> <small>TensorBoardLoggerSpec</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>1</code></span> </div> <p class="meaning">Number of iterations between log updates.</p></div>
+<div class="ref-entry" id="TensorBoardLoggerSpec-overwrite"><div class="binding"><a href="#TensorBoardLoggerSpec-overwrite">overwrite</a> <small>TensorBoardLoggerSpec</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>False</code></span> </div> <p class="meaning">Allow the logger to replace an existing log.</p></div>
+<div class="ref-entry" id="ConstantMutation-perturbation_factor"><div class="binding"><a href="#ConstantMutation-perturbation_factor">perturbation_factor</a> <small>ConstantMutation</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.086</code></span> </div> <p class="meaning">Control the size of random changes to a constant.</p></div>
+<div class="ref-entry" id="ConstantMutation-probability_negate"><div class="binding"><a href="#ConstantMutation-probability_negate">probability_negate</a> <small>ConstantMutation</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.01</code></span> </div> <p class="meaning">Probability of reversing the sign of a constant.</p></div>
+<div class="ref-entry" id="BacksolveMutation-max_library_size"><div class="binding"><a href="#BacksolveMutation-max_library_size">max_library_size</a> <small>BacksolveMutation</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>500</code></span> </div> <p class="meaning">Limit the number of available subtree replacements.</p></div>
+<div class="ref-entry" id="BacksolveMutation-lambda_"><div class="binding"><a href="#BacksolveMutation-lambda_">lambda_</a> <small>BacksolveMutation</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.01</code></span> </div> <p class="meaning">Set the sparsification threshold in the built-in replacement fitter.</p></div>
+<div class="ref-entry" id="BacksolveMutation-max_iter"><div class="binding"><a href="#BacksolveMutation-max_iter">max_iter</a> <small>BacksolveMutation</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>10</code></span> </div> <p class="meaning">Limit the iterations of the replacement fitter.</p></div>
+<div class="ref-entry" id="SimulatedAnnealingPlugin-alpha"><div class="binding"><a href="#SimulatedAnnealingPlugin-alpha">alpha</a> <small>SimulatedAnnealingPlugin</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.1</code></span> </div> <p class="meaning">Scale the temperature used to accept a worse mutation.</p></div>
+<div class="ref-entry" id="AdaptiveParsimonyPlugin-tournament"><div class="binding"><a href="#AdaptiveParsimonyPlugin-tournament">tournament</a> <small>AdaptiveParsimonyPlugin</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>True</code></span> </div> <p class="meaning">Use the frequency penalty during parent selection.</p></div>
+<div class="ref-entry" id="AdaptiveParsimonyPlugin-mutation_acceptance"><div class="binding"><a href="#AdaptiveParsimonyPlugin-mutation_acceptance">mutation_acceptance</a> <small>AdaptiveParsimonyPlugin</small> </div><div class="facts"><span>Type <code>bool</code></span> <span>Default <code>True</code></span> </div> <p class="meaning">Apply the frequency penalty during mutation acceptance.</p></div>
+<div class="ref-entry" id="AdaptiveMutationWeightsPlugin-smoothing"><div class="binding"><a href="#AdaptiveMutationWeightsPlugin-smoothing">smoothing</a> <small>AdaptiveMutationWeightsPlugin</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.02</code></span> </div> <p class="meaning">Set the update rate for learned mutation rewards.</p></div>
+<div class="ref-entry" id="AdaptiveMutationWeightsPlugin-floor"><div class="binding"><a href="#AdaptiveMutationWeightsPlugin-floor">floor</a> <small>AdaptiveMutationWeightsPlugin</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.05</code></span> </div> <p class="meaning">Keep a lower bound on mutation weights so edits remain available.</p></div>
+<div class="ref-entry" id="AdaptiveMutationWeightsPlugin-reward"><div class="binding"><a href="#AdaptiveMutationWeightsPlugin-reward">reward</a> <small>AdaptiveMutationWeightsPlugin</small> </div><div class="facts"><span>Type <code>Literal[&#x27;cost&#x27;, &#x27;loss&#x27;]</code></span> <span>Default <code>&#x27;cost&#x27;</code></span> </div> <p class="meaning">Choose the improvement measure used to adapt edit weights.</p></div>
+<div class="ref-entry" id="MutationBurstPlugin-retry_attempts"><div class="binding"><a href="#MutationBurstPlugin-retry_attempts">retry_attempts</a> <small>MutationBurstPlugin</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>4</code></span> </div> <p class="meaning">Limit retries after an unsuccessful mutation.</p></div>
+<div class="ref-entry" id="MutationBurstPlugin-compound_probability"><div class="binding"><a href="#MutationBurstPlugin-compound_probability">compound_probability</a> <small>MutationBurstPlugin</small> </div><div class="facts"><span>Type <code>float</code></span> <span>Default <code>0.25</code></span> </div> <p class="meaning">Probability of trying more than one edit.</p></div>
+<div class="ref-entry" id="MutationBurstPlugin-compound_max_steps"><div class="binding"><a href="#MutationBurstPlugin-compound_max_steps">compound_max_steps</a> <small>MutationBurstPlugin</small> </div><div class="facts"><span>Type <code>int</code></span> <span>Default <code>2</code></span> </div> <p class="meaning">Cap the edits in a compound mutation.</p></div>
+<div class="ref-entry" id="eidossr-load_all_packages"><div class="binding"><a href="#eidossr-load_all_packages">load_all_packages()</a> <small>eidossr</small> </div><div class="facts"><span>Function</span><span>No arguments</span></div> <p class="meaning">Install and load all available Julia extensions for the frontend.</p></div>
+</div></section>
+</section>
 <section id="package-exports">
 <h2>Package exports<a class="headerlink" href="#package-exports" title="Link to this heading">#</a></h2>
 <p>Select a linked name for the fields or arguments of that API. Module names open the release source.</p>
