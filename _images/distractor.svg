@@ -1,0 +1,16 @@
+<svg viewBox="0 0 590 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Changing x₁ has no effect</title>
+  <desc id="desc">With x₀ fixed at one and x₂ at zero, the formula gives 2.9 for every value of x₁. Two marked points lie at minus two and two.</desc>
+  <rect width="590" height="260" fill="#f6f9ff" rx="12"/>
+  <g font-family="Inter, sans-serif" font-size="14" fill="#3e5274">
+    <text x="64" y="30" font-weight="600">Prediction</text>
+    <text x="535" y="30" text-anchor="end">x₀ = 1     ·     x₂ = 0</text>
+    <g fill="none" stroke="#ced9ee"><path d="M64 53H535 M64 95H535 M64 137H535 M64 179H535 M64 53V210H535"/></g>
+    <g text-anchor="end"><text x="51" y="58">3.2</text><text x="51" y="100">3.0</text><text x="51" y="142">2.8</text><text x="51" y="184">2.6</text></g>
+    <g text-anchor="middle"><text x="64" y="232">−3</text><text x="142.5" y="232">−2</text><text x="299.5" y="232">0</text><text x="456.5" y="232">2</text><text x="535" y="232">3</text><text x="563" y="232">x₁</text></g>
+    <path d="M142.5 210V116 M456.5 210V116" stroke="#dc8c40" stroke-dasharray="4 4"/>
+    <path d="M64 116H535" stroke="#184dc5" stroke-width="3"/>
+    <g fill="#df701c" stroke="#fff" stroke-width="2"><circle cx="142.5" cy="116" r="6"/><circle cx="456.5" cy="116" r="6"/></g>
+    <g fill="#1341a3" font-weight="600" text-anchor="middle"><text x="142.5" y="91">2.90</text><text x="456.5" y="91">2.90</text></g>
+  </g>
+</svg>

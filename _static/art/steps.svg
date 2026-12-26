@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="grid" viewBox="0 0 54 36">
+    <rect x="7" y="4" width="40" height="28" rx="3"/><path d="M7 13H47M7 23H47M20 4V32M33 4V32"/>
+    <path stroke="var(--signal,#ce792c)" d="M11 9H16M24 9H29M37 9H43"/>
+  </symbol>
+  <symbol id="tree" viewBox="0 0 54 36">
+    <path d="M23 8L14 15M31 8L40 15M11 21L6 26M15 21L21 26"/>
+    <circle cx="27" cy="6" r="4"/><circle cx="13" cy="18" r="4"/><circle cx="42" cy="18" r="4"/>
+    <circle cx="5" cy="30" r="3.3"/><circle cx="22" cy="30" r="3.3" stroke="#df8934"/>
+  </symbol>
+  <symbol id="dots" viewBox="0 0 54 36">
+    <circle cx="9" cy="19" r="3.3"/><circle cx="21" cy="6" r="3.3"/><circle cx="25" cy="17" r="3.3" stroke="#df8934"/>
+    <circle cx="44" cy="12" r="3.3"/><circle cx="17" cy="29" r="3.3"/><circle cx="36" cy="26" r="3.3"/>
+  </symbol>
+  <symbol id="ops" viewBox="0 0 54 36">
+    <path d="M4 18H15M9.5 12V24M22 13L32 23M22 23L32 13M39 18H50"/>
+    <circle cx="44" cy="12" r=".9" stroke="#df8934"/><circle cx="44" cy="24" r=".9" stroke="#df8934"/>
+  </symbol>
+  <symbol id="gate" viewBox="0 0 54 36">
+    <path d="M6 5H48L33 21V29L22 33V21Z"/><path d="M21 11L26 15L32 9" stroke="#df8934"/>
+  </symbol>
+  <symbol id="plot" viewBox="0 0 54 36">
+    <path d="M5 3V32H51M11 7L19 16L32 23L48 26"/>
+    <path stroke="#df8934" d="M21 7h1M30 14h1M38 10h1M46 19h1" stroke-width="3.5"/>
+  </symbol>
+  <symbol id="curve" viewBox="0 0 54 36">
+    <path d="M3 28C16 27 14 8 26 8S37 25 51 6"/>
+    <path stroke="#df8934" d="M8 22h1M15 18h1M24 4h1M32 15h1M44 18h1" stroke-width="3.3"/>
+  </symbol>
+  <symbol id="bars" viewBox="0 0 54 36">
+    <path d="M4 32H50M9 27V16H15V27M37 27V10H43V27"/><path stroke="#df8934" d="M23 27V4H29V27"/>
+  </symbol>
+  <symbol id="exchange" viewBox="0 0 54 36">
+    <path d="M6 11H47L40 4M47 11L40 18"/><path stroke="#df8934" d="M48 25H7L14 18M7 25L14 32"/>
+  </symbol>
+  <symbol id="wave" viewBox="0 0 54 36">
+    <path d="M7 14C7 0 27 0 27 14M23 14L27 18L31 14M27 22C27 36 47 36 47 22M11 18H22M32 18H43"/>
+    <circle cx="7" cy="18" r="4"/><circle cx="47" cy="18" r="4" stroke="#df8934"/>
+  </symbol>
+  <symbol id="fork" viewBox="0 0 54 36">
+    <path d="M10 18H39M14 18C26 18 19 5 33 5H39M14 18C26 18 19 31 33 31H39"/>
+    <circle cx="6" cy="18" r="4"/><circle cx="43" cy="5" r="3.5"/><circle cx="43" cy="18" r="3.5" stroke="#df8934"/><circle cx="43" cy="31" r="3.5"/>
+  </symbol>
+  <symbol id="clock" viewBox="0 0 54 36">
+    <circle cx="27" cy="18" r="14"/><path d="M27 8V18L35 23M5 9H11M2 17H9M6 25H11"/>
+  </symbol>
+  <symbol id="cycle" viewBox="0 0 54 36">
+    <path d="M14 12A14 14 0 0 1 41 15L44 7M41 15L34 11M40 24A14 14 0 0 1 13 21L10 29M13 21L20 25"/>
+    <circle cx="27" cy="18" r="3.5" stroke="#df8934"/>
+  </symbol>
+</svg>
