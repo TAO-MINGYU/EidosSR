@@ -99,3 +99,41 @@ function setupCatalog() {
   reveal()
 }
 document.addEventListener("DOMContentLoaded", setupCatalog)
+
+function setupStagePicker() {
+  const select = document.getElementById('stage-choice')
+  if (!select) return
+  const choices = {
+    offspring: ['("offspring",)', 'A promising or uncertain child gets a real score. Parent selection stays unchanged.'],
+    parent: ['("parent",)', 'The engine compares parents on current data and verifies the winner. Children bypass screening.'],
+    both: ['("offspring", "parent")', 'The parent and offspring models learn separately. Each has its own real-evaluation quota.'],
+    refinement: ['("refinement",)', 'Optimize a child once and reuse the result on an eligible match. No KNN predictions or screening.']
+  }
+  const code = document.getElementById('stage-code')
+  const copy = document.getElementById('stage-copy')
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      copy.textContent = 'Copied'
+    } catch {
+      window.getSelection().selectAllChildren(code)
+      copy.textContent = 'Code selected'
+    }
+    setTimeout(() => { copy.textContent = 'Copy code' }, 1800)
+  })
+  function update() {
+    copy.textContent = 'Copy code'
+    const [stages, effect] = choices[select.value]
+    code.textContent = `from eidossr import EidosRegressor
+
+stages = ${stages}
+model = EidosRegressor(
+    search_surrogate_enabled=True,
+    search_surrogate_stages=stages,
+)`
+    document.getElementById('stage-effect').textContent = effect
+  }
+  select.addEventListener('change', update)
+  update()
+}
+document.addEventListener('DOMContentLoaded', setupStagePicker)

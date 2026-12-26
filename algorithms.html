@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/docs.css?v=19c2e2d7" />
     <link rel="stylesheet" type="text/css" href="_static/navigation.css?v=0c1d0652" />
-    <link rel="stylesheet" type="text/css" href="_static/reference.css?v=e0cc9852" />
+    <link rel="stylesheet" type="text/css" href="_static/reference.css?v=055eb503" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -49,7 +49,7 @@
     <script src="_static/copybutton.js?v=f281be69"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'algorithms';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="_static/filter.js?v=7c692a72"></script>
+    <script src="_static/filter.js?v=713cfb95"></script>
     <script src="_static/navigation.js?v=7ee0a5e7"></script>
     <link rel="canonical" href="https://tao-mingyu.github.io/EidosSR/algorithms.html" />
     <link rel="icon" href="_static/mark.svg"/>
@@ -324,6 +324,25 @@
   </details>
   
   <details open>
+    <summary>Surrogate</summary>
+    <div>
+      
+      <a href="#choose-a-stage">Choose a stage</a>
+      
+      <a href="#probe-size-and-batching">Probe size and batching</a>
+      
+      <a href="#offspring-screening">Offspring screening</a>
+      
+      <a href="#parent-comparisons">Parent comparisons</a>
+      
+      <a href="#exact-refinement">Exact refinement</a>
+      
+      <a href="#check-a-run">Check a run</a>
+      
+    </div>
+  </details>
+  
+  <details open>
     <summary>Prediction and export</summary>
     <div>
       
@@ -397,6 +416,7 @@
 <a class="map-step" href="api.html#rnn"><svg aria-hidden="true"><use href="_static/art/steps.svg#wave"/></svg><b>RNN-GPSR</b><small>Optional proposals</small></a>
 <a class="map-step" href="api.html#profiles"><svg aria-hidden="true"><use href="_static/art/steps.svg#fork"/></svg><b>Profiles</b><small>Assign columns</small></a>
 <a class="map-step" href="api.html#budget"><svg aria-hidden="true"><use href="_static/art/steps.svg#clock"/></svg><b>GPSR settings</b><small>Set the budget</small></a>
+<a class="map-step" href="api.html#surrogate"><svg aria-hidden="true"><use href="_static/art/steps.svg#neighbors"/></svg><b>Surrogate</b><small>Guide evaluations</small></a>
 </div>
 <div class="handoff"><span>↓</span> EidosSRCore.jl runs the search and returns candidate equations <span>↓</span></div>
 <div class="map-label">Use the fitted estimator</div>
@@ -434,7 +454,7 @@ predicted rate approximately unchanged. For instance, <code class="docutils lite
 have the same ratio. This gives the engine a reason to test <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">/</span> <span class="pre">t</span></code> as a
 candidate column. Domain and validation checks still apply.
 Read <a class="reference internal" href="api.html#afe-surrogate"><span class="std std-ref">the surrogate controls</span></a> and inspect
-<code class="docutils literal notranslate"><span class="pre">feature_engineering_engine_reports_</span></code> to see which proposals passed.</p>
+<code class="docutils literal notranslate"><span class="pre">feature_engineering_engine_reports_</span></code> to see which proposals passed. For screening during evolution, see <a class="reference internal" href="api.html#surrogate"><span class="std std-ref">search surrogate</span></a>.</p>
 </section>
 <section id="feat-bundles">
 <h3>FEAT bundles<a class="headerlink" href="#feat-bundles" title="Link to this heading">#</a></h3>
@@ -537,6 +557,149 @@ Inspect <code class="docutils literal notranslate"><span class="pre">parent_sele
 during evolution. Use <a class="reference internal" href="api.html#parallelism"><span class="std std-ref">parallelism</span></a> to choose how to run the search
 and <a class="reference internal" href="api.html#budget"><span class="std std-ref">stopping criteria</span></a> to bound it. With <code class="docutils literal notranslate"><span class="pre">return_statistics=True</span></code>,
 check <code class="docutils literal notranslate"><span class="pre">search_stats_status_</span></code> before reading <code class="docutils literal notranslate"><span class="pre">search_stats_</span></code>.</p>
+</section>
+</section>
+<section id="surrogate">
+<h2>Surrogate<a class="headerlink" href="#surrogate" title="Link to this heading">#</a></h2>
+<section id="choose-a-stage">
+<h3>Choose a stage<a class="headerlink" href="#choose-a-stage" title="Link to this heading">#</a></h3>
+<p>A search surrogate helps decide <strong>where to spend an evaluation</strong>. Say the
+search has proposed <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">/</span> <span class="pre">(t</span> <span class="pre">+</span> <span class="pre">0.1)</span></code>. It can estimate how costly that child
+looks, compare possible parents on the current batch, or reuse a completed
+optimization when the same child returns. Only real scores can enter the
+population or Hall of Fame.</p>
+<p>This happens during search. The <a class="reference internal" href="api.html#afe-surrogate"><span class="std std-ref">AFE surrogate</span></a> runs earlier
+and proposes new columns such as <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">/</span> <span class="pre">t</span></code>. Each has its own switch. You can use
+either one independently, and the search engine collects its own training
+observations during evolution.</p>
+<p>In the <a class="reference internal" href="#population-profiles">two-profile example</a>, a raw population can
+build the ratio from two inputs. An expanded population might receive it
+as a generated column. A search surrogate can screen legal children in
+both populations. It cannot grant the raw population access to a generated
+feature or alter the feature permissions of a recurrent seed.</p>
+<div class="stage-picker">
+<div class="stage-header"><label for="stage-choice">What should the search do?</label>
+<button type="button" id="stage-copy" aria-live="polite">Copy code</button></div>
+<select id="stage-choice">
+<option value="offspring">Screen new children</option>
+<option value="parent">Compare parents</option>
+<option value="both">Compare parents and screen children</option>
+<option value="refinement">Reuse exact child refinements</option>
+</select>
+<div aria-live="polite">
+<pre><code id="stage-code">from eidossr import EidosRegressor
+
+stages = ("offspring",)
+model = EidosRegressor(
+    search_surrogate_enabled=True,
+    search_surrogate_stages=stages,
+)</code></pre>
+<p id="stage-effect">A promising or uncertain child gets a real score. Parent selection stays unchanged.</p>
+</div>
+</div><p>The <a class="reference internal" href="api.html#surrogate"><span class="std std-ref">master switch</span></a> defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>. Enabling it without a
+stage list selects <code class="docutils literal notranslate"><span class="pre">(&quot;offspring&quot;,)</span></code>. Use a sequence of distinct names. The
+comma in a one-element tuple matters. Start a fresh fit when changing the
+surrogate configuration.</p>
+</section>
+<section id="probe-size-and-batching">
+<h3>Probe size and batching<a class="headerlink" href="#probe-size-and-batching" title="Link to this heading">#</a></h3>
+<p>Suppose <code class="docutils literal notranslate"><span class="pre">X</span></code> has 2,000 rows, but a search step sees a batch of 128.
+A <a class="reference internal" href="api.html#surrogate-model"><span class="std std-ref">probe</span></a> of 16 rows can describe a tree without evaluating
+it across the batch. If a probe covers the entire current batch, the engine
+bypasses prediction. Check the <strong>batch size</strong> before increasing the probe size.</p>
+<p>A k-nearest neighbors (KNN) model compares tree outputs and complexity with
+earlier examples. By default it needs 32 retained real examples before making
+a prediction. It then needs fresh prediction errors to calibrate screening.
+A cache smaller than the warmup requirement or a short run can leave the
+model unused.</p>
+</section>
+<section id="offspring-screening">
+<h3>Offspring screening<a class="headerlink" href="#offspring-screening" title="Link to this heading">#</a></h3>
+<p>After legality checks, the <a class="reference internal" href="api.html#surrogate-offspring"><span class="std std-ref">offspring gate</span></a> asks whether
+even an optimistic estimate is worse than the parent’s permitted cost.
+For parent cost <code class="docutils literal notranslate"><span class="pre">1.00</span></code> and margin <code class="docutils literal notranslate"><span class="pre">0.05</span></code>, the limit is <code class="docutils literal notranslate"><span class="pre">1.05</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Estimated cost</p></th>
+<th class="head text-right"><p>Uncertainty</p></th>
+<th class="head text-right"><p>Optimistic cost</p></th>
+<th class="head"><p>Decision after calibration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1.30</p></td>
+<td class="text-right"><p>0.10</p></td>
+<td class="text-right"><p>1.20</p></td>
+<td><p>May skip if the evaluation quota is met and exploration does not intervene.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1.10</p></td>
+<td class="text-right"><p>0.10</p></td>
+<td class="text-right"><p>1.00</p></td>
+<td><p>Evaluate the child. It could improve on the limit.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The default real-evaluation fraction of <code class="docutils literal notranslate"><span class="pre">0.25</span></code> sets a <strong>floor</strong>. It does not
+promise that 75% of evaluations will disappear. Exploration can rescue a
+candidate, and a crossover pair gets evaluated if either child is admitted.
+Skipping changes the search trajectory and can miss a useful expression.</p>
+</section>
+<section id="parent-comparisons">
+<h3>Parent comparisons<a class="headerlink" href="#parent-comparisons" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="api.html#surrogate-parent"><span class="std std-ref">Parent scoring</span></a> answers a different question. Which
+existing tree should produce a child on the data being used now?
+Tournament selection compares scalar costs. Epsilon-lexicase needs a loss
+for each observation, so a good average alone cannot represent a specialist.
+The engine verifies the winner with real scores.</p>
+<p>To isolate the effect of approximation, use the same data, seed, budget and
+selection method in both configurations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">eidossr</span><span class="w"> </span><span class="kn">import</span> <span class="n">EidosRegressor</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parent_model</span><span class="p">(</span><span class="n">mode</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">EidosRegressor</span><span class="p">(</span>
+        <span class="n">parent_selection</span><span class="o">=</span><span class="s2">"epsilon_lexicase"</span><span class="p">,</span>
+        <span class="n">batching</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">search_surrogate_enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">search_surrogate_probe_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+        <span class="n">search_surrogate_stages</span><span class="o">=</span><span class="p">(</span><span class="s2">"parent"</span><span class="p">,),</span>
+        <span class="n">search_surrogate_parent_mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span>
+    <span class="p">)</span>
+
+<span class="n">exact</span> <span class="o">=</span> <span class="n">parent_model</span><span class="p">(</span><span class="s2">"current_exact"</span><span class="p">)</span>
+<span class="n">approximate</span> <span class="o">=</span> <span class="n">parent_model</span><span class="p">(</span><span class="s2">"current_surrogate"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These settings keep the comparison on the same full dataset. Use more than
+16 observations so a probe covers only part of the data. With batching
+enabled, each case vector would cover the current batch. Both examples
+leave child scoring ungated. If you use tournaments instead, also time the ordinary
+tournament with the switch off. It can rank stored costs directly.</p>
+</section>
+<section id="exact-refinement">
+<h3>Exact refinement<a class="headerlink" href="#exact-refinement" title="Link to this heading">#</a></h3>
+<p>Choose <a class="reference internal" href="api.html#surrogate-refinement"><span class="std std-ref">exact reuse</span></a> if the search repeatedly fits
+constants on the same child. For example, two edits may independently produce
+the same <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">*</span> <span class="pre">d</span> <span class="pre">+</span> <span class="pre">b</span></code> with identical starting coefficients. When the raw scores,
+complexity and size limit also match, a worker can reuse a compatible safe
+optimization within the same population dispatch.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">(&quot;refinement&quot;,)</span></code> alone. It makes no predictions, skips no children and
+preserves the original logical <code class="docutils literal notranslate"><span class="pre">max_evals</span></code> charge on a hit. Unsupported
+optimizers or custom objectives take the usual path. Reuse has little to
+offer when almost every child is different.</p>
+</section>
+<section id="check-a-run">
+<h3>Check a run<a class="headerlink" href="#check-a-run" title="Link to this heading">#</a></h3>
+<p>After a fit with the parent stage enabled, inspect
+<a href="api.html#model-parent_selection_diagnostic_"><code>parent_selection_diagnostic_</code></a>.
+It describes the requested policy, objective support and any configured
+fallback. It cannot tell you how many rankings used estimates. Likewise,
+<code class="docutils literal notranslate"><span class="pre">search_stats_</span></code> contains general search statistics, not a per-candidate
+surrogate trace.</p>
+<p>Compare elapsed time and held-out error across complete runs. Probe work,
+neighbor lookups and verification can outweigh any savings when a true loss
+is cheap. The <a class="reference internal" href="search_surrogate.html"><span class="std std-doc">search surrogate guide</span></a> covers memory
+limits, batching and backend diagnostics.</p>
 </section>
 </section>
 <section id="prediction-and-export">

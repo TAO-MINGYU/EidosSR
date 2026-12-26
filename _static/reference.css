@@ -77,3 +77,21 @@
  .design-map .lane .map-step:not(:last-child):after{right:-13px;font-size:14px}
  .policy .map-step svg{width:36px;height:24px}
 }
+
+.stage-picker{border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:20px 0 22px}
+.stage-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.stage-header label{font:580 16px/1.5 var(--sans);color:var(--ink);margin:0}
+.stage-header button{font:540 13px/1.4 var(--sans);color:var(--key);background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px;white-space:nowrap}
+.stage-header button:is(:hover,:focus-visible){border-color:var(--key)}
+.stage-picker select{display:block;width:100%;font:500 15px/1.5 var(--sans);color:var(--key);background:var(--paper);border:1px solid var(--line-strong);border-radius:6px;padding:10px}
+.stage-picker select:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.bd-article .stage-picker pre{background:var(--wash);border:0;padding:16px 18px;margin:18px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.stage-picker #stage-code{font:400 14px/1.65 var(--mono);color:var(--ink);padding:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.stage-picker #stage-effect{margin:0;font:450 15px/1.65 var(--sans);color:var(--copy)}
+.design-map .policy{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:620px){
+ .design-map .policy{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+ .stage-picker{padding:15px}
+ .bd-article .stage-picker pre{padding:12px}
+ .stage-picker #stage-code{font-size:12px}
+}

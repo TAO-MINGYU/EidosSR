@@ -48,4 +48,20 @@
     <path d="M14 12A14 14 0 0 1 41 15L44 7M41 15L34 11M40 24A14 14 0 0 1 13 21L10 29M13 21L20 25"/>
     <circle cx="27" cy="18" r="3.5" stroke="#df8934"/>
   </symbol>
+  <symbol id="neighbors" viewBox="0 0 54 36">
+    <circle cx="26" cy="18" r="14" stroke-dasharray="2 4"/>
+    <path d="M24 16L20 13M29 17L35 14M25 21L22 25"/>
+    <circle cx="18" cy="11" r="2.5"/><circle cx="36" cy="13" r="2.5"/><circle cx="21" cy="27" r="2.5"/>
+    <circle cx="6" cy="22" r="2.5"/><circle cx="47" cy="26" r="2.5"/>
+    <path d="M26 14L30 18L26 22L22 18Z" stroke="var(--signal,#ce792c)"/>
+  </symbol>
+  <symbol id="threshold" viewBox="0 0 54 36">
+    <path d="M5 27H49M10 25V29M42 25V29M21 4V31" stroke-dasharray="3 3"/>
+    <path d="M28 10V20M28 15H46M46 10V20" stroke="var(--signal,#ce792c)"/>
+    <circle cx="37" cy="15" r="3"/>
+  </symbol>
+  <symbol id="cache" viewBox="0 0 54 36">
+    <path d="M6 6H32V13H6ZM6 15H24M6 22H21M6 29H25M11 9.5H14"/>
+    <path stroke="var(--signal,#ce792c)" d="M29 22A9 9 0 1 0 32 14M28 11V17H34M34 22L37 25L43 19"/>
+  </symbol>
 </svg>
