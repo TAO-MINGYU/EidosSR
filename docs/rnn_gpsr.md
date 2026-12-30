@@ -27,8 +27,9 @@ The current default for `rnn_gpsr_seed_strategy` is `"legacy"`. The two strategi
 | `"profile_diverse"` | Allocate the existing total budget to active Profile demand, retain evaluated members and their constants, and inject legal, distinct expressions with a quality/diversity balance. |
 | `"legacy"` | Preserve the former shared-pool, recurrent-training and rotating-copy initialization for reproduction. |
 
-`"profile_diverse"` is experimental and opt-in. In the predecessor’s matched 0.2.3 empirical
-benchmark, the updated initializer increased useful subexpression injections
+`"profile_diverse"` is experimental and opt-in. In a matched empirical
+benchmark for [MySR 0.2.3](history/pre-eidossr.md#mysr-023-benchmark),
+the updated initializer increased useful subexpression injections
 from 6/54 to 29/54. Final formula recovery moved from 30/54 to 31/54, and
 recovery with AFE enabled moved from 9/18 to 10/18. These measurements support
 the seed-quality improvement and leave the downstream recovery gain uncertain.

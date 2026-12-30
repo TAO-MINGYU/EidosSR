@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from .julia_helpers import jl_array, jl_dict
-from .julia_import import AnyValue, jl
+from .julia_import import AnyValue, SearchEngine, jl
 
 
 class AbstractLoggerSpec(ABC):
@@ -62,7 +62,7 @@ class TensorBoardLoggerSpec(AbstractLoggerSpec):
         return make_logger(log_dir, self.overwrite, self.log_interval)
 
     def write_hparams(self, logger: AnyValue, hparams: dict[str, Any]) -> None:
-        base_logger = jl.SymbolicRegression.get_logger(logger)
+        base_logger = SearchEngine.get_logger(logger)
         writer = jl.seval("TensorBoardLogger.write_hparams!")
         jl_clean_hparams = jl_dict(
             {
@@ -82,5 +82,5 @@ class TensorBoardLoggerSpec(AbstractLoggerSpec):
         )
 
     def close(self, logger: AnyValue) -> None:
-        base_logger = jl.SymbolicRegression.get_logger(logger)
+        base_logger = SearchEngine.get_logger(logger)
         jl.close(base_logger)

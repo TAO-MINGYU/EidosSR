@@ -27,7 +27,7 @@ def test_run_reuses_profiles_without_caching_or_adding_default_keywords(
     class OptionsCaptured(Exception):
         pass
 
-    real_backend = sr.SymbolicRegression
+    real_backend = sr.SearchEngine
     keyword_calls, captures, normalization_counts = [], [], []
 
     class RecordingBackend:
@@ -68,7 +68,7 @@ def test_run_reuses_profiles_without_caching_or_adding_default_keywords(
             finally:
                 normalization_counts.append(normalize.call_count)
 
-    monkeypatch.setattr(sr, "SymbolicRegression", RecordingBackend())
+    monkeypatch.setattr(sr, "SearchEngine", RecordingBackend())
     monkeypatch.setattr(sr, "jl_serialize", capture_options)
     monkeypatch.setattr(EidosRegressor, "_run", run)
     x = np.linspace(-1, 1, 8).reshape(-1, 1)

@@ -345,11 +345,7 @@ def test_ai_feynman_features_are_visible_to_rnn_gpsr_entry() -> None:
 
 
 def test_user_guesses_survive_ai_feynman_and_rnn_gpsr() -> None:
-    """Exercise the three seed sources through the local backend bridge.
-
-    Older EidosSRCore releases predating RNN-GPSR skip this integration assertion;
-    the v1.1.0 backend executes it.
-    """
+    """Exercise all three seed sources when the backend exposes RNN-GPSR options."""
 
     pytest.importorskip("torch")
     from eidossr.julia_import import jl
@@ -357,7 +353,7 @@ def test_user_guesses_survive_ai_feynman_and_rnn_gpsr() -> None:
     if not bool(
         jl.seval(
             ":rnn_gpsr_seeding in "
-            "fieldnames(EidosSRCore.SymbolicRegression.Options)"
+            "fieldnames(parentmodule(EidosSRCore.equation_search).Options)"
         )
     ):
         pytest.skip("backend does not expose the RNN-GPSR options")

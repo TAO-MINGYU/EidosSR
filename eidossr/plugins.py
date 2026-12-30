@@ -11,7 +11,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Literal
 
-from .julia_import import AnyValue, SymbolicRegression, jl
+from .julia_import import AnyValue, SearchEngine, jl
 
 
 class AbstractPlugin(ABC):
@@ -19,7 +19,7 @@ class AbstractPlugin(ABC):
 
     @abstractmethod
     def julia_plugin(self) -> AnyValue:
-        """Create the corresponding SymbolicRegression.jl plugin."""
+        """Create the corresponding EidosSRCore.jl plugin."""
         pass  # pragma: no cover  # noqa: PIE790
 
 
@@ -33,7 +33,7 @@ class SimulatedAnnealingPlugin(AbstractPlugin):
     alpha: float = 0.1
 
     def julia_plugin(self) -> AnyValue:
-        return SymbolicRegression.SimulatedAnnealingPlugin(alpha=self.alpha)
+        return SearchEngine.SimulatedAnnealingPlugin(alpha=self.alpha)
 
 
 @dataclass(frozen=True)
@@ -48,7 +48,7 @@ class AdaptiveParsimonyPlugin(AbstractPlugin):
     mutation_acceptance: bool = True
 
     def julia_plugin(self) -> AnyValue:
-        return SymbolicRegression.AdaptiveParsimonyPlugin(
+        return SearchEngine.AdaptiveParsimonyPlugin(
             tournament=self.tournament,
             mutation_acceptance=self.mutation_acceptance,
         )
@@ -67,7 +67,7 @@ class AdaptiveMutationWeightsPlugin(AbstractPlugin):
     reward: Literal["cost", "loss"] = "cost"
 
     def julia_plugin(self) -> AnyValue:
-        return SymbolicRegression.AdaptiveMutationWeightsPlugin(
+        return SearchEngine.AdaptiveMutationWeightsPlugin(
             smoothing=self.smoothing,
             floor=self.floor,
             reward=jl.Symbol(self.reward),
@@ -86,7 +86,7 @@ class MutationBurstPlugin(AbstractPlugin):
     compound_max_steps: int = 2
 
     def julia_plugin(self) -> AnyValue:
-        return SymbolicRegression.MutationBurstPlugin(
+        return SearchEngine.MutationBurstPlugin(
             retry_attempts=self.retry_attempts,
             compound_probability=self.compound_probability,
             compound_max_steps=self.compound_max_steps,

@@ -1,5 +1,5 @@
 # Modified from PySR for EidosSR.
-import numpy as np  # noqa: F401
+import numpy as np
 import sympy  # type: ignore
 from sympy.codegen.cfunctions import log1p, log2, log10
 
@@ -293,8 +293,8 @@ def sympy2jax(
     hash_string = "A_" + str(abs(hash(functional_form_text)))
     text = f"def {hash_string}(X, parameters):\n"
     if selection is not None:
-        # Impose the feature selection:
-        text += f"    X = X[:, {list(selection)}]\n"
+        # Keep the mask concrete when JAX traces the exported function.
+        text += f"    X = X[:, np.array({np.asarray(selection).tolist()})]\n"
     text += "    return "
     text += functional_form_text
     ldict = {}

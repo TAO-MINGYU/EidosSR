@@ -6,6 +6,7 @@ from collections.abc import Callable
 
 import numpy as np
 import pandas as pd
+import sympy
 from numpy.typing import NDArray
 
 from .exponent_policy import ExponentPolicy, exact_exponent_export
@@ -40,12 +41,13 @@ def add_export_formats(
     torch_format = []
 
     for _, eqn_row in output.iterrows():
-        eqn = eidossr2sympy(
-            eqn_row["equation"],
-            feature_names_in=feature_names_in,
-            extra_sympy_mappings=extra_sympy_mappings,
-        )
-        eqn = exact_exponent_export(eqn, exponent_policy)
+        eqn = eqn_row["equation"]
+        if not isinstance(eqn, sympy.Basic):
+            eqn = eidossr2sympy(
+                eqn, feature_names_in=feature_names_in,
+                extra_sympy_mappings=extra_sympy_mappings,
+            )
+            eqn = exact_exponent_export(eqn, exponent_policy)
         sympy_format.append(eqn)
 
         # NumPy:

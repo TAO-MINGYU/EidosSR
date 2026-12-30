@@ -12,7 +12,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from .julia_helpers import jl_array
-from .julia_import import AnyValue, SymbolicRegression, jl
+from .julia_import import AnyValue, SearchEngine, jl
 
 _LEGACY_MUTATION_PARAMETERS = (
     "weight_add_node",
@@ -33,7 +33,7 @@ _LEGACY_MUTATION_PARAMETERS = (
 
 def create_mutations(mutation_pairs: Sequence[tuple[AnyValue, float]]) -> AnyValue:
     """Create a Julia vector of weighted mutations."""
-    pair_type = jl.Pair[SymbolicRegression.AbstractMutation, jl.Float64]
+    pair_type = jl.Pair[SearchEngine.AbstractMutation, jl.Float64]
     return jl_array(mutation_pairs, dtype=pair_type)
 
 
@@ -54,30 +54,30 @@ class AbstractMutation(ABC):
 
     @abstractmethod
     def julia_mutation(self) -> AnyValue:
-        """Create the corresponding SymbolicRegression.jl mutation."""
+        """Create the corresponding EidosSRCore.jl mutation."""
         pass  # pragma: no cover  # noqa: PIE790
 
 
 @dataclass(frozen=True)
 class _ParameterlessMutation(AbstractMutation):
     def julia_mutation(self) -> AnyValue:
-        return getattr(SymbolicRegression, type(self).__name__)()
+        return getattr(SearchEngine, type(self).__name__)()
 
 
 @dataclass(frozen=True)
 class ConstantMutation(AbstractMutation):
     """Perturb a constant.
 
-    SymbolicRegression.jl default weight: ``0.0346``.
+    EidosSRCore.jl default weight: ``0.0346``.
 
-    Defaults match SymbolicRegression.jl.
+    Defaults match EidosSRCore.jl.
     """
 
     perturbation_factor: float = 0.086
     probability_negate: float = 0.01
 
     def julia_mutation(self) -> AnyValue:
-        return SymbolicRegression.ConstantMutation(
+        return SearchEngine.ConstantMutation(
             perturbation_factor=self.perturbation_factor,
             probability_negate=self.probability_negate,
         )
@@ -87,7 +87,7 @@ class ConstantMutation(AbstractMutation):
 class OperatorMutation(_ParameterlessMutation):
     """Replace an operator with another operator of the same arity.
 
-    SymbolicRegression.jl default weight: ``0.293``.
+    EidosSRCore.jl default weight: ``0.293``.
     """
 
 
@@ -95,7 +95,7 @@ class OperatorMutation(_ParameterlessMutation):
 class FeatureMutation(_ParameterlessMutation):
     """Change the feature referenced by a variable node.
 
-    SymbolicRegression.jl default weight: ``0.1``.
+    EidosSRCore.jl default weight: ``0.1``.
     """
 
 
@@ -103,7 +103,7 @@ class FeatureMutation(_ParameterlessMutation):
 class SwapOperandsMutation(_ParameterlessMutation):
     """Swap the operands of a binary operator.
 
-    SymbolicRegression.jl default weight: ``0.198``.
+    EidosSRCore.jl default weight: ``0.198``.
     """
 
 
@@ -111,7 +111,7 @@ class SwapOperandsMutation(_ParameterlessMutation):
 class AddNodeMutation(_ParameterlessMutation):
     """Append a node to the expression.
 
-    SymbolicRegression.jl default weight: ``2.47``.
+    EidosSRCore.jl default weight: ``2.47``.
     """
 
 
@@ -119,7 +119,7 @@ class AddNodeMutation(_ParameterlessMutation):
 class InsertNodeMutation(_ParameterlessMutation):
     """Insert a node above an existing node.
 
-    SymbolicRegression.jl default weight: ``0.0112``.
+    EidosSRCore.jl default weight: ``0.0112``.
     """
 
 
@@ -127,7 +127,7 @@ class InsertNodeMutation(_ParameterlessMutation):
 class DeleteNodeMutation(_ParameterlessMutation):
     """Delete a node from the expression.
 
-    SymbolicRegression.jl default weight: ``0.870``.
+    EidosSRCore.jl default weight: ``0.870``.
     """
 
 
@@ -135,7 +135,7 @@ class DeleteNodeMutation(_ParameterlessMutation):
 class RotateTreeMutation(_ParameterlessMutation):
     """Rotate a subtree.
 
-    SymbolicRegression.jl default weight: ``4.26``.
+    EidosSRCore.jl default weight: ``4.26``.
     """
 
 
@@ -143,7 +143,7 @@ class RotateTreeMutation(_ParameterlessMutation):
 class BacksolveMutation(AbstractMutation):
     """Fit a replacement expression by backsolving through the expression.
 
-    SymbolicRegression.jl default weight: ``0.0``.
+    EidosSRCore.jl default weight: ``0.0``.
     """
 
     max_library_size: int = 500
@@ -151,7 +151,7 @@ class BacksolveMutation(AbstractMutation):
     max_iter: int = 10
 
     def julia_mutation(self) -> AnyValue:
-        return SymbolicRegression.BacksolveMutation(
+        return SearchEngine.BacksolveMutation(
             max_library_size=self.max_library_size,
             max_iter=self.max_iter,
             **{"lambda": self.lambda_},
@@ -162,7 +162,7 @@ class BacksolveMutation(AbstractMutation):
 class SimplifyMutation(_ParameterlessMutation):
     """Simplify constant parts of the expression.
 
-    SymbolicRegression.jl default weight: ``0.00209``.
+    EidosSRCore.jl default weight: ``0.00209``.
     """
 
 
@@ -170,7 +170,7 @@ class SimplifyMutation(_ParameterlessMutation):
 class RandomizeMutation(_ParameterlessMutation):
     """Replace the expression with a random expression.
 
-    SymbolicRegression.jl default weight: ``0.000502``.
+    EidosSRCore.jl default weight: ``0.000502``.
     """
 
 
@@ -178,7 +178,7 @@ class RandomizeMutation(_ParameterlessMutation):
 class OptimizeMutation(_ParameterlessMutation):
     """Optimize constants as a mutation.
 
-    SymbolicRegression.jl default weight: ``0.0``.
+    EidosSRCore.jl default weight: ``0.0``.
     """
 
 
@@ -186,5 +186,5 @@ class OptimizeMutation(_ParameterlessMutation):
 class DoNothingMutation(_ParameterlessMutation):
     """Leave the expression unchanged.
 
-    SymbolicRegression.jl default weight: ``0.273``.
+    EidosSRCore.jl default weight: ``0.273``.
     """

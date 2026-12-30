@@ -54,7 +54,7 @@ def test_dimensional_native_prior_constraints_checkpoint_and_warm_fit(
     # Check a dimensionally invalid internal addition under the actual weighted
     # Options wrapper. The sampling prior must not bypass static validity.
     valid,invalid=jl.seval('''function (options)
-        SR=EidosSRCore.SymbolicRegression
+        SR=parentmodule(EidosSRCore.equation_search)
         dims=[[1.,0,0,0,0,0,0],[1.,0,0,0,0,0,0],
               [0.,0,1,0,0,0,0],[0.,1,0,0,0,0,0],
               [1.,0,0,0,0,0,0],[0.,0,1,0,0,0,0]]

@@ -96,7 +96,7 @@ from .julia_helpers import (
     jl_named_tuple,
     jl_serialize,
 )
-from .julia_import import AnyValue, SymbolicRegression, VectorValue, jl
+from .julia_import import AnyValue, SearchEngine, VectorValue, jl
 from .logger_specs import AbstractLoggerSpec
 from .migration import attach_migration_options, validate_migration_weights
 from .mutations import _LEGACY_MUTATION_PARAMETERS
@@ -750,7 +750,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
     """
     High-performance symbolic regression algorithm.
 
-    This is the scikit-learn interface for SymbolicRegression.jl.
+    This is the scikit-learn interface for EidosSRCore.jl.
     This model will automatically search for equations which fit
     a given dataset subject to a particular loss and set of
     constraints.
@@ -1379,7 +1379,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
     batching : bool | "auto"
         Whether to compare population members on small batches during
         evolution. Still uses full dataset for comparing against hall
-        of fame. `"auto"` lets SymbolicRegression.jl choose based on the
+        of fame. `"auto"` lets EidosSRCore.jl choose based on the
         dataset. Default is `"auto"`.
     batch_size : int | None
         The batch size to use if batching. If None, uses the
@@ -1617,7 +1617,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
     tempdir_ : Path | None
         Path to the temporary equations directory.
     julia_state_stream_ : ndarray
-        The serialized state for the julia SymbolicRegression.jl backend (after fitting),
+        The serialized state for the julia EidosSRCore.jl backend (after fitting),
         stored as an array of uint8, produced by Julia's Serialization.serialize function.
     julia_options_stream_ : ndarray
         The serialized julia options, stored as an array of uint8,
@@ -2334,7 +2334,8 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                 "instead, which contains all checkpoint files."
             )
 
-        pkl_filename = Path(run_directory) / "checkpoint.pkl"
+        run_directory = Path(run_directory).resolve()
+        pkl_filename = run_directory / "checkpoint.pkl"
         if pkl_filename.exists():
             eidossr_logger.info(f"Attempting to load model from {pkl_filename}...")
             assert binary_operators is None
@@ -2343,12 +2344,24 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             with open(pkl_filename, "rb") as f:
                 model = cast("EidosRegressor", pkl.load(f))
 
+            # A copied run must read and resume in the directory we opened.
+            model.output_directory_ = str(run_directory.parent)
+            model.run_id_ = run_directory.name
+            if model.output_directory is not None:
+                model.output_directory = model.output_directory_
+            if model.run_id is not None:
+                model.run_id = model.run_id_
             if feature_names_in is not None or selection_mask is not None:
                 model._restore_checkpoint_columns(feature_names_in, selection_mask)
             model.set_params(**eidossr_kwargs)
 
-            if "equations_" not in model.__dict__ or model.equations_ is None:
-                model.refresh()
+            if (
+                getattr(model, "equations_", None) is None
+                or model.extra_sympy_mappings is not None
+                or model.output_jax_format
+                or model.output_torch_format
+            ):
+                model._refresh_exports()
             else:
                 model._restore_julia_backed_columns()
 
@@ -2800,7 +2813,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                     else self.output_directory
                 )
             self.run_id_ = (
-                cast(str, SymbolicRegression.SearchUtilsModule.generate_run_id())
+                cast(str, SearchEngine.SearchUtilsModule.generate_run_id())
                 if self.run_id is None
                 else self.run_id
             )
@@ -4070,7 +4083,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         if not self.return_statistics:
             return {}, "disabled"
         capability = getattr(
-            SymbolicRegression, "search_statistics_schema_version", None
+            SearchEngine, "search_statistics_schema_version", None
         )
         if capability is None:
             warnings.warn(
@@ -4448,7 +4461,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         population_migration_options: dict[str, Any] = {}
         if self.population_profiles is not None:
             population_migration_options["population_profile_groups"] = compile_profile_groups(
-                SymbolicRegression, jl, jl_array, profile_entries,
+                SearchEngine, jl, jl_array, profile_entries,
                 self._profile_feature_affinities_, operators,
             )
         if self.migration_policy != "best_only":
@@ -4461,7 +4474,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         # calling ``equation_search``.
         rnn_search_options = {}
 
-        options = SymbolicRegression.Options(
+        options = SearchEngine.Options(
             operators=jl_operator_enum,
             constraints=jl_constraints_dict,
             complexity_of_operators=complexity_of_operators,
@@ -4559,7 +4572,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                     for key, mask in masks.items()
                 ]
             )
-            options = SymbolicRegression.with_feature_scope(
+            options = SearchEngine.with_feature_scope(
                 options,
                 jl_array(np.asarray(raw_indices, dtype=np.int64)),
                 jl_masks,
@@ -4569,7 +4582,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                 else None,
             )
         options = attach_semantic_options(
-            SymbolicRegression,
+            SearchEngine,
             jl,
             options,
             self.semantic_backprop,
@@ -4579,7 +4592,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             self.feature_names_in_,
         )
         options = attach_profile_search_controls(
-            SymbolicRegression,
+            SearchEngine,
             jl,
             options,
             profile_entries,
@@ -4588,7 +4601,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             operator_affinity_overrides=mutation_affinity_options.get("operator_affinity"),
         )
         options = attach_migration_options(
-            SymbolicRegression,
+            SearchEngine,
             jl,
             options,
             self.migration_intra_profile_weight,
@@ -4596,7 +4609,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             profile_entries,
         )
         options = attach_operator_generation(
-            SymbolicRegression,
+            SearchEngine,
             jl,
             options,
             self.operator_generation_weights,
@@ -4614,14 +4627,14 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             supported=(type(self.expression_spec_) is ExpressionSpec),
         )
         if sampling_weights is not None:
-            options = SymbolicRegression.with_feature_sampling(
+            options = SearchEngine.with_feature_sampling(
                 options, jl_array(sampling_weights)
             )
         elif getattr(self, "feature_sampling", "uniform") in (
             "relevance",
             "relevance_adaptive",
         ):
-            options = SymbolicRegression.CoreModule.OptionsStructModule._with_uniform_feature_sampling_view(
+            options = SearchEngine.CoreModule.OptionsStructModule._with_uniform_feature_sampling_view(
                 options
             )
         serialized_options = jl_serialize(options)
@@ -4638,9 +4651,9 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             ):
                 old_options = _align_legacy_loss_options(old_options, options)
             compatibility_view = (
-                SymbolicRegression.CoreModule.OptionsStructModule._feature_sampling_compatibility_view
+                SearchEngine.CoreModule.OptionsStructModule._feature_sampling_compatibility_view
             )
-            SymbolicRegression.CoreModule.check_warm_start_compatibility(
+            SearchEngine.CoreModule.check_warm_start_compatibility(
                 compatibility_view(old_options), compatibility_view(options)
             )
 
@@ -4755,7 +4768,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         )
         addprocs_function = cluster_manager
         statistics_options, statistics_status = self._search_statistics_options()
-        out = SymbolicRegression.equation_search(
+        out = SearchEngine.equation_search(
             jl_X,
             jl_y,
             weights=jl_weights,
@@ -4805,7 +4818,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
         self.__dict__.pop("_legacy_loss_migration_source_", None)
 
         self.equations_ = equations
-        selection_diagnostic = SymbolicRegression.parent_selection_diagnostic(
+        selection_diagnostic = SearchEngine.parent_selection_diagnostic(
             options, X.shape[0], weighted=weights is not None
         )
         self.parent_selection_diagnostic_ = {
@@ -5290,6 +5303,25 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                 "You can then run `model.refresh()` to re-load the expressions."
             ) from error
 
+    def _refresh_exports(self) -> None:
+        """Export the saved expression when its original Python mapping is absent."""
+        equations = getattr(self, "equations_", None)
+        if (
+            equations is None
+            or self.extra_sympy_mappings is not None
+            or not isinstance(self.expression_spec_, ExpressionSpec)
+        ):
+            self.refresh()
+            return
+        if not (self.output_jax_format or self.output_torch_format):
+            return
+        _validate_export_mappings(self.extra_jax_mappings, self.extra_torch_mappings)
+        frames = equations if isinstance(equations, list) else [equations]
+        for i, frame in enumerate(frames):
+            expressions = frame["sympy_format"].to_frame("equation")
+            exports = self.expression_spec_.create_exports(self, expressions, None, i)
+            frame[exports.columns] = exports
+
     def sympy(self, index: int | list[int] | None = None):
         """
         Return sympy representation of the equation(s) chosen by `model_selection`.
@@ -5312,7 +5344,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             raise ValueError(
                 f"`expression_spec={self.expression_spec_}` does not support sympy export."
             )
-        self.refresh()
+        self._refresh_exports()
         best_equation = self.get_best(index=index)
         if isinstance(best_equation, list):
             assert self.nout_ > 1
@@ -5348,7 +5380,6 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             raise ValueError(
                 f"`expression_spec={self.expression_spec_}` does not support latex export."
             )
-        self.refresh()
         sympy_representation = self.sympy(index=index)
         if self.nout_ > 1:
             output = []
@@ -5386,7 +5417,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                 f"`expression_spec={self.expression_spec_}` does not support jax export."
             )
         self.set_params(output_jax_format=True)
-        self.refresh()
+        self._refresh_exports()
         best_equation = self.get_best(index=index)
         if isinstance(best_equation, list):
             assert self.nout_ > 1
@@ -5422,7 +5453,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
                 f"`expression_spec={self.expression_spec_}` does not support torch export."
             )
         self.set_params(output_torch_format=True)
-        self.refresh()
+        self._refresh_exports()
         best_equation = self.get_best(index=index)
         if isinstance(best_equation, list):
             return [eq["torch_format"] for eq in best_equation]
@@ -5440,7 +5471,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             return Path(self.output_directory_) / self.run_id_ / "hall_of_fame.csv"
 
     def _read_equation_file(self) -> list[pd.DataFrame]:
-        """Read the hall of fame file created by `SymbolicRegression.jl`."""
+        """Read the hall of fame file created by `EidosSRCore.jl`."""
 
         indices = range(1, self.nout_ + 1) if self.nout_ > 1 else [None]
         all_outputs = []
@@ -5569,7 +5600,7 @@ class EidosRegressor(MultiOutputMixin, RegressorMixin, BaseEstimator):
             raise ValueError(
                 f"`expression_spec={self.expression_spec_}` does not support latex export."
             )
-        self.refresh()
+        self._refresh_exports()
 
         if isinstance(self.equations_, list):
             if indices is not None:

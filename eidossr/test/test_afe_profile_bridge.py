@@ -9,7 +9,7 @@ from eidossr.feature_engineering import (
     FeatureEngineeringConfig,
     SurrogateEngineConfig,
 )
-from eidossr.julia_import import SymbolicRegression as SR
+from eidossr.julia_import import SearchEngine as SR
 from eidossr.julia_import import jl
 
 
@@ -94,7 +94,7 @@ def test_actual_afe_profiles_search_replay_and_visibility(
     )
     checker = jl.seval("""(state, opts) -> all(enumerate(state[1][1])) do (i, pop)
         local_options = EidosSRCore.profiled_options(opts, i)
-        all(m -> EidosSRCore.SymbolicRegression.check_constraints(m.tree, local_options, opts.maxsize), pop.members)
+        all(m -> parentmodule(EidosSRCore.equation_search).check_constraints(m.tree, local_options, opts.maxsize), pop.members)
     end""")
     assert checker(model.julia_state_, model.julia_options_)
     afe = SR.profiled_options(model.julia_options_, 3)
@@ -170,7 +170,7 @@ def test_actual_afe_template_parameters_and_reversed_inputs(tmp_path):
     assert model.engineered_feature_names_
     checker = jl.seval("""(state, opts) -> all(enumerate(state[1][1])) do (i, pop)
         local_options = EidosSRCore.profiled_options(opts, i)
-        all(m -> EidosSRCore.SymbolicRegression.check_constraints(m.tree, local_options, opts.maxsize), pop.members)
+        all(m -> parentmodule(EidosSRCore.equation_search).check_constraints(m.tree, local_options, opts.maxsize), pop.members)
     end""")
     assert checker(model.julia_state_, model.julia_options_)
     prediction = model.predict(X[:12])

@@ -43,7 +43,7 @@ def assert_native_pair(value):
 def actual_backend():
     mode = os.environ.get("EIDOSSR_STATS_BRIDGE_MODE", "supported")
     assert mode in ("supported", "old")
-    marker = getattr(sr.SymbolicRegression, "search_statistics_schema_version", None)
+    marker = getattr(sr.SearchEngine, "search_statistics_schema_version", None)
     if mode == "supported":
         assert marker is not None, (
             "Positive S1 bridge tests require the real capability"
@@ -57,7 +57,7 @@ def actual_backend():
         assert core_path == Path(expected).resolve() / "src/EidosSRCore.jl"
     assert int(sr.jl.seval("Threads.nthreads()")) == 1
     assert int(sr.jl.seval("using LinearAlgebra; BLAS.get_num_threads()")) == 1
-    return mode, sr.SymbolicRegression
+    return mode, sr.SearchEngine
 
 
 class RecordingSearch:
@@ -172,7 +172,7 @@ def test_actual_default_omits_flag_and_capability_probe(
 ):
     mode, backend = actual_backend
     proxy = RecordingSearch(backend, forbid_probe=True)
-    monkeypatch.setattr(sr, "SymbolicRegression", proxy)
+    monkeypatch.setattr(sr, "SearchEngine", proxy)
     model = estimator(tmp_path)
     fit_once(model, arrays, mode, proxy)
     assert proxy.capability_probes == 0
@@ -184,7 +184,7 @@ def test_actual_requested_report_checkpoint_and_fresh_process(
 ):
     mode, backend = actual_backend
     proxy = RecordingSearch(backend)
-    monkeypatch.setattr(sr, "SymbolicRegression", proxy)
+    monkeypatch.setattr(sr, "SearchEngine", proxy)
     seen_hof = []
     get_hof = EidosRegressor.get_hof
 
@@ -254,7 +254,7 @@ def test_actual_warm_start_replaces_invocation_report(
 ):
     mode, backend = actual_backend
     proxy = RecordingSearch(backend)
-    monkeypatch.setattr(sr, "SymbolicRegression", proxy)
+    monkeypatch.setattr(sr, "SearchEngine", proxy)
     model = estimator(tmp_path, return_statistics=True, warm_start=True)
     fit_once(model, arrays, mode, proxy)
     previous = model.search_stats_
@@ -274,7 +274,7 @@ def test_actual_search_error_runs_once_and_restores_warm_state(
     mode, backend = actual_backend
     sr.jl.seval("global S1_BRIDGE_FAIL = Ref(false)")
     proxy = RecordingSearch(backend)
-    monkeypatch.setattr(sr, "SymbolicRegression", proxy)
+    monkeypatch.setattr(sr, "SearchEngine", proxy)
     model = estimator(
         tmp_path,
         return_statistics=True,
@@ -320,7 +320,7 @@ def test_actual_completed_search_with_malformed_report_never_retries(
     mode, backend = actual_backend
     assert mode == "supported", "Select explicit compatibility cases for the old Core"
     proxy = RecordingSearch(backend)
-    monkeypatch.setattr(sr, "SymbolicRegression", proxy)
+    monkeypatch.setattr(sr, "SearchEngine", proxy)
     model = estimator(tmp_path, return_statistics=True, warm_start=True)
     fit_once(model, arrays, mode, proxy)
     previous = copy.deepcopy(model.search_stats_)

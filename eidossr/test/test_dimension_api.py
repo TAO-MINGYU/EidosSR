@@ -129,7 +129,7 @@ def _assert_hof_dimensions(model, search_x, search_y):
     )
     check = jl.seval("""
         (state, output_index, X, y, x_dimensions, y_dimensions, options) -> begin
-            SR = EidosSRCore.SymbolicRegression
+            SR = parentmodule(EidosSRCore.equation_search)
             dataset = SR.Dataset(X, y; X_dimensions=x_dimensions, y_dimensions)
             hof = state[2]
             hof = hof isa AbstractVector ? hof[output_index] : hof

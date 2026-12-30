@@ -8,7 +8,7 @@ from pathlib import Path
 
 class TestDev(unittest.TestCase):
     def test_simple_change_to_backend(self):
-        """Test that we can use a development version of SymbolicRegression.jl"""
+        """Test that we can use a development version of EidosSRCore.jl"""
         if shutil.which("docker") is None:
             self.skipTest("Development container integration requires Docker")
         EIDOSSR_TEST_JULIA_VERSION = os.environ.get("EIDOSSR_TEST_JULIA_VERSION", "1.11")
@@ -18,15 +18,16 @@ class TestDev(unittest.TestCase):
         build_result = subprocess.run(
             [
                 "docker",
-                "buildx",
-                "bake",
+                "build",
                 "-f",
-                "docker-bake.hcl",
+                "eidossr/test/test_dev_eidossr.dockerfile",
+                "-t",
                 "eidossr-dev",
-                "--set",
-                f"eidossr-dev.args.JLVERSION={EIDOSSR_TEST_JULIA_VERSION}",
-                "--set",
-                f"eidossr-dev.args.PYVERSION={EIDOSSR_TEST_PYTHON_VERSION}",
+                "--build-arg",
+                f"JLVERSION={EIDOSSR_TEST_JULIA_VERSION}",
+                "--build-arg",
+                f"PYVERSION={EIDOSSR_TEST_PYTHON_VERSION}",
+                ".",
             ],
             env=os.environ,
             cwd=repo_root,
@@ -42,7 +43,7 @@ class TestDev(unittest.TestCase):
                 "eidossr-dev",
                 "python3",
                 "-c",
-                "from eidossr import SymbolicRegression as SR; print(SR.__test_function())",
+                "from eidossr import SearchEngine as SR; print(SR.__test_function())",
             ],
             capture_output=True,
             env=os.environ,

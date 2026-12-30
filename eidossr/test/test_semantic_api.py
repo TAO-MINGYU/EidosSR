@@ -11,7 +11,7 @@ import pytest
 from sklearn.base import clone
 
 from eidossr import EidosRegressor, jl
-from eidossr import SymbolicRegression as SR
+from eidossr import SearchEngine as SR
 from eidossr.afe_profile import normalize_profiles
 from eidossr.feature_engineering import (
     FEATEngineConfig,
@@ -238,7 +238,7 @@ def test_actual_semantic_search_fresh_process_and_warm_start(tmp_path, paralleli
             "-c",
             """
 import pickle,sys,numpy as np
-from eidossr import SymbolicRegression as SR
+from eidossr import SearchEngine as SR
 m=pickle.load(open(sys.argv[1],'rb'));x=np.linspace(-1,1,20,dtype=np.float32).reshape(-1,1)
 assert np.isfinite(m.predict(x)).all()
 m.niterations=1;m.fit(x,x[:,0]**2+1)
@@ -358,5 +358,5 @@ def test_semantic_libraries_obey_afe_profile_visibility(tmp_path, parallelism):
     assert np.isfinite(model.predict(x[:12])).all()
     assert jl.seval("""(state, options) -> all(enumerate(state[1][1])) do (i,pop)
         local_options=EidosSRCore.profiled_options(options,i)
-        all(m -> EidosSRCore.SymbolicRegression.CoreModule.OptionsStructModule.feature_scope_valid(m.tree,local_options),pop.members)
+        all(m -> parentmodule(EidosSRCore.equation_search).CoreModule.OptionsStructModule.feature_scope_valid(m.tree,local_options),pop.members)
     end""")(model.julia_state_, model.julia_options_)

@@ -4,7 +4,7 @@
         "EidosSRCore": {
             "uuid": "8318a2e9-4d1c-4707-8f39-c8f8a823028f",
             "url": "https://github.com/TAO-MINGYU/EidosSRCore.jl",
-            "rev": "ef18e74d4c8bd9e303841852e8393df9338f10fe",
+            "rev": "d68b801f0520fec26247e543bf05a9331bffd8ca",
             "preferences": {
                 "precompile_float64": false
             }

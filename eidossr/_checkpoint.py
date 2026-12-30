@@ -242,7 +242,7 @@ def decode_checkpoint_state(state: dict[str, Any]) -> dict[str, Any]:
             state["loss_function"] = f"""
                 let objective = ({old_objective})
                     (expression, dataset, options) ->
-                        EidosSRCore.SymbolicRegression.LossFunctionsModule.evaluator(
+                        parentmodule(EidosSRCore.equation_search).LossFunctionsModule.evaluator(
                             objective, get_tree(expression), dataset, options, nothing)
                 end
                 """

@@ -10,7 +10,7 @@ import pytest
 from sklearn.base import clone
 
 from eidossr import EidosRegressor, TemplateExpressionSpec, jl
-from eidossr import SymbolicRegression as SR
+from eidossr import SearchEngine as SR
 from eidossr.afe_profile import (
     PROFILE_SEARCH_FIELDS,
     PROFILE_WEIGHT_FIELDS,
@@ -169,7 +169,7 @@ def test_profile_search_checkpoint_and_continuation(tmp_path, parallelism, templ
     path.write_bytes(pickle.dumps(model))
     script = """
 import pickle, sys, numpy as np
-from eidossr import SymbolicRegression as SR
+from eidossr import SearchEngine as SR
 m=pickle.load(open(sys.argv[1],'rb'))
 x=np.linspace(-1,1,12,dtype=np.float32).reshape(-1,1)
 assert SR.profiled_options(m.julia_options_,1).alpha == 0.7

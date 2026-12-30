@@ -87,11 +87,13 @@ jl_version = (jl.VERSION.major, jl.VERSION.minor, jl.VERSION.patch)
 
 jl.seval("using EidosSRCore")
 EidosSRCore = jl.EidosSRCore
-SymbolicRegression = EidosSRCore.SymbolicRegression
+# Source previews may still select the 0.1.2 backend pinned by JuliaPkg.
+_engine_name = "SearchEngine" if jl.seval("isdefined(EidosSRCore, :SearchEngine)") else "SymbolicRegression"
+SearchEngine = getattr(EidosSRCore, _engine_name)
+SymbolicRegression = SearchEngine  # Public Python alias for existing clients.
 
-jl.seval("using EidosSRCore.SymbolicRegression: D")
-
-jl.seval("using EidosSRCore.SymbolicRegression: less, greater_equal, less_equal")
+jl.seval(f"using EidosSRCore.{_engine_name}: D, less, greater_equal, less_equal")
+jl.seval(f"using EidosSRCore.{_engine_name}: plus, sub, mult, div, pow")
 
 jl.seval("using Pkg: Pkg")
 Pkg = jl.Pkg

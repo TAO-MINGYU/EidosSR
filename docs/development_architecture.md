@@ -11,7 +11,7 @@ unchanged.
 | `eidossr/_checkpoint.py` | State encoding and migration of legacy fields. The estimator updates only after successful decoding. The expression reducer remains in `_sympy_pickle.py`. |
 | `eidossr/afe_profile.py`, `_profile_options.py` | The first validates and normalizes profiles. The second compiles Julia groups and local search controls. Normalized results are shared only within the current `_run`. |
 | `EidosSRCore.jl/src/OptionsStruct.jl` and the options views | Base configuration, local overrides, and the warm-start contract. Specific views retain their own compatibility checks. |
-| `EidosSRCore.jl/src/SymbolicRegression.jl` | Search-stage orchestration, worker state, result collection, and the search lifecycle. `SearchStatistics.jl` defines the observer within the same module. |
+| `EidosSRCore.jl/src/SearchEngine.jl` | Search-stage orchestration, worker state, result collection, and the search lifecycle. `SearchStatistics.jl` defines the observer within the same module. |
 
 ## Data flow and lifecycle
 

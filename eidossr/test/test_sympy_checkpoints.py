@@ -223,6 +223,30 @@ def test_custom_mapping_checkpoint_keeps_its_already_exported_expression(tmp_pat
     _assert_bits(restored.predict(X, index=0), expected)
 
 
+@pytest.mark.parametrize("backend", ["jax", "torch"])
+def test_restored_exports_use_the_saved_custom_expression(tmp_path, backend):
+    engine = pytest.importorskip(backend)
+    (tmp_path / "hall_of_fame.csv").write_text("Complexity,Loss,Equation\n2,0.1,sq(x0)\n")
+    model = EidosRegressor.from_file(
+        run_directory=tmp_path, n_features_in=1, unary_operators=["sq"],
+        extra_sympy_mappings={"sq": lambda x: x**2},
+    )
+    model._checkpoint()
+    restored = EidosRegressor.from_file(
+        run_directory=tmp_path, **{f"output_{backend}_format": True}
+    )
+    values = np.array([[2.0], [-3.0]])
+    expected = model.predict(values)
+    assert f"{backend}_format" in restored.equations_
+    if backend == "jax":
+        export = restored.jax()
+        actual = export["callable"](engine.numpy.asarray(values), export["parameters"])
+    else:
+        actual = restored.pytorch()(engine.tensor(values)).detach().numpy()
+    np.testing.assert_allclose(actual, expected)
+    np.testing.assert_array_equal(restored.predict(values), expected)
+
+
 def test_non_expression_metadata_is_not_interpreted():
     for value in (None, 3.0, "metadata", {"source": "legacy"}):
         assert _preserve_expression(value) is value

@@ -34,6 +34,28 @@ class TestJAX(unittest.TestCase):
         f, params = sympy2jax(cosx, [x, y, z])
         self.assertTrue(self.jnp.all(self.jnp.isclose(f(X, params), true)).item())
 
+    def test_jit_selected_multioutput_from_csv(self):
+        import jax
+
+        with tempfile.TemporaryDirectory() as directory:
+            for i, equation in enumerate(("x2 - x0", "2.5 * x0"), start=1):
+                (Path(directory) / f"hall_of_fame_output{i}.csv").write_text(
+                    f"Complexity,Loss,Equation\n3,0.1,{equation}\n"
+                )
+            model = EidosRegressor.from_file(
+                run_directory=directory,
+                binary_operators=["-", "*"],
+                selection_mask=np.array([True, False, True]),
+                n_features_in=3,
+                nout=2,
+            )
+            X = np.array([[2.0, 100.0, -3.0], [-1.0, 50.0, 3.0]])
+            expected = model.predict(X)
+            for i, exported in enumerate(model.jax()):
+                f = jax.jit(exported["callable"])
+                values = f(self.jnp.array(X), exported["parameters"])
+                np.testing.assert_allclose(values, expected[:, i])
+
     def test_pipeline_pandas(self):
 
         X = pd.DataFrame(np.random.randn(100, 10))

@@ -12,7 +12,7 @@ import pandas as pd
 
 from .export import add_export_formats
 from .julia_helpers import jl_array
-from .julia_import import AnyValue, SymbolicRegression, jl
+from .julia_import import AnyValue, SearchEngine, jl
 
 try:
     from typing import TypeAlias
@@ -37,7 +37,7 @@ class AbstractExpressionSpec(ABC):
     All expression types must implement:
 
     1. julia_expression_spec(): The actual expression specification, returned as a Julia object.
-        This will get passed as `expression_spec` in `SymbolicRegression.Options`.
+        This will get passed as `expression_spec` in `SearchEngine.Options`.
     2. create_exports(), which will be used to create the exports of the equations, such as
         the executable format, the SymPy format, etc.
 
@@ -85,7 +85,7 @@ class ExpressionSpec(AbstractExpressionSpec):
     """The default expression specification, with no special behavior."""
 
     def julia_expression_spec(self):
-        return SymbolicRegression.ExpressionSpec()
+        return SearchEngine.ExpressionSpec()
 
     def create_exports(
         self,

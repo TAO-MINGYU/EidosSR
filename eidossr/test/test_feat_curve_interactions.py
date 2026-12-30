@@ -119,7 +119,7 @@ def test_custom_costs_reach_sparse_selection_and_native_ast(monkeypatch):
     assert all(r["complexities"][:4]==[2.,3.,4.,5.] and r["constant_cost"]==2.
         and r["mul_cost"]==3. and r["add_cost"]==2. for r in records)
     native=jl.seval('''text -> begin
-        SR=EidosSRCore.SymbolicRegression
+        SR=parentmodule(EidosSRCore.equation_search)
         o=SR.Options(;binary_operators=[+,*,/],unary_operators=[exp],
             complexity_of_variables=[2.,3.,4.,5.],complexity_of_constants=2.,
             complexity_of_operators=Dict((+) => 2.,(*) => 3.,(/) => 4.,exp => 5.),define_helper_functions=false)

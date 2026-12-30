@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 from sklearn.base import clone
 
-from eidossr import EidosRegressor, SymbolicRegression as SR, jl
+from eidossr import EidosRegressor, SearchEngine as SR, jl
 from eidossr.afe_profile import normalize_profiles
 from eidossr.operator_generation import (
     attach_operator_generation,

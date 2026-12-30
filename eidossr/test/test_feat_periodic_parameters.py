@@ -57,7 +57,7 @@ def test_frequencies_phases_and_native_complexities():
         prediction = node.evaluate(X)
         np.testing.assert_allclose(prediction, np.sin(item["frequency"]*X[:,item["column"]]+item["phase"]), atol=1e-14)
         native = jl.seval('''text -> begin
-            SR=EidosSRCore.SymbolicRegression
+            SR=parentmodule(EidosSRCore.equation_search)
             o=SR.Options(;binary_operators=[+,*],unary_operators=[sin],define_helper_functions=false)
             t=SR.parse_expression(text;operators=o.operators,variable_names=["a","b","c"],node_type=SR.Node{Float64,2})
             @assert SR.check_constraints(t,o,30)

@@ -1,5 +1,5 @@
 # Modified from PySR for EidosSR.
-"""This file installs and loads extensions for SymbolicRegression."""
+"""This file installs and loads extensions for SearchEngine."""
 
 from __future__ import annotations
 

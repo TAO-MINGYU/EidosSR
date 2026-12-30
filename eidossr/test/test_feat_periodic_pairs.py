@@ -61,7 +61,7 @@ def test_pair_recovery_negative_frequency_scale_native_cost_and_no_rng_mutation(
     pred = nodes[0].evaluate(X)
     np.testing.assert_allclose(1.2 * pred + .2 * X[:, 0 if scaled else 1], y, atol=1e-7)
     native = jl.seval('''text -> begin
-        SR=EidosSRCore.SymbolicRegression
+        SR=parentmodule(EidosSRCore.equation_search)
         o=SR.Options(;binary_operators=[+,*],unary_operators=[sin],define_helper_functions=false)
         t=SR.parse_expression(text;operators=o.operators,variable_names=["a","b","c","d"],node_type=SR.Node{Float64,2})
         @assert SR.check_constraints(t,o,30)

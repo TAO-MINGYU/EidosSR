@@ -18,7 +18,7 @@ if os.environ.get("EIDOSSR_USE_BEARTYPE", "0") == "1":
 # This must be imported as early as possible to prevent
 # library linking issues caused by numpy/pytorch/etc. importing
 # old libraries:
-from .julia_import import jl, EidosSRCore, SymbolicRegression  # isort:skip
+from .julia_import import jl, EidosSRCore, SearchEngine, SymbolicRegression  # isort:skip
 
 from . import sklearn_monkeypatch
 from .deprecated import best, best_callable, best_row, best_tex, install
@@ -73,7 +73,7 @@ __upstream_package__ = "PySR"
 
 # Identify this source checkout even when another editable distribution's
 # metadata is visible. Keep synchronized with pyproject.toml and wheel metadata.
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 __all__ = [
     "AbstractExpressionSpec",
@@ -112,6 +112,7 @@ __all__ = [
     "SurrogateEngineConfig",
     "SurrogateFeatureEngineer",
     "SwapOperandsMutation",
+    "SearchEngine",
     "SymbolicRegression",
     "TemplateExpressionSpec",
     "TensorBoardLoggerSpec",

@@ -4,6 +4,17 @@ The NumPy evaluator promotes numeric inputs to at least float64 or complex128
 before applying the expression. This also applies when loading a saved equation
 from 0.1.1. The search precision remains independent of this conversion.
 
+When you move or copy a run, pass its new directory to
+`EidosRegressor.from_file(run_directory=path)`. A completed checkpoint keeps
+its saved equations. An interrupted checkpoint reads the available equation
+files in that directory. A warm start continues in the directory you opened.
+
+You can export a saved SymPy expression to JAX or PyTorch even if its original
+Python mapping was removed during serialization. To change an operator,
+pass `extra_sympy_mappings` to `from_file`. The first prediction uses the
+replacement. To reparse the equations after changing a mapping on a loaded
+model, call `model.refresh()`.
+
 Starting with 0.1.2, models retain integer and floating-point DataFrame column
 labels. Labels must be unique and must be either all strings or all integer or
 floating-point numbers. Boolean labels are unsupported. Prediction matches the
@@ -33,7 +44,10 @@ For these checkpoints, an array in the original training order works without
 restoring labels. Warm continuation with an array preserves the unresolved
 schema. A continuation on default labels also warns and preserves that status.
 
-Checkpoints store Python and Julia package names. Load checkpoints created before the EidosSR rename in their original environment. Refit with EidosSR to create a native checkpoint.
+Checkpoints store Python and Julia package names. If a checkpoint refers to
+different packages, load it in the environment that created it. To create
+an EidosSR checkpoint, refit the model with EidosSR using the original
+training data and settings.
 
 In the enhanced paired backend, searches retain an independent copy of each
 initialized population before its first genetic dispatch. An early stop can

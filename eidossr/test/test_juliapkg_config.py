@@ -19,7 +19,7 @@ class TestJuliaPkgConfig(unittest.TestCase):
 
         self.assertEqual(package["uuid"], EIDOSSRCORE_UUID)
         self.assertEqual(package["url"], EIDOSSRCORE_URL)
-        self.assertEqual(package["rev"], "ef18e74d4c8bd9e303841852e8393df9338f10fe")
+        self.assertEqual(package["rev"], "d68b801f0520fec26247e543bf05a9331bffd8ca")
         self.assertEqual(package["preferences"], {"precompile_float64": False})
         self.assertNotIn("path", package)
         self.assertNotIn("dev", package)

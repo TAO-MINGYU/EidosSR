@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from sklearn.base import clone
 
-from eidossr import SymbolicRegression as SR
+from eidossr import SearchEngine as SR
 from eidossr import TemplateExpressionSpec, jl
 from eidossr.afe_profile import normalize_profiles
 from eidossr.test.test_search_controls_api import small_model
@@ -64,7 +64,7 @@ def test_default_ratio_ignores_group_size_and_local_zero_overrides(tmp_path):
     assert model.migration_intra_profile_weight == 0.6
     assert model.migration_inter_profile_weight == 0.4
     sample = jl.seval("""(options, destination, seed) -> begin
-        rng=EidosSRCore.SymbolicRegression.MersenneTwister(seed)
+        rng=parentmodule(EidosSRCore.equation_search).MersenneTwister(seed)
         [EidosSRCore.random_migration_source(options,destination;rng) for _ in 1:5000]
     end""")
     sources = np.asarray(sample(model.julia_options_, 1, 1903))
@@ -134,7 +134,7 @@ def test_weighted_migration_checkpoint_and_configuration_rejection(tmp_path, tem
             "-c",
             """
 import pickle,sys,numpy as np
-from eidossr import SymbolicRegression as SR
+from eidossr import SearchEngine as SR
 m=pickle.load(open(sys.argv[1],'rb'));x=np.linspace(-1,1,12,dtype=np.float32).reshape(-1,1)
 assert m.migration_intra_profile_weight==0.8
 assert SR.profiled_options(m.julia_options_,1).migration_inter_profile_weight==0

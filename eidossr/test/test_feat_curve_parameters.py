@@ -72,7 +72,7 @@ def test_reciprocal_and_exp_atoms_have_native_expanded_complexity():
     assert {r["family"] for r in report["selected"]} == {"exp", "reciprocal"}
     assert report["final_construction_mse"] < 1e-18
     native = jl.seval('''text -> begin
-        SR=EidosSRCore.SymbolicRegression
+        SR=parentmodule(EidosSRCore.equation_search)
         o=SR.Options(;binary_operators=[+,*,/],unary_operators=[exp],define_helper_functions=false)
         t=SR.parse_expression(text;operators=o.operators,variable_names=["a","b","c"],node_type=SR.Node{Float64,2})
         @assert SR.check_constraints(t,o,30)

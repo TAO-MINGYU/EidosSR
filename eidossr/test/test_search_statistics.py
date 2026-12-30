@@ -154,12 +154,12 @@ def test_disabled_statistics_do_not_probe_backend(monkeypatch):
         def __getattr__(self, name):
             raise AssertionError(f"Default path probed {name}")
 
-    monkeypatch.setattr(sr, "SymbolicRegression", NoAccess())
+    monkeypatch.setattr(sr, "SearchEngine", NoAccess())
     assert EidosRegressor()._search_statistics_options() == ({}, "disabled")
 
 
 def test_old_backend_statistics_fallback(monkeypatch):
-    monkeypatch.setattr(sr, "SymbolicRegression", SimpleNamespace())
+    monkeypatch.setattr(sr, "SearchEngine", SimpleNamespace())
     with pytest.warns(UserWarning, match="cannot return search statistics") as warnings:
         options, status = EidosRegressor(
             return_statistics=True
@@ -177,7 +177,7 @@ def test_new_backend_statistics_capability(monkeypatch):
 
     monkeypatch.setattr(
         sr,
-        "SymbolicRegression",
+        "SearchEngine",
         SimpleNamespace(
             search_statistics_schema_version=capability,
         ),
@@ -193,7 +193,7 @@ def test_new_backend_statistics_capability(monkeypatch):
 def test_unknown_backend_statistics_schema_never_falls_back(monkeypatch, version):
     monkeypatch.setattr(
         sr,
-        "SymbolicRegression",
+        "SearchEngine",
         SimpleNamespace(
             search_statistics_schema_version=lambda: version,
         ),
@@ -208,7 +208,7 @@ def test_capability_exception_propagates(monkeypatch):
 
     monkeypatch.setattr(
         sr,
-        "SymbolicRegression",
+        "SearchEngine",
         SimpleNamespace(
             search_statistics_schema_version=capability,
         ),
@@ -382,7 +382,7 @@ def test_inconsistent_uncollected_counts_are_rejected():
 def test_actual_native_optimizer_accounting_reports_are_accepted(algorithm, budget_basis):
     # Exercise the real producer without spending a search on each optimizer.
     make_report = sr.jl.seval("""algorithm -> begin
-        source = EidosSRCore.SymbolicRegression
+        source = parentmodule(EidosSRCore.equation_search)
         options = source.Options(;
             binary_operators=[+], unary_operators=[], populations=2,
             optimizer_algorithm=algorithm, verbosity=0, progress=false,

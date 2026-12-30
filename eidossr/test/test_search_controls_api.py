@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from sklearn.base import clone
 
-from eidossr import EidosRegressor, SymbolicRegression, TemplateExpressionSpec, jl
+from eidossr import EidosRegressor, SearchEngine, TemplateExpressionSpec, jl
 from eidossr.mutations import _LEGACY_MUTATION_PARAMETERS
 
 REMOVED = ("default_mutations", "mutations", "default_plugins", "plugins")
@@ -82,7 +82,7 @@ def test_native_controls_still_clone_and_pickle():
 def test_automatic_mutations_and_plugins_match_native_backend(tmp_path):
     x = np.linspace(-1, 1, 8, dtype=np.float32).reshape(-1, 1)
     model = small_model(tmp_path).fit(x, x[:, 0] ** 2)
-    expected = SymbolicRegression.Options(
+    expected = SearchEngine.Options(
         annealing=model.annealing,
         alpha=model.alpha,
         use_frequency=model.use_frequency,
@@ -129,7 +129,7 @@ def test_every_native_mutation_weight_reaches_backend(tmp_path, parameter):
     describe = jl.seval("pair -> (string(nameof(typeof(first(pair)))), last(pair))")
     expected = {
         str(name): float(weight)
-        for name, weight in map(describe, SymbolicRegression.default_mutations())
+        for name, weight in map(describe, SearchEngine.default_mutations())
     }
     expected[name] = 0.625
     assert actual[name] == 0.625

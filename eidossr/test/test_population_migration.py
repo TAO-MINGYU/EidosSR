@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from eidossr import EidosRegressor
-from eidossr.julia_import import SymbolicRegression as SR
+from eidossr.julia_import import SearchEngine as SR
 
 
 def groups():

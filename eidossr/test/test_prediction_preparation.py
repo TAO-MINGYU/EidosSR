@@ -321,6 +321,63 @@ def test_named_warm_start_rejects_reordering_without_selection():
     np.testing.assert_array_equal(model.feature_names_in_, frame.columns)
 
 
+def test_refresh_can_clear_a_custom_mapping(tmp_path):
+    (tmp_path / "hall_of_fame.csv").write_text(
+        "Complexity,Loss,Equation\n2,0.1,square(x0)\n"
+    )
+    model = EidosRegressor.from_file(
+        run_directory=tmp_path, n_features_in=1, unary_operators=["square"],
+        extra_sympy_mappings={"square": lambda x: x + 1},
+    )
+    np.testing.assert_array_equal(model.predict([[3.0]]), [4.0])
+    model.set_params(extra_sympy_mappings=None)
+    model.refresh()
+    np.testing.assert_array_equal(model.predict([[3.0]]), [9.0])
+
+
+def test_checkpoint_mapping_override_applies_before_first_prediction(tmp_path):
+    (tmp_path / "hall_of_fame.csv").write_text("Complexity,Loss,Equation\n2,0.1,sq(x0)\n")
+    model = EidosRegressor.from_file(
+        run_directory=tmp_path, n_features_in=1, unary_operators=["sq"],
+        extra_sympy_mappings={"sq": lambda x: x**2},
+    )
+    model._checkpoint()
+    original = EidosRegressor.from_file(run_directory=tmp_path)
+    changed = EidosRegressor.from_file(
+        run_directory=tmp_path, extra_sympy_mappings={"sq": lambda x: x**3}
+    )
+    np.testing.assert_array_equal(original.predict([[2.0]]), [4.0])
+    np.testing.assert_array_equal(changed.predict([[2.0]]), [8.0])
+
+
+@pytest.mark.parametrize("finished", [False, True])
+def test_moved_checkpoint_uses_the_requested_run_directory(tmp_path, monkeypatch, finished):
+    old = tmp_path / "old"
+    new = tmp_path / "copies" / "new"
+    for directory, equation in ((old, "x0"), (new, "x0 + 1")):
+        directory.mkdir(parents=True)
+        (directory / "hall_of_fame.csv").write_text(
+            f"Complexity,Loss,Equation\n3,0.1,{equation}\n"
+        )
+    model = EidosRegressor.from_file(
+        run_directory=old, n_features_in=1, binary_operators=["+"],
+        output_directory=str(old.parent), run_id=old.name, warm_start=True,
+    )
+    if not finished:
+        model.equations_ = None
+        model.equation_file_contents_ = None
+    (new / "checkpoint.pkl").write_bytes(pickle.dumps(model))
+
+    with monkeypatch.context() as context:
+        context.chdir(new)
+        restored = EidosRegressor.from_file(run_directory=".")
+    # A finished checkpoint retains its saved equations even if the CSV differs.
+    np.testing.assert_array_equal(restored.predict([[2.0]]), [2.0 if finished else 3.0])
+    assert restored.get_equation_file() == new / "hall_of_fame.csv"
+    restored._setup_equation_file()
+    assert restored.get_equation_file() == new / "hall_of_fame.csv"
+
+
 @pytest.mark.parametrize("width", [2, 3])
 @pytest.mark.parametrize("names", [None, ["a", "b", "c"], ["a", "c"]])
 def test_csv_recovery_uses_original_feature_positions(tmp_path, width, names):

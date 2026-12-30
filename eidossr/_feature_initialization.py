@@ -312,7 +312,7 @@ def native_seed_guesses(jl, jl_array, values, names, options, operators, report)
         report.update(status="skipped", reason="requires_addition_and_multiplication")
         return None
     preview = jl.seval("""function (text, values, names, options)
-        SR = EidosSRCore.SymbolicRegression
+        SR = parentmodule(EidosSRCore.equation_search)
         tree = SR.parse_expression(String(text); operators=options.operators,
             variable_names=String.(names), node_type=SR.Node{eltype(values),2})
         prediction, complete = SR.eval_tree_array(tree, values, options)

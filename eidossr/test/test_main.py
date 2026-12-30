@@ -1587,7 +1587,7 @@ class TestMiscellaneous(unittest.TestCase):
             ConstantMutation,
             MutationBurstPlugin,
             OperatorMutation,
-            SymbolicRegression,
+            SearchEngine,
         )
 
         mutation_name = jl.seval("m -> string(nameof(typeof(m)))")
@@ -1599,7 +1599,7 @@ class TestMiscellaneous(unittest.TestCase):
             self.assertEqual(str(mutation_name(julia_mutation)), expected_name)
 
         constant_mutation = ConstantMutation().julia_mutation()
-        backend_default = SymbolicRegression.ConstantMutation()
+        backend_default = SearchEngine.ConstantMutation()
         self.assertEqual(
             constant_mutation.perturbation_factor,
             backend_default.perturbation_factor,
@@ -1620,10 +1620,10 @@ class TestMiscellaneous(unittest.TestCase):
             self.assertEqual(str(plugin_name(plugin.julia_plugin())), expected_name)
 
     def test_default_operators_and_plugins_match_backend(self):
-        from eidossr import SymbolicRegression
+        from eidossr import SearchEngine
 
         model = EidosRegressor()
-        backend_options = SymbolicRegression.Options()
+        backend_options = SearchEngine.Options()
 
         backend_binary_operators = jl.seval(
             "options -> string.(options.operators.ops[2])"
@@ -1645,7 +1645,7 @@ class TestMiscellaneous(unittest.TestCase):
 
 
     def test_legacy_mutation_weight_override(self):
-        from eidossr import SymbolicRegression
+        from eidossr import SearchEngine
 
         X = np.arange(12, dtype=np.float32).reshape(6, 2)
         y = X[:, 0]
@@ -1674,7 +1674,7 @@ class TestMiscellaneous(unittest.TestCase):
         self.assertEqual(weights["BacksolveMutation"], 0.2)
         backend_weights = {
             str(mutation_name(pair)): float(jl.last(pair))
-            for pair in SymbolicRegression.default_mutations()
+            for pair in SearchEngine.default_mutations()
         }
         self.assertEqual(weights["AddNodeMutation"], backend_weights["AddNodeMutation"])
         constant_mutation = next(
@@ -1744,7 +1744,7 @@ class TestMiscellaneous(unittest.TestCase):
         )
 
     def test_batching_auto(self):
-        """Test that batching configuration is passed to SymbolicRegression.jl."""
+        """Test that batching configuration is passed to EidosSRCore.jl."""
         model = EidosRegressor()
         self.assertEqual(model.batching, "auto")
 

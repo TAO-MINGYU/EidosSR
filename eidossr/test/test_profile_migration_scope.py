@@ -12,7 +12,7 @@ def migration_probe():
     return jl.seval("""begin
       using Random
       function(options, mode)
-        SR=EidosSRCore.SymbolicRegression
+        SR=parentmodule(EidosSRCore.equation_search)
         X=reshape(Float32.(1:48),2,:); y=zeros(Float32,24)
         data=SR.Dataset(X,y)
         pops=[SR.Population([SR.PopMember(data,

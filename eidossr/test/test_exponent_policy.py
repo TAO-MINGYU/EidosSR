@@ -184,7 +184,7 @@ def test_export_matches_julia_pointwise(precision):
 
     evaluate = jl.seval("""
     function(source, values, precision)
-        SR = EidosSRCore.SymbolicRegression
+        SR = parentmodule(EidosSRCore.equation_search)
         T = precision == 32 ? Float32 : Float64
         options = SR.Options(binary_operators=[+, *, /, ^], exponent_mode=:rational)
         syntax = SR.CoreModule.ExponentPolicyModule.normalize_exponent_input(source, options, T)

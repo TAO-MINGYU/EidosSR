@@ -150,7 +150,7 @@ def test_real_prior_bridge_pickle_prediction_and_warm_fit(tmp_path, mode):
 
 @pytest.mark.parametrize('mode', ['uniform', 'relevance', 'relevance_adaptive'])
 def test_uniform_fallback_native_view_pickle_and_legacy_plain_warm_fit(tmp_path, mode):
-    from eidossr import SymbolicRegression as SR, jl
+    from eidossr import SearchEngine as SR, jl
     from eidossr.julia_helpers import jl_deserialize, jl_serialize
 
     X = np.linspace(-1, 1, 48).reshape(-1, 1)
